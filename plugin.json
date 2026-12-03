@@ -1,0 +1,17 @@
+{
+  "name": "virtual-tech-company",
+  "displayName": "Virtual Tech Company (Multi-Agent Studio)",
+  "version": "2.5.0",
+  "description": "Mô hình Công ty Công nghệ Ảo (Multi-Agent) chuẩn Pure-Gemini Smart-Tier v2.5 gồm quy trình /discovery (Zero-Code + chọn UI Design & UX Animation Skill), /company (Swarm Worktree, Single-Writer Telemetry, Dual-QA, Surgical Minimal Diff, AI-Code Security Gate), /quick, kho UI Skills (ui-ux-pro-max, impeccable, design-md-presets, canvas-design) và kho UX Animation Skills (ux-motion-interactions, apple-design, framer-motion-perf, flutter-motion).",
+  "logo": "assets/logo.svg",
+  "homepage": "https://github.com/bqhkda/virtual-tech-company",
+  "suggestedPrompts": [
+    "/discovery Tôi có ý tưởng sản phẩm mới — hãy phản biện, cho tôi chọn skill UI & Animation, đánh giá khả thi và xuất tài liệu chuẩn (chưa code)",
+    "/company Xây dựng ứng dụng hoặc tính năng mới từ A-Z theo quy trình Công ty Công nghệ Ảo v2.5",
+    "/quick Sửa lỗi nhỏ, tinh chỉnh giao diện hoặc thêm tiện ích nhanh theo chuẩn Surgical Minimal Diff"
+  ],
+  "author": {
+    "name": "Bùi Quang Huy (@bqhkda)",
+    "url": "https://github.com/bqhkda/virtual-tech-company"
+  }
+}

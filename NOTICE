@@ -1,0 +1,20 @@
+Virtual Tech Company (Multi-Agent Studio for Google Antigravity)
+Copyright 2026 Bùi Quang Huy (@bqhkda)
+Repository: https://github.com/bqhkda/virtual-tech-company
+
+This product includes original multi-agent orchestration workflows, agent definitions,
+Pure-Gemini Smart-Tier routing, Git worktree isolation rules, Dual-QA Streaming logic,
+and CLI installer authored by Bùi Quang Huy, licensed under the Apache License, Version 2.0.
+
+Attribution Requirement (Apache License 2.0, Section 4):
+Any redistribution, fork, derivative work, or repackaged bundle of this plugin MUST:
+1. Retain this NOTICE file and the original Copyright 2026 Bùi Quang Huy attribution;
+2. Carry prominent notices stating that you changed the files if modified;
+3. Not misrepresent a modified fork as an official unmodified release from @bqhkda,
+   and not use the "Virtual Tech Company — Bùi Quang Huy" name/brand to imply endorsement
+   without explicit prior permission.
+
+Third-Party Components:
+This repository bundles open-source agent skills (MIT and Apache-2.0) in their
+respective subdirectories under skills/ with their original LICENSE files preserved.
+See THIRD_PARTY_NOTICES.md for the complete list of upstream authors and licenses.

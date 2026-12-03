@@ -1,0 +1,94 @@
+<div align="center">
+
+<img src="assets/logo.svg" alt="Virtual Tech Company Logo" width="84" />
+
+# Virtual Tech Company (Công Ty Công Nghệ Ảo v2.5)
+
+**Biến Google Antigravity thành một studio phát triển phần mềm đa-agent hoàn chỉnh — điều phối Swarm thực tế, cô lập Git worktree, Dual-QA Streaming, tối ưu quota Pro/Ultra và chọn động Skill UI + UX Animation.**
+
+[![Version](https://img.shields.io/badge/version-v2.5.0-blue.svg)](./CHANGELOG.md)
+[![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](./LICENSE)
+[![English README](https://img.shields.io/badge/docs-English_README-0EA5E9.svg)](./README.md)
+
+</div>
+
+---
+
+## Vì sao bộ plugin này khác với các kho prompt trên mạng?
+
+Đa số repo multi-agent trên GitHub chỉ dừng ở mức **tập hợp file markdown đọc cho vui** — khi chạy thật thì các agent sửa đè file của nhau, báo "PASS 100%" bằng cảm tính mà không chạy test, sửa 1 bug nhưng tự ý refactor tung cả repo, và đốt sạch quota ngay ở các bước vặt.
+
+**Virtual Tech Company** giải quyết triệt để các lỗi đó:
+- **`Swarm-First` & Cô lập `Git Worktree`:** 5 Coder làm việc trên các nhánh tách biệt (`feat/*` & `fix/<bug-id>-<worker>`), tuyệt đối không sửa trực tiếp lên `main`, merge cuốn chiếu qua `@tech-lead`.
+- **Single-Writer Telemetry:** Chỉ `@scrum-master` (hoặc `@coordinator`) ghi `.company/BACKLOG.json`; toàn bộ worker khác ghi log append-only vào `ACTIVITY_LOG.jsonl` và báo qua `post_message` $\rightarrow$ không bao giờ xảy ra race condition.
+- **Dual-QA Streaming (`max_retries: 2` Circuit Breaker):** `@qa-lead` chạy xuyên suốt bộ test không dừng chờ; hễ gặp bug là `@scrum-master` giao coder rảnh sửa song song và `@qa-retester` (mặc định `STANDING BY` tốn 0 quota) chỉ thức dậy kiểm tra cục bộ sau khi merge bản vá.
+- **Kỷ luật chất lượng thật:** `Surgical Minimal Diff` cho `/quick` & `fix/*`, `AI-Code Security Gate`, `Anti-Generic UI Gate`, Mutation Check cho `Must Not Break`, nhãn `[Measured]/[Inferred]` và mục `NOT TESTED` minh bạch.
+- **Pure-Gemini Smart-Tier (`Pro` & `Ultra` Safe):** Không lệ thuộc Claude, không bật `Neon XHigh` hay `Carbon High` làm mặc định ở bước lặp lại; tự kích hoạt **`Lean Swarm Mode`** khi quota `< 25%` hoặc trên gói **Antigravity Pro**.
+
+---
+
+## ⚡ Cài Đặt Nhanh Bằng 1 Lệnh `npx` (Windows / macOS / Linux)
+
+Yêu cầu: **Node.js >= 18** và **Git** đã cài sẵn trên máy.
+
+```bash
+# Cài đặt bản mới nhất từ GitHub
+npx --yes github:bqhkda/virtual-tech-company
+
+# Hoặc cài đúng phiên bản theo tag (tránh cache cũ của npx)
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.0
+
+# Gỡ cài đặt khi cần
+npx --yes github:bqhkda/virtual-tech-company --uninstall
+```
+
+Script tự cài gọn vào `~/.gemini/config/plugins/virtual-tech-company` (`%USERPROFILE%\.gemini\config\plugins\virtual-tech-company` trên Windows) và tự cấp quyền chạy trên macOS/Linux. Cài xong, mở cuộc hội thoại mới trong Antigravity để dùng ngay.
+
+---
+
+## 🛠️ Các Lệnh & Kho Skill Tích Hợp
+
+### A. Ba Quy Trình Lõi
+1. **`/discovery <Ý tưởng / Yêu cầu>`** *(Zero-Code Discovery)*:
+   - Phản biện ý tưởng (kèm `(Recommended)`), **hỏi bắt buộc chọn 1 UI Design Skill + 1 UX Animation Skill + Mockup preview** (nếu có Web/App UI), đánh giá khả thi và xuất bộ tài liệu `.company/` (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`) — **tuyệt đối không viết code ứng dụng**.
+2. **`/company <Yêu cầu / Ý tưởng>`** *(Full v2.5 Streaming Pipeline)*:
+   - Tự nhận diện Tech Stack (`Web TS/JS`, `Flutter/Dart`, `Python`, `Go/Rust`), tự khởi tạo `.company/` + Git, kế thừa hồ sơ `/discovery` nếu có, họp Technical Alignment 1 vòng, chạy 5 Coder trên git worktree, Dual-QA Streaming, `AI-Code Security Gate` và bàn giao Gate 2.
+3. **`/quick <Yêu cầu nhỏ>`** *(Fast Track — Surgical Minimal Diff)*:
+   - Dùng 1 Coder `Gemini 4 Neon (High)` sửa gọn đúng phạm vi tối thiểu (không refactor lan man), chạy lệnh build/test thực tế xác nhận exit code `0`.
+
+### B. Kho UI Design & UX Animation (Lazy-Load theo lựa chọn của bạn)
+Chỉ đọc đúng **1 skill UI + 1 skill Animation** được bạn chọn tại Bước 1 (`/discovery`) hoặc Gate 1 (`/company`) và khóa cố định vào đầu `.company/DESIGN_SPEC.md`:
+
+- **Nhóm UI Design (Thị giác, Bố cục & Hệ thống màu/chữ):**
+  - `ui-ux-pro-max`: 80 style, 194 bảng màu ngành, 74 font pairings & 23 tech stack (hỗ trợ cả Web & Flutter) kèm `search.py`.
+  - `impeccable`: Bộ từ vựng thiết kế, audit & polish chống UI AI rập khuôn trên Web/iOS/Android.
+  - `design-md-presets`: 12 preset `DESIGN.md` chuẩn sản phẩm (`stripe`, `vercel`, `notion`, `apple`, `figma`, `airbnb`, `supabase`, `claude`, `raycast`, `framer`, `cursor`, `spotify`) nạp thẳng vào **StitchMCP**.
+  - `/canvas-design`: Thiết kế poster / visual art xuất `.png` / `.pdf`.
+- **Nhóm UX Animation (Vuốt chạm, Popup, Menu, Sidebar, Drawer):**
+  - `ux-motion-interactions` *(Emil Kowalski)*: Đóng/mở popup & menu neo gốc (`origin-aware`), sidebar/drawer trượt mượt, vuốt chạm 1:1 và GPU 60/120fps.
+  - `/apple-design`: Vật lý Apple (interruptible springs, velocity handoff, translucent depth, optical typography).
+  - `framer-motion-perf`: Motion / Framer Motion tối ưu cho React/Next.js (`AnimatePresence`, `layoutId`, `useMotionValue` kéo vuốt không re-render, `LazyMotion`).
+  - `flutter-motion`: Chuẩn animation & gesture Flutter (`SpringSimulation`, `DraggableScrollableSheet`, `showGeneralDialog`, `Drawer`, `Hero`, `disableAnimations`).
+
+---
+
+## 🧠 Bảng Phân Tầng Pure-Gemini Smart-Tier ([`model_routing.json`](./model_routing.json))
+
+| Swarm Slot | Agent | Model Mặc Định | Vai trò |
+| :--- | :--- | :--- | :--- |
+| `senior-architect` | `vc_architect_agent` | **Gemini 4 Carbon (Medium)** | Kiến trúc, schema & stub `<= 20` dòng |
+| `ba-agent` | `vc_ba_agent` | **Gemini 4 Neon (High)** | Phản biện $\ge 5$ edge case, `PRD.md` |
+| `tech-lead` | `vc_tech_lead_agent` | **Gemini 4 Neon (High)** | Merge Gate, Security Gate & Judge |
+| `junior-coder-1..3` | `vc_junior_coder_agent` | **Gemini 4 Neon (High)** | Triển khai logic/UI trên worktree |
+| `qa-lead` | `vc_qa_automation_agent` | **Gemini 4 Neon (High)** | Discovery QA chạy xuyên suốt |
+| `ui-designer` | `vc_designer_agent` | **Gemini 4 Neon (Medium)** | `DESIGN_SPEC.md`, Tokens & Prototype |
+| `scrum-master` | `vc_scrum_master_agent` | **Gemini 4 Hydrogen (High)** | Điều phối pool & Single-Writer `BACKLOG.json` |
+| `qa-retester` | `vc_qa_retester_agent` | **Gemini 4 Hydrogen (High)** | Mặc định `STANDING BY`, retest cục bộ |
+| `intern-coder-1..2` | `vc_intern_coder_agent` | **Gemini 4 Hydrogen (High)** | Task nhẹ & UI nguyên tử |
+| `tech-writer` | `vc_tech_writer_agent` | **Gemini 4 Hydrogen (High)** | `HANDOVER.md`, `CHANGELOG.md`, `README.md` |
+
+---
+
+## 📜 Bản Quyền & Nguồn Tham Khảo
+- Khung điều phối, agent definitions, bộ cài `npx` và các quy trình gốc thuộc bản quyền **© 2026 Bùi Quang Huy (`@bqhkda`)** dưới giấy phép **Apache License 2.0** (xem [`LICENSE`](./LICENSE) và [`NOTICE`](./NOTICE)).
+- Mọi skill mã nguồn mở đi kèm đều giữ nguyên giấy phép gốc và ghi nhận đầy đủ tác giả tại [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).

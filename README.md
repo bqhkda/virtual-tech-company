@@ -1,0 +1,134 @@
+<div align="center">
+
+<img src="assets/logo.svg" alt="Virtual Tech Company Logo" width="84" />
+
+# Virtual Tech Company (Multi-Agent Studio)
+
+**Turn Google Antigravity into an autonomous, production-disciplined software engineering studio — with real Swarm orchestration, isolated Git worktrees, Dual-QA streaming, and lazy-loaded UI + UX Animation skills.**
+
+[![Version](https://img.shields.io/badge/version-v2.5.0-blue.svg)](./CHANGELOG.md)
+[![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](./LICENSE)
+[![Platform](https://img.shields.io/badge/Google_Antigravity-Plugin-0EA5E9.svg)](#-quick-install-1-line-npx)
+[![Install](https://img.shields.io/badge/install-npx_ready-black.svg)](#-quick-install-1-line-npx)
+
+**[🇻🇳 Đọc bản Tiếng Việt chi tiết (Vietnamese Guide)](./README.vi.md)** · **[Changelog](./CHANGELOG.md)** · **[Third-Party Credits](./THIRD_PARTY_NOTICES.md)**
+
+</div>
+
+---
+
+> **🇻🇳 Dành cho cộng đồng Developer Việt Nam:** Toàn bộ prompt điều phối & 10 Agent bên trong đã được tối ưu sẵn cho quy trình làm việc bằng **Tiếng Việt** (kèm phản biện nghiệp vụ, `PRD.md`, `DESIGN_SPEC.md`, `HANDOVER.md`). Xem hướng dẫn đầy đủ bằng Tiếng Việt tại **[README.vi.md](./README.vi.md)**!
+
+---
+
+## Why Virtual Tech Company?
+
+Most agent repos on GitHub are **static markdown persona libraries** that look great on paper but break in real multi-file builds — agents overwrite each other's files, hallucinate "100% PASS" without running tests, or burn through quota on trivial edits.
+
+**Virtual Tech Company** is engineered for **actual multi-agent execution** inside Google Antigravity:
+
+| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.5.0`) |
+| :--- | :--- | :--- |
+| **Runtime Dispatch** | Manual copy-paste prompts | Native **`swarm`** orchestration + `Pre-flight Check` & `Lean Swarm Mode` |
+| **Parallel Code Safety** | Agents collide on the same branch | Hard **Git Worktree isolation** (`feat/<task>-<worker>` & `fix/<bug>-<worker>`) + Rolling Merge |
+| **Architect vs. Coder Split** | Architect dumps bloated mock code | Strict **`<= 20 lines/stub`** (`10–15%`) vs. Coder (`85–90%`), locked `contracts.*` |
+| **QA & Self-Healing** | Stops everything on first bug | **Dual-QA Streaming**: `@qa-lead` keeps testing while `@qa-retester` verifies fixes locally (`max_retries: 2` Circuit Breaker) |
+| **Bug-Fix Discipline** | Refactors half the repo for a 1-line bug | **Surgical Minimal Diff** (`exact_files_to_modify`, `no_scope_creep`) |
+| **Proof & Security** | "Looks good to me!" | Mandatory `[Measured]` / `[Inferred]` labels, `NOT TESTED` section, Mutation Check & **AI-Code Security Gate** |
+| **UI & UX Motion** | Single generic style hardcoded | Interactive choice of **UI Design Skill** + **UX Animation Skill** (lazy-loaded) |
+| **Quota Efficiency** | Burns top-tier model everywhere | **Pure-Gemini Smart-Tier** (compatible with Antigravity **Pro** & **Ultra**) |
+
+---
+
+## ⚡ Quick Install (1-Line `npx`)
+
+Requires **Node.js >= 18** and **Git** (works on **Windows**, **macOS**, and **Linux** — zero external npm dependencies):
+
+```bash
+# Install latest release
+npx --yes github:bqhkda/virtual-tech-company
+
+# Install pinned release tag (bypasses npx cache)
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.0
+
+# Uninstall
+npx --yes github:bqhkda/virtual-tech-company --uninstall
+```
+
+The installer deploys cleanly to `~/.gemini/config/plugins/virtual-tech-company` (`%USERPROFILE%\.gemini\config\plugins\virtual-tech-company` on Windows) and preserves Unix executable permissions. Open a new Antigravity session after installing.
+
+---
+
+## 🔄 End-to-End Architecture
+
+```mermaid
+flowchart LR
+    D["/discovery (Zero-Code)"] --> G1(["Gate 1: Approve PRD + UI/Motion Skills"])
+    G1 --> TA["Technical Alignment: Architect + Tech Lead + Scrum Master"]
+    TA --> S["Minimal Scaffold + Tag v0.1.0-arch"]
+    S --> CP["5-Coder Pool on Isolated Git Worktrees (feat/*)"]
+    CP --> TL["Tech Lead Rolling Merge -> Tag v1.0.0-rc.1 + Staging"]
+    TL --> QAL["@qa-lead (Streaming Discovery QA + Persona & Mutation Check)"]
+    QAL -->|Bug found| SM["@scrum-master -> Free Coder (fix/* Minimal Diff)"]
+    SM --> TL2["@tech-lead Merge -> @qa-retester (max_retries: 2)"]
+    QAL -->|100% PASS| SEC["AI-Code Security Gate + Cross-Tier Judge"]
+    SEC --> G2(["Gate 2: Tag v1.0.0 + HANDOVER.md"])
+```
+
+---
+
+## 🛠️ Core Workflows & Curated Skills
+
+### 1. Three Core Slash Commands
+- **`/discovery <idea>`** *(Zero-Code Product Discovery)*: Challenges requirements (`>= 5` edge cases), recommends architecture & MVP scope, prompts you to pick **UI Design Skill + UX Animation Skill + optional interactive Mockup**, and outputs execution-ready `.company/` docs (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`) **without touching app source code**.
+- **`/company <requirement>`** *(Full Streaming Pipeline)*: Auto-detects stack (`Web TS/JS`, `Flutter/Dart`, `Python`, `Go/Rust`), inherits `/discovery` docs if present, runs 1-round Technical Alignment, dispatches coders across git worktrees, runs Dual-QA Streaming + AI-Code Security Gate, and delivers Gate 2 handover.
+- **`/quick <small task>`** *(Fast Track)*: Single `Gemini 4 Neon (High)` coder enforcing **Surgical Minimal Diff** + real build/test verification.
+
+### 2. Lazy-Loaded UI Design & UX Animation Catalog ([`design_skills_catalog.json`](./design_skills_catalog.json))
+Only the **1 UI Design skill** + **1 UX Animation skill** you select at Gate 1 are loaded into context:
+
+| Category | Skill | Strength |
+| :--- | :--- | :--- |
+| **UI Design** | `ui-ux-pro-max` | Searchable database: 80 styles, 194 industry palettes, 74 font pairings, 23 stacks (Web & Flutter) |
+| **UI Design** | `impeccable` | Anti-AI-slop design vocabulary, typography/contrast polish & multi-platform UI audit |
+| **UI Design** | `design-md-presets` | 12 brand-grade `DESIGN.md` presets (`stripe`, `vercel`, `notion`, `apple`, `figma`, `supabase`...) ready for **StitchMCP** |
+| **Visual Art** | `/canvas-design` | Standalone `.png` / `.pdf` editorial posters & visual art with bundled fonts |
+| **UX Motion** | `ux-motion-interactions` | Popup/menu origin-aware transitions, sidebar/drawer choreography, 1:1 swipe physics (Emil Kowalski) |
+| **UX Motion** | `/apple-design` | Interruptible springs, velocity handoff, translucent depth & optical typography |
+| **UX Motion** | `framer-motion-perf` | React/Next.js `AnimatePresence`, `layoutId`, zero-rerender drag (`useMotionValue`), `LazyMotion` |
+| **UX Motion** | `flutter-motion` | Flutter `SpringSimulation`, `DraggableScrollableSheet`, `showGeneralDialog`, `Hero`, `disableAnimations` |
+
+---
+
+## 🧠 Pure-Gemini Smart-Tier Routing ([`model_routing.json`](./model_routing.json))
+
+Designed for **Antigravity Pro & Ultra** without requiring locked third-party models or wasting `XHigh` / `Carbon High` on routine steps:
+
+| Swarm Slot | Role | Default Model | Notes |
+| :--- | :--- | :--- | :--- |
+| `senior-architect` | System Architect & Minimal Scaffold | **Gemini 4 Carbon (Medium)** | Deep architecture & contracts |
+| `ba-agent` | Business Analyst (5+ Edge Cases) | **Gemini 4 Neon (High)** | Spec & `Must Not Break` |
+| `tech-lead` | Rolling Merge, Security Gate & Judge | **Gemini 4 Neon (High)** | Escalates on heavy conflicts |
+| `junior-coder-1..3` | Core Logic & UI Pool (x3) | **Gemini 4 Neon (High)** | Isolated `feat/*` & `fix/*` |
+| `qa-lead` | Streaming Discovery QA | **Gemini 4 Neon (High)** | Black-box `AC/EC`, Mutation Check |
+| `ui-designer` | Design Spec, Tokens & Prototype | **Gemini 4 Neon (Medium)** | Lazy-loads UI + Motion skills |
+| `scrum-master` | Single-Writer Backlog & Pool Dispatch | **Gemini 4 Hydrogen (High)** | Only writer to `BACKLOG.json` |
+| `qa-retester` | Local Bug Verification | **Gemini 4 Hydrogen (High)** | `STANDING BY` (0 quota until fix) |
+| `intern-coder-1..2` | Atomic UI & Support Pool (x2) | **Gemini 4 Hydrogen (High)** | Fast support tasks |
+| `tech-writer` | `HANDOVER.md`, `CHANGELOG.md`, `README` | **Gemini 4 Hydrogen (High)** | Gate 2 documentation |
+
+> Automatic `Pre-flight Check`, `fallback_chains`, and **`Lean Swarm Mode`** (`< 25%` quota or Antigravity Pro) keep multi-agent runs safe inside rolling 5-hour quota windows.
+
+---
+
+## 🤝 Maintainer Verification
+
+Run the built-in consistency linter anytime on Windows:
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\lint-plugin.ps1
+```
+
+## 📜 License & Credits
+
+- Core orchestration framework, agent definitions, CLI installer, and custom skills: **Apache License 2.0** — Copyright © 2026 **Bùi Quang Huy (`@bqhkda`)**. See [`LICENSE`](./LICENSE) and [`NOTICE`](./NOTICE).
+- Bundled third-party open-source skills retain their original licenses and full attribution in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).

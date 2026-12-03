@@ -1,0 +1,15 @@
+# Quy tắc Vận hành Công ty Công nghệ Ảo (Virtual Tech Company Rules v2.5)
+
+Chỉ áp dụng bộ quy tắc này khi người dùng gọi `/discovery`, `/company`, `/quick`, yêu cầu vận hành theo mô hình **Công ty Công nghệ Ảo**, hoặc dự án có thư mục `.company/`. Với các tác vụ thông thường ngoài phạm vi trên, bỏ qua để tiết kiệm ngữ cảnh.
+
+## 1. Ba Lệnh Tắt Chuẩn Hóa (Slash Commands)
+- **`/discovery <Ý tưởng>`**: Phản biện ý tưởng (kèm `(Recommended)`), hỏi chọn **UI Design Skill** + **UX Animation Skill** + Mockup (nếu có Web/App UI), đánh giá khả thi và xuất hồ sơ `.company/` (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`). **TUYỆT ĐỐI KHÔNG viết code ứng dụng.**
+- **`/company <Yêu cầu>`**: Tự động nhận diện Tech Stack (Web, Flutter/Dart, Python, Go/Rust...), kế thừa `.company/` từ `/discovery` (nếu có) và chạy trọn bộ dây chuyền đa-agent trên git worktree. Đọc đầy đủ sổ tay điều phối tại `skills/company/references/orchestrator.md`, bảng phân tầng tại `model_routing.json` và danh mục thiết kế tại `design_skills_catalog.json`.
+- **`/quick <Yêu cầu nhỏ>`**: Fast Track 1 Coder (`Gemini 4 Neon High`) theo kỷ luật **Surgical Minimal Diff** + chạy lệnh kiểm tra build/test của stack (chỉ append 1 dòng vào `.company/ACTIVITY_LOG.jsonl` nếu dự án có sẵn `.company/`).
+
+## 2. Năm Nguyên Tắc Cứng Khi Chạy `/company`
+1. **2 Điểm Chạm Duyệt (2-Approval-Gate):** Dừng duyệt **Gate 1** sau `PRD.md` + `DESIGN_SPEC.md` (đã khóa `Selected UI Skill` & `Selected Motion Skill`), và bàn giao **Gate 2** sau khi Dual-QA đạt `100% PASS` + `AI-Code Security Gate` + `HANDOVER.md`.
+2. **Swarm-First & Pure-Gemini Smart-Tier:** Từ Giai đoạn 2 trở đi, bắt buộc điều phối qua `swarm` (pre-flight `swarm(action: "models", all: true)`, dùng `fallback_chains` hoặc `Lean Swarm Mode` khi quota `< 25%` / gói Pro). Không bật `Neon XHigh` hay `Carbon High` làm mặc định; chỉ escalate khi `retry_count >= 1` hoặc merge conflict nặng. Luôn hiển thị `[Open the Swarm UI](sidecar://swarm/swarm_board/)` khi mở Swarm.
+3. **Cô Lập Git Worktree & Surgical Minimal Diff:** Cấm sửa trực tiếp trên `main`. Feature dùng `feat/<task-id>-<worker>`, sửa bug dùng `fix/<bug-id>-<worker>` theo diff tối thiểu (`exact_files_to_modify`, `no_scope_creep`). `@tech-lead` merge cuốn chiếu và kiểm tra ranh giới stub Architect (`<= 20 dòng/file`, `10–15%` code) vs Coder (`85–90%` code, cấm sửa `contracts.*` & `RULES.md`).
+4. **Dual-QA Streaming & Circuit Breaker (`max_retries: 2`):** `@qa-lead` test xuyên suốt không dừng + ghi rõ mục `NOT TESTED` & `[Measured]`/`[Inferred]`; `@qa-retester` mặc định `STANDING BY`, chỉ thức dậy retest cục bộ sau mỗi bản vá. Chạm ngưỡng `max_retries: 2` vẫn FAIL $\rightarrow$ dừng ngay (`circuit_breaker_tripped`) báo PM/PO.
+5. **Single-Writer Telemetry (Chống xung đột ghi file):** Chỉ `@scrum-master` (hoặc `@coordinator`) ghi `.company/BACKLOG.json`. Các worker khác chỉ append 1 dòng JSON vào `.company/ACTIVITY_LOG.jsonl` và báo trạng thái qua `post_message` trên Swarm Board.

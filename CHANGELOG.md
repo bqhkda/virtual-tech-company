@@ -1,0 +1,24 @@
+# Changelog
+
+## v2.5.0 (2026-12-03)
+- **Universal 1-line `npx` Installer (`bin/install.mjs`, `package.json`):** Zero-dependency cross-platform installer for Windows, macOS, and Linux (`--target`, `--uninstall`, `--help`).
+- **Curated UI Design & UX Animation Catalog (`design_skills_catalog.json`):** Added lazy-loaded selection prompts in `/discovery` and `/company` (Gate 1) separating **UI Design** (`ui-ux-pro-max`, `impeccable`, `design-md-presets`) from **UX Animation / Micro-Interactions** (`ux-motion-interactions`, `apple-design`, `framer-motion-perf`, `flutter-motion`).
+- **P0 + P1 Architecture Hardening:** Slimmed `rules/AGENTS.md` by ~74% (`3.4 KB`) to minimize global prompt overhead, enforced **Single-Writer Telemetry** (`@scrum-master` only writes `.company/BACKLOG.json`), updated all 10 agent `tools:` frontmatters, and fixed Windows `-ExecutionPolicy Bypass` invocation for `init_company.ps1`.
+- **Licensing & Attribution:** Added Apache-2.0 `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, and bilingual `README.md` / `README.vi.md`.
+
+## v2.4.0 (2026-12-03)
+- Integrated **Surgical Minimal Diff** discipline for `/quick` and `fix/*` bug-fix branches.
+- Added structured bug schema (`expected`, `actual`, `exact_files_to_modify`, `no_scope_creep`) and mandatory `NOT TESTED` reporting in `QA_REPORT.md`.
+- Added **AI-Code Security Gate** (`@tech-lead`) and **Anti-Generic UI Gate** (`@ui-designer`).
+- Added automated consistency linter (`scripts/lint-plugin.ps1`).
+
+## v2.3.0 (2026-12-01)
+- Migrated full 10-agent pipeline to **Pure-Gemini Smart-Tier** (`Gemini 4 Carbon`, `Gemini 4 Neon`, `Gemini 4 Hydrogen`) with default `Neon XHigh` removed for quota efficiency.
+- Added `Riskiest Unknown`, `Must Not Break` (with Mutation Check), `The Moment / Try First`, Adaptive Architect Sharding, and Cross-Tier Brutal Judge (`Accept / Reject / Defer`).
+- Added `Pre-flight Check`, `fallback_chains`, and `Lean Swarm Mode` for Antigravity Pro & tight-quota environments.
+
+## v2.1.0
+- Added Polyglot Toolchain Adapter (Web TS/JS, Flutter/Dart, Python, Go/Rust) and automatic `.company/` + Git initialization.
+
+## v2.0.0
+- Introduced Swarm-First Dispatch, Dual-QA Streaming (`@qa-lead` + `@qa-retester` `STANDING BY`), Dynamic 5-Coder Pool, Git Worktree Isolation, Live Telemetry, and `max_retries: 2` Circuit Breaker.

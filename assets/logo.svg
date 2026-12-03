@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <rect x="28" y="28" width="200" height="200" rx="40" fill="#0F172A" stroke="#38BDF8" stroke-width="8"/>
+  <!-- Top Node: PM / PO / BA -->
+  <circle cx="128" cy="76" r="20" fill="#38BDF8"/>
+  <path d="M128 96V124" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M76 124H180" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M76 124V148" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M128 124V148" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M180 124V148" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+  <!-- Left Node: Architect & Coders -->
+  <rect x="54" y="148" width="44" height="44" rx="12" fill="#6366F1"/>
+  <path d="M68 164L60 170L68 176M84 164L92 170L84 176" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center Node: Scrum & Orchestrator -->
+  <rect x="106" y="148" width="44" height="44" rx="12" fill="#10B981"/>
+  <path d="M118 170L125 177L138 163" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right Node: QA & Self-Healing -->
+  <rect x="158" y="148" width="44" height="44" rx="12" fill="#F59E0B"/>
+  <circle cx="180" cy="170" r="10" stroke="#FFFFFF" stroke-width="4"/>
+</svg>

@@ -1,0 +1,188 @@
+{
+  "version": "2.0.0",
+  "operational_protocols": {
+    "dual_qa_streaming": {
+      "enabled": true,
+      "discovery_qa_slot": "qa-lead",
+      "retest_qa_slot": "qa-retester",
+      "retest_default_state": "STANDING BY",
+      "non_blocking_discovery": true
+    },
+    "dynamic_coder_pool": {
+      "enabled": true,
+      "pool_members": [
+        "junior-coder-1",
+        "junior-coder-2",
+        "junior-coder-3",
+        "intern-coder-1",
+        "intern-coder-2"
+      ],
+      "dispatch_policy": "assign_standing_by_matching_files_immediately_else_queue"
+    },
+    "worktree_isolation": {
+      "forbid_direct_main_edits": true,
+      "feature_branch_pattern": "feat/<task-id>-<worker>",
+      "bugfix_branch_pattern": "fix/<bug-id>-<worker>",
+      "rolling_merge_by": "tech-lead"
+    },
+    "live_telemetry_mandatory": true,
+    "architect_stub_limits": {
+      "max_lines_per_stub": 20,
+      "max_codebase_share_percent": 15,
+      "coder_forbidden_files": [
+        "src/server/contracts.ts",
+        "contracts.ts",
+        ".company/RULES.md"
+      ]
+    }
+  },
+  "circuit_breaker": {
+    "enabled": true,
+    "max_retries": 2,
+    "flow": "qa-lead / qa-retester -> scrum-master -> coder(fix/<bug-id>-<worker>) -> tech-lead -> qa-retester",
+    "on_exceed": "halt_and_report_to_pm_po"
+  },
+  "escalation_policy": {
+    "smart_tier_pure_gemini": true,
+    "architecture_default_id": "gemini-4-carbon-medium",
+    "escalate_model_id": "gemini-4-carbon-high",
+    "escalate_display_name": "Gemini 4 Carbon (High)",
+    "trigger_conditions": [
+      "Bug retry_count >= 1 (approaching Circuit Breaker max_retries: 2) where Neon failed to resolve root cause",
+      "Complex multi-worktree merge conflict requiring Neon (XHigh) or Carbon (Medium/High) escalation",
+      "Explicit PM/PO request for deep architectural/security edge-case analysis"
+    ]
+  },
+  "model_compatibility": {
+    "preflight_check": "swarm(action: \"models\", all: true)",
+    "min_quota_threshold_percent": 15,
+    "omit_model_on_exhaustion": true,
+    "mid_run_quota_switch": "swarm(action: \"model\", name: \"<slot>\", model: \"<fallback_or_cross_quota_model>\")",
+    "lean_swarm_mode": {
+      "trigger": "Available quota < 25% OR running on Antigravity Pro / tight-quota plan OR explicitly requested by PM/PO",
+      "coder_pool": ["junior-coder-1", "junior-coder-2"],
+      "qa_pool": ["qa-lead"],
+      "reuse_protocol": "Reuse workers via post_message across sequential git worktree tasks instead of spawning 8-10 simultaneous workers; keep git worktree isolation & max_retries: 2 intact."
+    }
+  },
+  "fallback_chains": {
+    "tier_1_brain": [
+      "gemini-4-neon-high",
+      "gemini-4-carbon-medium",
+      "gemini-4-hydrogen-high",
+      "inherit_session_model"
+    ],
+    "tier_2_gate": [
+      "gemini-4-neon-high",
+      "gemini-pro-orchestrator-neon",
+      "gemini-4-neon-xhigh",
+      "gemini-4-carbon-medium",
+      "inherit_session_model"
+    ],
+    "tier_2_execution": [
+      "gemini-4-neon-high",
+      "gemini-4-neon-medium",
+      "gemini-4-hydrogen-high",
+      "inherit_session_model"
+    ],
+    "tier_2_dispatch_retest": [
+      "gemini-4-hydrogen-high",
+      "gemini-4-neon-medium",
+      "inherit_session_model"
+    ],
+    "tier_3_discovery_qa": [
+      "gemini-4-neon-high",
+      "gemini-4-carbon-medium",
+      "gemini-4-hydrogen-high",
+      "inherit_session_model"
+    ],
+    "tier_3_lightweight": [
+      "gemini-4-hydrogen-high",
+      "gemini-4-neon-medium",
+      "inherit_session_model"
+    ]
+  },
+  "agents": {
+    "vc_ba_agent": {
+      "persona": "Business Analyst (BA)",
+      "swarm_slot": "ba-agent",
+      "tier": "1. Tầng Đầu não (Reasoning / Architecture)",
+      "display_model": "Gemini 4 Neon (High)",
+      "runtime_model_id": "gemini-4-neon-high",
+      "subagent_model": "pro"
+    },
+    "vc_architect_agent": {
+      "persona": "Senior Software Architect",
+      "swarm_slot": "senior-architect",
+      "tier": "1. Tầng Đầu não (Reasoning / Architecture)",
+      "display_model": "Gemini 4 Carbon (Medium)",
+      "runtime_model_id": "gemini-4-carbon-medium",
+      "subagent_model": "pro"
+    },
+    "vc_scrum_master_agent": {
+      "persona": "Scrum Master / Bridge BA (Dynamic Pool Dispatcher)",
+      "swarm_slot": "scrum-master",
+      "tier": "2C. Tầng Điều phối & Retest Nhanh (Dispatch / Local Verify)",
+      "display_model": "Gemini 4 Hydrogen (High)",
+      "runtime_model_id": "gemini-4-hydrogen-high",
+      "subagent_model": "flash"
+    },
+    "vc_designer_agent": {
+      "persona": "UI/UX Designer",
+      "swarm_slot": "ui-designer",
+      "tier": "2B. Tầng Coding Thực Chiến & Thiết kế (Execution / Design)",
+      "display_model": "Gemini 4 Neon (Medium)",
+      "runtime_model_id": "gemini-4-neon-medium",
+      "subagent_model": "pro"
+    },
+    "vc_junior_coder_agent": {
+      "persona": "Junior Coders (x3 Pool: junior-coder-1..3)",
+      "swarm_slot": "junior-coder-1..3",
+      "tier": "2B. Tầng Coding Thực Chiến & Thiết kế (Execution / Design)",
+      "display_model": "Gemini 4 Neon (High)",
+      "runtime_model_id": "gemini-4-neon-high",
+      "subagent_model": "pro"
+    },
+    "vc_tech_lead_agent": {
+      "persona": "Tech Lead & Rolling Merge Gate",
+      "swarm_slot": "tech-lead",
+      "tier": "2A. Tầng Chốt Chặn Merge & Code Review (Merge Gate)",
+      "display_model": "Gemini 4 Neon (High)",
+      "runtime_model_id": "gemini-4-neon-high",
+      "subagent_model": "pro"
+    },
+    "vc_qa_retester_agent": {
+      "persona": "Retest QA (@qa-retester — Local Bug Verification)",
+      "swarm_slot": "qa-retester",
+      "default_state": "STANDING BY",
+      "tier": "2C. Tầng Điều phối & Retest Nhanh (Dispatch / Local Verify)",
+      "display_model": "Gemini 4 Hydrogen (High)",
+      "runtime_model_id": "gemini-4-hydrogen-high",
+      "subagent_model": "flash"
+    },
+    "vc_qa_automation_agent": {
+      "persona": "Discovery QA (@qa-lead — Full Streaming Suite)",
+      "swarm_slot": "qa-lead",
+      "tier": "3A. Tầng Kiểm thử (Discovery QA)",
+      "display_model": "Gemini 4 Neon (High)",
+      "runtime_model_id": "gemini-4-neon-high",
+      "subagent_model": "pro"
+    },
+    "vc_intern_coder_agent": {
+      "persona": "Intern Coders (x2 Pool: intern-coder-1..2)",
+      "swarm_slot": "intern-coder-1..2",
+      "tier": "3B. Tầng Hỗ trợ tốc độ cao (Lightweight / Background)",
+      "display_model": "Gemini 4 Hydrogen (High)",
+      "runtime_model_id": "gemini-4-hydrogen-high",
+      "subagent_model": "flash"
+    },
+    "vc_tech_writer_agent": {
+      "persona": "Technical Writer",
+      "swarm_slot": "tech-writer",
+      "tier": "3B. Tầng Hỗ trợ tốc độ cao (Lightweight / Background)",
+      "display_model": "Gemini 4 Hydrogen (High)",
+      "runtime_model_id": "gemini-4-hydrogen-high",
+      "subagent_model": "flash"
+    }
+  }
+}
