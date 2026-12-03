@@ -21,6 +21,34 @@
 
 ---
 
+## 🎬 Real End-to-End Run: Building *Pomodoro Focus* (`0 → v1.0.0`)
+
+Captured directly from running `/discovery` $\rightarrow$ Gate 1 $\rightarrow$ `/company` on a live **React + Vite + Tailwind** app (`67/67` Vitest + Chromium E2E tests `PASS`, `0` self-healing retries, `AI-Code Security Gate: CLEAN`):
+
+<div align="center">
+  <img src="./assets/screenshots/swarm-hive-replay.gif" alt="Virtual Tech Company Swarm Hive Graph Live Replay (37 posts over 42m)" width="540" />
+  <br />
+  <sub><b>Live Antigravity Swarm Hive Replay:</b> Coordinator + Architect (Carbon) + Tech Lead (Neon) + Scrum Master (Hydrogen) + 5 Parallel Worktree Coders + Dual-QA</sub>
+</div>
+
+<br />
+
+| 1. Interactive UI & Motion Skill Picker (`/discovery`) | 2. Zero-Code Discovery Mockup (`localhost:8765`) |
+| :---: | :---: |
+| <img src="./assets/screenshots/01-skill-picker.png" alt="Mandatory UI Design and UX Animation Skill Selection" width="100%" /> | <img src="./assets/screenshots/02-discovery-mockup.png" alt="Interactive Discovery Mockup Preview before writing any app code" width="100%" /> |
+| **3. 5 Parallel Coders on Isolated Git Worktrees** | **4. AI-Code Security Gate & Delivered App (`127.0.0.1:5173`)** |
+| <img src="./assets/screenshots/03-swarm-parallel-coders.png" alt="Swarm Members: 5 coders working in parallel across Neon and Hydrogen" width="100%" /> | <img src="./assets/screenshots/05-pomodoro-live-result.png" alt="Delivered Pomodoro Focus Live App" width="100%" /> |
+
+<details>
+<summary>🔎 View <code>QA_REPORT.md</code> — AI-Code Security Gate &amp; Cross-Tier Judge Audit (<code>Accept</code>)</summary>
+<br />
+<p align="center">
+  <img src="./assets/screenshots/04-security-judge-gate.png" alt="AI-Code Security Gate and Final Verdict in QA_REPORT.md" width="85%" />
+</p>
+</details>
+
+---
+
 ## Why Virtual Tech Company?
 
 Most agent repos on GitHub are **static markdown persona libraries** that look great on paper but break in real multi-file builds — agents overwrite each other's files, hallucinate "100% PASS" without running tests, or burn through quota on trivial edits.

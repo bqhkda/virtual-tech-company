@@ -14,6 +14,34 @@
 
 ---
 
+## 🎬 Demo Chạy Thực Tế: Xây Dựng App *Pomodoro Focus* Từ Số 0 Tới `v1.0.0`
+
+Ảnh và video trích xuất trực tiếp từ quá trình chạy thật **`/discovery` $\rightarrow$ Duyệt Gate 1 $\rightarrow$ `/company`** (`67/67` Vitest + Chromium E2E `PASS`, `0` lỗi bảo mật tại `AI-Code Security Gate`):
+
+<div align="center">
+  <img src="./assets/screenshots/swarm-hive-replay.gif" alt="Replay đồ thị Hive Swarm chạy thực tế 37 bước" width="540" />
+  <br />
+  <sub><b>Replay Swarm Hive Graph thực tế:</b> Coordinator + Senior Architect (Carbon) + Tech Lead (Neon) + Scrum Master (Hydrogen) + 5 Coder trên Git Worktree + Dual-QA</sub>
+</div>
+
+<br />
+
+| 1. Hỏi chọn Skill UI Design & UX Animation (`/discovery`) | 2. Mockup Tương Tác Chạy Thử Trước Khi Code App (`:8765`) |
+| :---: | :---: |
+| <img src="./assets/screenshots/01-skill-picker.png" alt="Chọn UI Design Skill và UX Animation Skill trong Discovery" width="100%" /> | <img src="./assets/screenshots/02-discovery-mockup.png" alt="Interactive Mockup Preview ở bước Discovery chưa tạo mã nguồn app" width="100%" /> |
+| **3. Bể 5 Coder Chạy Song Song Trên Git Worktrees** | **4. Sản Phẩm Hoàn Thiện Chạy Live (`127.0.0.1:5173`)** |
+| <img src="./assets/screenshots/03-swarm-parallel-coders.png" alt="5 Coder làm việc song song trên Swarm Members" width="100%" /> | <img src="./assets/screenshots/05-pomodoro-live-result.png" alt="Ứng dụng Pomodoro Focus hoàn chỉnh chạy thực tế" width="100%" /> |
+
+<details>
+<summary>🔎 Xem chi tiết cổng kiểm tra <code>AI-Code Security Gate</code> &amp; <code>Cross-Tier Judge</code> trong <code>QA_REPORT.md</code></summary>
+<br />
+<p align="center">
+  <img src="./assets/screenshots/04-security-judge-gate.png" alt="AI-Code Security Gate và Final Verdict trong QA_REPORT.md" width="85%" />
+</p>
+</details>
+
+---
+
 ## Vì sao bộ plugin này khác với các kho prompt trên mạng?
 
 Đa số repo multi-agent trên GitHub chỉ dừng ở mức **tập hợp file markdown đọc cho vui** — khi chạy thật thì các agent sửa đè file của nhau, báo "PASS 100%" bằng cảm tính mà không chạy test, sửa 1 bug nhưng tự ý refactor tung cả repo, và đốt sạch quota ngay ở các bước vặt.
