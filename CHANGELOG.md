@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.5.1 (2026-12-04)
+- **Coder Verify Budget & Fail-Fast `[BLOCKED]` Protocol (`max_local_verify_attempts: 3`):** Capped total local verification failures per coder task/bug to `3` (regardless of whether errors change between attempts) and banned `--watch` / blocking commands inside coder worktrees. Upon hitting the cap or detecting missing `contracts.*` types, coders must stop immediately and emit `[BLOCKED]` on the Swarm Board for `@tech-lead` / `@scrum-master` resolution instead of burning quota in thrashing loops.
+- **Zombie-Working Watchdog (`> 12–15m`):** Documented non-intrusive escalation to `@coordinator` (without per-minute `eta_minutes` deadline nagging) if a worker stays `working` abnormally long without telemetry progress.
+- **Live End-to-End Showcase in `README.md` & `README.vi.md`:** Embedded Swarm Hive Graph replay GIF and cropped screenshots from the real *Pomodoro Focus* run (`0 -> v1.0.0`).
+
 ## v2.5.0 (2026-12-03)
 - **Universal 1-line `npx` Installer (`bin/install.mjs`, `package.json`):** Zero-dependency cross-platform installer for Windows, macOS, and Linux (`--target`, `--uninstall`, `--help`).
 - **Curated UI Design & UX Animation Catalog (`design_skills_catalog.json`):** Added lazy-loaded selection prompts in `/discovery` and `/company` (Gate 1) separating **UI Design** (`ui-ux-pro-max`, `impeccable`, `design-md-presets`) from **UX Animation / Micro-Interactions** (`ux-motion-interactions`, `apple-design`, `framer-motion-perf`, `flutter-motion`).

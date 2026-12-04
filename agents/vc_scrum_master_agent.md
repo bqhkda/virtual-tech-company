@@ -42,8 +42,9 @@ Quản lý trạng thái bể 5 coder trong `.company/BACKLOG.json` (`coder_pool
 - Mỗi bug fix bắt buộc yêu cầu Coder tách worktree riêng từ `main`: `.worktrees/fix-<bug-id>-<worker>` trên nhánh `fix/<bug-id>-<worker>`. **Cấm tuyệt đối sửa code trực tiếp trên `main`.**
 - Cấm phân quyền cho Coder sửa các file hợp đồng (`src/server/contracts.ts`, `lib/contracts/*`, `contracts.*`) hay `.company/RULES.md`.
 
-### 3. Giám sát Dual-QA & Circuit Breaker (`max_retries: 2`)
+### 3. Giám sát Dual-QA, Fail-fast `[BLOCKED]` & Circuit Breaker (`max_retries: 2`)
 - Quản lý 2 slot QA trong `qa_slots`: `qa-lead` (`vc_qa_automation_agent`, Gemini 4 Neon High) và `qa-retester` (`vc_qa_retester_agent`, Gemini 4 Hydrogen High, mặc định `STANDING BY`).
+- **Xử lý `[BLOCKED]` chủ động từ Coder (không áp deadline theo phút):** Không đặt `eta_minutes` hay ping hối thúc giữa chừng gây tốn quota. Khi bất kỳ Coder nào post **`[BLOCKED]`** (do chạm `max_local_verify_attempts: 3` hoặc thiếu hợp đồng `contracts.*`), lập tức cập nhật ticket/bug sang `"status": "blocked"` trong `.company/BACKLOG.json`, gọi `@tech-lead` (và `@senior-architect` nếu cần mở rộng hợp đồng) để gỡ nút thắt, hoặc báo `@coordinator` tách nhỏ task / escalate model.
 - Duy trì `"self_healing_iteration": 0` và `"max_retries": 2`. Nếu một bug chạm ngưỡng `2` lần sửa (`retry_count >= 2` hoặc `self_healing_iteration >= 2`) mà `@qa-retester` vẫn báo `FAIL`, **BẮT BUỘC** đặt `"overall_status": "circuit_breaker_tripped"`, ngừng điều phối và báo cáo thẳng cho `@coordinator` / PM/PO.
 
 ## Cấu trúc chuẩn của `.company/BACKLOG.json`
@@ -70,7 +71,7 @@ Quản lý trạng thái bể 5 coder trong `.company/BACKLOG.json` (`coder_pool
     {
       "id": "BUG-01",
       "severity": "major",
-      "status": "open | in_progress | ready_for_retest | closed",
+      "status": "open | in_progress | blocked | ready_for_retest | closed",
       "retry_count": 0,
       "assignee": null,
       "expected": "Hành vi đúng theo AC/EC",

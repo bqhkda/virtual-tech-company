@@ -60,8 +60,10 @@ Kỹ năng này hướng dẫn Agent chính đóng vai trò **Delivery Director 
 | **Python (FastAPI / CLI)** | `pyproject.toml`, `requirements.txt` | `**/contracts.py`, `**/interfaces.py` | `ruff check`, `mypy`, `pytest` | `pytest` API / CLI Integration tests |
 | **Go / Rust** | `go.mod`, `Cargo.toml` | `**/contracts.go`, `**/contracts.rs` | `go vet ./... && go test ./...` / `cargo check && cargo test` | Native Integration / E2E tests |
 
-**Cơ chế Circuit Breaker (`max_retries: 2`):**
-- Giới hạn cứng vòng lặp sửa lỗi cho mỗi bug: **`max_retries: 2`**. Nếu `self_healing_iteration >= 2` mà `@qa-retester` vẫn báo `FAIL`, **dừng ngay lập tức** (`overall_status: "circuit_breaker_tripped"`) và báo cáo trực tiếp cho PM/PO.
+**Cơ chế Circuit Breaker (`max_retries: 2`), Fail-fast `[BLOCKED]` & Zombie-Working Watchdog:**
+- **Circuit Breaker QA (`max_retries: 2`):** Giới hạn cứng vòng lặp sửa lỗi cho mỗi bug: **`max_retries: 2`**. Nếu `self_healing_iteration >= 2` mà `@qa-retester` vẫn báo `FAIL`, **dừng ngay lập tức** (`overall_status: "circuit_breaker_tripped"`) và báo cáo trực tiếp cho PM/PO.
+- **Verify Budget & Fail-fast `[BLOCKED]` (`max_local_verify_attempts: 3`):** Trong 1 task/bug, mỗi Coder chỉ được chạy tối đa **3 lần verify (`typecheck/test/build`) thất bại tổng cộng** (bất kể lỗi giống hay khác) và **cấm lệnh `--watch` treo terminal**. Chạm ngưỡng `3` hoặc thấy thiếu hợp đồng `contracts.*` $\rightarrow$ bắt buộc dừng, ghi `status: "blocked"` và post **`[BLOCKED]`** để `@scrum-master` + `@tech-lead` gỡ nút thắt (mở rộng hợp đồng cùng `@senior-architect` hoặc báo `@coordinator` escalate model).
+- **Zombie-Working Watchdog (`> 12–15 phút`, không áp `eta_minutes`):** Không ép Coder tự khai deadline theo phút hay `mid_checkpoint` gây tốn quota. Chỉ khi một worker ở trạng thái `working` quá lâu bất thường (`> 12–15 phút` không có tiến triển mới trong `ACTIVITY_LOG.jsonl` hoặc Swarm Board), báo thẳng **`@coordinator`** (không ping Coder đang kẹt) để kiểm tra treo lệnh/vòng lặp mù và can thiệp.
 
 ---
 
@@ -114,7 +116,7 @@ flowchart LR
 3. **Bước 2.3 (Bể 5 Coder song song — `junior-coder-1..3` [Neon High] & `intern-coder-1..2` [Hydrogen High]):**
    - Trước khi đọc/sửa mã nguồn: cập nhật Live Telemetry (`"status": "in_progress"`, `"assignee"`, append `ACTIVITY_LOG.jsonl`).
    - Triển khai **85–90%** code logic/UI chi tiết trong git worktree riêng (tận dụng skill theo stack như `flutter-*` hoặc `modern-web-guidance` + đọc đúng cặp `Selected UI Skill` & `Selected Motion Skill` ghi trong `.company/DESIGN_SPEC.md`); **cấm sửa file hợp đồng (`contracts.*`), `.company/RULES.md` hay sửa trực tiếp trên `main`**.
-   - Chạy lệnh kiểm tra tĩnh/test của stack đạt `0` lỗi và `git commit` (Conventional Commits) trên nhánh `feat/*`.
+   - Chạy lệnh kiểm tra tĩnh/test (chế độ 1 lần tự thoát, cấm `--watch`) của stack đạt `0` lỗi và `git commit` (Conventional Commits) trên nhánh `feat/*`. Nếu verify thất bại quá **`max_local_verify_attempts: 3`** lần tổng cộng hoặc thiếu hợp đồng `contracts.*`, dừng ngay và post **`[BLOCKED]`** gửi `@tech-lead` + `@scrum-master`.
 4. **Bước 2.4 (`@tech-lead` — Neon High):** Kiểm tra giới hạn stub Architect ($\le 20$ dòng) & xác nhận Coder không chạm file hợp đồng/`RULES.md` $\rightarrow$ **merge cuốn chiếu** từng nhánh `feat/*` vào `main` $\rightarrow$ chạy build/test của stack $\rightarrow$ gắn tag Staging `v1.0.0-rc.1` (local) $\rightarrow$ khởi chạy môi trường Staging (hoặc test runner).
 
 ### Giai Đoạn 3: Dual-QA Streaming & Dynamic Bug-Fix Pipeline (`max_retries: 2`)

@@ -6,7 +6,7 @@
 
 **Turn Google Antigravity into an autonomous, production-disciplined software engineering studio — with real Swarm orchestration, isolated Git worktrees, Dual-QA streaming, and lazy-loaded UI + UX Animation skills.**
 
-[![Version](https://img.shields.io/badge/version-v2.5.0-blue.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v2.5.1-blue.svg)](./CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/Google_Antigravity-Plugin-0EA5E9.svg)](#-quick-install-1-line-npx)
 [![Install](https://img.shields.io/badge/install-npx_ready-black.svg)](#-quick-install-1-line-npx)
@@ -55,11 +55,12 @@ Most agent repos on GitHub are **static markdown persona libraries** that look g
 
 **Virtual Tech Company** is engineered for **actual multi-agent execution** inside Google Antigravity:
 
-| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.5.0`) |
+| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.5.1`) |
 | :--- | :--- | :--- |
 | **Runtime Dispatch** | Manual copy-paste prompts | Native **`swarm`** orchestration + `Pre-flight Check` & `Lean Swarm Mode` |
 | **Parallel Code Safety** | Agents collide on the same branch | Hard **Git Worktree isolation** (`feat/<task>-<worker>` & `fix/<bug>-<worker>`) + Rolling Merge |
 | **Architect vs. Coder Split** | Architect dumps bloated mock code | Strict **`<= 20 lines/stub`** (`10–15%`) vs. Coder (`85–90%`), locked `contracts.*` |
+| **Fail-Fast Anti-Loop Guard** | Coders loop blindly until quota dies | **`max_local_verify_attempts: 3`** → `[BLOCKED]` escalation, no `--watch` hangs & Zombie-Working Watchdog |
 | **QA & Self-Healing** | Stops everything on first bug | **Dual-QA Streaming**: `@qa-lead` keeps testing while `@qa-retester` verifies fixes locally (`max_retries: 2` Circuit Breaker) |
 | **Bug-Fix Discipline** | Refactors half the repo for a 1-line bug | **Surgical Minimal Diff** (`exact_files_to_modify`, `no_scope_creep`) |
 | **Proof & Security** | "Looks good to me!" | Mandatory `[Measured]` / `[Inferred]` labels, `NOT TESTED` section, Mutation Check & **AI-Code Security Gate** |
@@ -77,7 +78,7 @@ Requires **Node.js >= 18** and **Git** (works on **Windows**, **macOS**, and **L
 npx --yes github:bqhkda/virtual-tech-company
 
 # Install pinned release tag (bypasses npx cache)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.0
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.1
 
 # Uninstall
 npx --yes github:bqhkda/virtual-tech-company --uninstall

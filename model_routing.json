@@ -39,6 +39,11 @@
   "circuit_breaker": {
     "enabled": true,
     "max_retries": 2,
+    "max_local_verify_attempts": 3,
+    "forbid_watch_mode_commands": true,
+    "fail_fast_blocker_tag": "[BLOCKED]",
+    "zombie_working_watchdog_minutes": 15,
+    "no_per_minute_eta_ping": true,
     "flow": "qa-lead / qa-retester -> scrum-master -> coder(fix/<bug-id>-<worker>) -> tech-lead -> qa-retester",
     "on_exceed": "halt_and_report_to_pm_po"
   },
@@ -49,6 +54,7 @@
     "escalate_display_name": "Gemini 4 Carbon (High)",
     "trigger_conditions": [
       "Bug retry_count >= 1 (approaching Circuit Breaker max_retries: 2) where Neon failed to resolve root cause",
+      "Coder emits [BLOCKED] after hitting max_local_verify_attempts (3) or worker stays in zombie working state (> 12-15m without telemetry progress)",
       "Complex multi-worktree merge conflict requiring Neon (XHigh) or Carbon (Medium/High) escalation",
       "Explicit PM/PO request for deep architectural/security edge-case analysis"
     ]

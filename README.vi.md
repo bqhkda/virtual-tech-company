@@ -6,7 +6,7 @@
 
 **Biến Google Antigravity thành một studio phát triển phần mềm đa-agent hoàn chỉnh — điều phối Swarm thực tế, cô lập Git worktree, Dual-QA Streaming, tối ưu quota Pro/Ultra và chọn động Skill UI + UX Animation.**
 
-[![Version](https://img.shields.io/badge/version-v2.5.0-blue.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v2.5.1-blue.svg)](./CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](./LICENSE)
 [![English README](https://img.shields.io/badge/docs-English_README-0EA5E9.svg)](./README.md)
 
@@ -49,7 +49,7 @@
 **Virtual Tech Company** giải quyết triệt để các lỗi đó:
 - **`Swarm-First` & Cô lập `Git Worktree`:** 5 Coder làm việc trên các nhánh tách biệt (`feat/*` & `fix/<bug-id>-<worker>`), tuyệt đối không sửa trực tiếp lên `main`, merge cuốn chiếu qua `@tech-lead`.
 - **Single-Writer Telemetry:** Chỉ `@scrum-master` (hoặc `@coordinator`) ghi `.company/BACKLOG.json`; toàn bộ worker khác ghi log append-only vào `ACTIVITY_LOG.jsonl` và báo qua `post_message` $\rightarrow$ không bao giờ xảy ra race condition.
-- **Dual-QA Streaming (`max_retries: 2` Circuit Breaker):** `@qa-lead` chạy xuyên suốt bộ test không dừng chờ; hễ gặp bug là `@scrum-master` giao coder rảnh sửa song song và `@qa-retester` (mặc định `STANDING BY` tốn 0 quota) chỉ thức dậy kiểm tra cục bộ sau khi merge bản vá.
+- **Dual-QA Streaming (`max_retries: 2`), Fail-fast `[BLOCKED]` (`max_local_verify_attempts: 3`) & Zombie Watchdog:** `@qa-lead` chạy xuyên suốt bộ test không dừng chờ; `@qa-retester` (mặc định `STANDING BY` tốn 0 quota) chỉ thức dậy retest cục bộ. Coder chạm trần `3` lần verify fail hoặc vướng hợp đồng `contracts.*` phải dừng và post `[BLOCKED]` ngay (cấm lệnh `--watch`), tránh tự xoay mù đốt quota.
 - **Kỷ luật chất lượng thật:** `Surgical Minimal Diff` cho `/quick` & `fix/*`, `AI-Code Security Gate`, `Anti-Generic UI Gate`, Mutation Check cho `Must Not Break`, nhãn `[Measured]/[Inferred]` và mục `NOT TESTED` minh bạch.
 - **Pure-Gemini Smart-Tier (`Pro` & `Ultra` Safe):** Không lệ thuộc Claude, không bật `Neon XHigh` hay `Carbon High` làm mặc định ở bước lặp lại; tự kích hoạt **`Lean Swarm Mode`** khi quota `< 25%` hoặc trên gói **Antigravity Pro**.
 
@@ -64,7 +64,7 @@ Yêu cầu: **Node.js >= 18** và **Git** đã cài sẵn trên máy.
 npx --yes github:bqhkda/virtual-tech-company
 
 # Hoặc cài đúng phiên bản theo tag (tránh cache cũ của npx)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.0
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.1
 
 # Gỡ cài đặt khi cần
 npx --yes github:bqhkda/virtual-tech-company --uninstall
