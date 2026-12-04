@@ -2,12 +2,14 @@
 
 <img src="assets/logo.svg" alt="Virtual Tech Company Logo" width="84" />
 
-# Virtual Tech Company (Công Ty Công Nghệ Ảo v2.5)
+# Virtual Tech Company — Mô Hình Công Ty Công Nghệ Ảo Cho Google Antigravity
 
-**Biến Google Antigravity thành một studio phát triển phần mềm đa-agent hoàn chỉnh — điều phối Swarm thực tế, cô lập Git worktree, Dual-QA Streaming, tối ưu quota Pro/Ultra và chọn động Skill UI + UX Animation.**
+**Biến Google Antigravity thành một studio phát triển phần mềm đa-agent hoàn chỉnh — điều phối Swarm thực tế, cô lập Git worktree, Dual-QA Streaming, chặn vòng lặp `[BLOCKED]`, tối ưu quota Pro/Ultra và chọn động Skill UI + UX Animation.**
 
-[![Version](https://img.shields.io/badge/version-v2.5.1-blue.svg)](./CHANGELOG.md)
-[![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](./LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/bqhkda/virtual-tech-company?color=blue&label=release)](https://github.com/bqhkda/virtual-tech-company/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/bqhkda/virtual-tech-company?style=flat&color=F59E0B)](https://github.com/bqhkda/virtual-tech-company/stargazers)
+[![GitHub Last Commit](https://img.shields.io/github/last-commit/bqhkda/virtual-tech-company?color=0EA5E9)](https://github.com/bqhkda/virtual-tech-company/commits/main)
+[![License](https://img.shields.io/github/license/bqhkda/virtual-tech-company?color=green)](./LICENSE)
 [![English README](https://img.shields.io/badge/docs-English_README-0EA5E9.svg)](./README.md)
 
 </div>
@@ -16,10 +18,10 @@
 
 ## 🎬 Demo Chạy Thực Tế: Xây Dựng App *Pomodoro Focus* Từ Số 0 Tới `v1.0.0`
 
-Ảnh và video trích xuất trực tiếp từ quá trình chạy thật **`/discovery` $\rightarrow$ Duyệt Gate 1 $\rightarrow$ `/company`** (`67/67` Vitest + Chromium E2E `PASS`, `0` lỗi bảo mật tại `AI-Code Security Gate`):
+Ảnh và video trích xuất trực tiếp từ quá trình chạy thật **`/discovery` → Duyệt Gate 1 → `/company`** (`67/67` Vitest + Chromium E2E `PASS`, `0` lỗi bảo mật tại `AI-Code Security Gate`):
 
 <div align="center">
-  <img src="./assets/screenshots/swarm-hive-replay.gif" alt="Replay đồ thị Hive Swarm chạy thực tế 37 bước" width="540" />
+  <img src="./assets/screenshots/swarm-hive-replay.gif" alt="Replay đồ thị Google Antigravity Swarm Hive chạy thực tế 10 AI Agent xây dựng Pomodoro Focus" width="540" />
   <br />
   <sub><b>Replay Swarm Hive Graph thực tế:</b> Coordinator + Senior Architect (Carbon) + Tech Lead (Neon) + Scrum Master (Hydrogen) + 5 Coder trên Git Worktree + Dual-QA</sub>
 </div>
@@ -28,15 +30,15 @@
 
 | 1. Hỏi chọn Skill UI Design & UX Animation (`/discovery`) | 2. Mockup Tương Tác Chạy Thử Trước Khi Code App (`:8765`) |
 | :---: | :---: |
-| <img src="./assets/screenshots/01-skill-picker.png" alt="Chọn UI Design Skill và UX Animation Skill trong Discovery" width="100%" /> | <img src="./assets/screenshots/02-discovery-mockup.png" alt="Interactive Mockup Preview ở bước Discovery chưa tạo mã nguồn app" width="100%" /> |
+| <img src="./assets/screenshots/01-skill-picker.png" alt="Chọn UI Design Skill và UX Animation Skill trong quy trình Discovery của Google Antigravity" width="100%" /> | <img src="./assets/screenshots/02-discovery-mockup.png" alt="Interactive Mockup Preview chạy localhost ở bước Zero-Code Discovery trước khi viết code ứng dụng" width="100%" /> |
 | **3. Bể 5 Coder Chạy Song Song Trên Git Worktrees** | **4. Sản Phẩm Hoàn Thiện Chạy Live (`127.0.0.1:5173`)** |
-| <img src="./assets/screenshots/03-swarm-parallel-coders.png" alt="5 Coder làm việc song song trên Swarm Members" width="100%" /> | <img src="./assets/screenshots/05-pomodoro-live-result.png" alt="Ứng dụng Pomodoro Focus hoàn chỉnh chạy thực tế" width="100%" /> |
+| <img src="./assets/screenshots/03-swarm-parallel-coders.png" alt="Bể 5 Coder AI chạy song song trên Git worktree độc lập trong Antigravity Swarm" width="100%" /> | <img src="./assets/screenshots/05-pomodoro-live-result.png" alt="Ứng dụng Pomodoro Focus hoàn chỉnh chạy thực tế được xây dựng bởi Virtual Tech Company" width="100%" /> |
 
 <details>
 <summary>🔎 Xem chi tiết cổng kiểm tra <code>AI-Code Security Gate</code> &amp; <code>Cross-Tier Judge</code> trong <code>QA_REPORT.md</code></summary>
 <br />
 <p align="center">
-  <img src="./assets/screenshots/04-security-judge-gate.png" alt="AI-Code Security Gate và Final Verdict trong QA_REPORT.md" width="85%" />
+  <img src="./assets/screenshots/04-security-judge-gate.png" alt="Báo cáo AI-Code Security Gate và Cross-Tier Brutal Judge trong QA_REPORT.md" width="85%" />
 </p>
 </details>
 
@@ -48,7 +50,7 @@
 
 **Virtual Tech Company** giải quyết triệt để các lỗi đó:
 - **`Swarm-First` & Cô lập `Git Worktree`:** 5 Coder làm việc trên các nhánh tách biệt (`feat/*` & `fix/<bug-id>-<worker>`), tuyệt đối không sửa trực tiếp lên `main`, merge cuốn chiếu qua `@tech-lead`.
-- **Single-Writer Telemetry:** Chỉ `@scrum-master` (hoặc `@coordinator`) ghi `.company/BACKLOG.json`; toàn bộ worker khác ghi log append-only vào `ACTIVITY_LOG.jsonl` và báo qua `post_message` $\rightarrow$ không bao giờ xảy ra race condition.
+- **Single-Writer Telemetry:** Chỉ `@scrum-master` (hoặc `@coordinator`) ghi `.company/BACKLOG.json`; toàn bộ worker khác ghi log append-only vào `ACTIVITY_LOG.jsonl` và báo qua `post_message` → không bao giờ xảy ra race condition.
 - **Dual-QA Streaming (`max_retries: 2`), Fail-fast `[BLOCKED]` (`max_local_verify_attempts: 3`) & Zombie Watchdog:** `@qa-lead` chạy xuyên suốt bộ test không dừng chờ; `@qa-retester` (mặc định `STANDING BY` tốn 0 quota) chỉ thức dậy retest cục bộ. Coder chạm trần `3` lần verify fail hoặc vướng hợp đồng `contracts.*` phải dừng và post `[BLOCKED]` ngay (cấm lệnh `--watch`), tránh tự xoay mù đốt quota.
 - **Kỷ luật chất lượng thật:** `Surgical Minimal Diff` cho `/quick` & `fix/*`, `AI-Code Security Gate`, `Anti-Generic UI Gate`, Mutation Check cho `Must Not Break`, nhãn `[Measured]/[Inferred]` và mục `NOT TESTED` minh bạch.
 - **Pure-Gemini Smart-Tier (`Pro` & `Ultra` Safe):** Không lệ thuộc Claude, không bật `Neon XHigh` hay `Carbon High` làm mặc định ở bước lặp lại; tự kích hoạt **`Lean Swarm Mode`** khi quota `< 25%` hoặc trên gói **Antigravity Pro**.
@@ -71,6 +73,25 @@ npx --yes github:bqhkda/virtual-tech-company --uninstall
 ```
 
 Script tự cài gọn vào `~/.gemini/config/plugins/virtual-tech-company` (`%USERPROFILE%\.gemini\config\plugins\virtual-tech-company` trên Windows) và tự cấp quyền chạy trên macOS/Linux. Cài xong, mở cuộc hội thoại mới trong Antigravity để dùng ngay.
+
+---
+
+## 🚀 Cách Sử Dụng Nhanh (Usage)
+
+Sau khi cài xong, mở thư mục dự án trong Google Antigravity và gõ một trong 3 lệnh sau:
+
+```text
+# 1. Nên chạy trước cho ý tưởng mới: phản biện, chọn Skill UI/Motion & xem thử Mockup (chưa viết code app)
+/discovery Xây dựng web app quản lý chi tiêu cá nhân tối giản, hỗ trợ dark mode và biểu đồ theo tháng
+
+# 2. Chạy toàn bộ dây chuyền đa-agent (tự kế thừa .company/ từ /discovery nếu có, dừng duyệt tại Gate 1 & Gate 2)
+/company Triển khai ứng dụng quản lý chi tiêu đã chốt trong .company/PRD.md
+
+# 3. Fast Track cho sửa bug nhỏ, chỉnh giao diện hoặc refactor cục bộ (Surgical Minimal Diff)
+/quick Sửa lỗi tràn header trên màn hình mobile < 375px và chạy kiểm tra build/test
+```
+
+- **Tự động nhận diện Tech Stack:** Web / Node.js (`TypeScript`, `React`, `Vite`, `Next.js`), `Flutter / Dart`, `Python` (`FastAPI`, CLI), `Go`, `Rust`.
 
 ---
 
@@ -105,7 +126,7 @@ Chỉ đọc đúng **1 skill UI + 1 skill Animation** được bạn chọn t�
 | Swarm Slot | Agent | Model Mặc Định | Vai trò |
 | :--- | :--- | :--- | :--- |
 | `senior-architect` | `vc_architect_agent` | **Gemini 4 Carbon (Medium)** | Kiến trúc, schema & stub `<= 20` dòng |
-| `ba-agent` | `vc_ba_agent` | **Gemini 4 Neon (High)** | Phản biện $\ge 5$ edge case, `PRD.md` |
+| `ba-agent` | `vc_ba_agent` | **Gemini 4 Neon (High)** | Phản biện ≥ 5 edge case, `PRD.md` |
 | `tech-lead` | `vc_tech_lead_agent` | **Gemini 4 Neon (High)** | Merge Gate, Security Gate & Judge |
 | `junior-coder-1..3` | `vc_junior_coder_agent` | **Gemini 4 Neon (High)** | Triển khai logic/UI trên worktree |
 | `qa-lead` | `vc_qa_automation_agent` | **Gemini 4 Neon (High)** | Discovery QA chạy xuyên suốt |

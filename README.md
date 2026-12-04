@@ -2,13 +2,14 @@
 
 <img src="assets/logo.svg" alt="Virtual Tech Company Logo" width="84" />
 
-# Virtual Tech Company (Multi-Agent Studio)
+# Virtual Tech Company — Multi-Agent Studio Plugin for Google Antigravity
 
-**Turn Google Antigravity into an autonomous, production-disciplined software engineering studio — with real Swarm orchestration, isolated Git worktrees, Dual-QA streaming, and lazy-loaded UI + UX Animation skills.**
+**Turn Google Antigravity into an autonomous, production-disciplined software engineering studio — with real Swarm orchestration, isolated Git worktrees, Dual-QA streaming, fail-fast `[BLOCKED]` guards, and lazy-loaded UI + UX Animation skills.**
 
-[![Version](https://img.shields.io/badge/version-v2.5.1-blue.svg)](./CHANGELOG.md)
-[![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](./LICENSE)
-[![Platform](https://img.shields.io/badge/Google_Antigravity-Plugin-0EA5E9.svg)](#-quick-install-1-line-npx)
+[![GitHub Release](https://img.shields.io/github/v/release/bqhkda/virtual-tech-company?color=blue&label=release)](https://github.com/bqhkda/virtual-tech-company/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/bqhkda/virtual-tech-company?style=flat&color=F59E0B)](https://github.com/bqhkda/virtual-tech-company/stargazers)
+[![GitHub Last Commit](https://img.shields.io/github/last-commit/bqhkda/virtual-tech-company?color=0EA5E9)](https://github.com/bqhkda/virtual-tech-company/commits/main)
+[![License](https://img.shields.io/github/license/bqhkda/virtual-tech-company?color=green)](./LICENSE)
 [![Install](https://img.shields.io/badge/install-npx_ready-black.svg)](#-quick-install-1-line-npx)
 
 **[🇻🇳 Đọc bản Tiếng Việt chi tiết (Vietnamese Guide)](./README.vi.md)** · **[Changelog](./CHANGELOG.md)** · **[Third-Party Credits](./THIRD_PARTY_NOTICES.md)**
@@ -23,10 +24,10 @@
 
 ## 🎬 Real End-to-End Run: Building *Pomodoro Focus* (`0 → v1.0.0`)
 
-Captured directly from running `/discovery` $\rightarrow$ Gate 1 $\rightarrow$ `/company` on a live **React + Vite + Tailwind** app (`67/67` Vitest + Chromium E2E tests `PASS`, `0` self-healing retries, `AI-Code Security Gate: CLEAN`):
+Captured directly from running `/discovery` → Gate 1 → `/company` on a live **React + Vite + Tailwind** app (`67/67` Vitest + Chromium E2E tests `PASS`, `0` self-healing retries, `AI-Code Security Gate: CLEAN`):
 
 <div align="center">
-  <img src="./assets/screenshots/swarm-hive-replay.gif" alt="Virtual Tech Company Swarm Hive Graph Live Replay (37 posts over 42m)" width="540" />
+  <img src="./assets/screenshots/swarm-hive-replay.gif" alt="Google Antigravity Swarm Hive Graph Live Replay — 10 Virtual Tech Company AI Agents orchestrating Pomodoro Focus in real time" width="540" />
   <br />
   <sub><b>Live Antigravity Swarm Hive Replay:</b> Coordinator + Architect (Carbon) + Tech Lead (Neon) + Scrum Master (Hydrogen) + 5 Parallel Worktree Coders + Dual-QA</sub>
 </div>
@@ -35,15 +36,15 @@ Captured directly from running `/discovery` $\rightarrow$ Gate 1 $\rightarrow$ `
 
 | 1. Interactive UI & Motion Skill Picker (`/discovery`) | 2. Zero-Code Discovery Mockup (`localhost:8765`) |
 | :---: | :---: |
-| <img src="./assets/screenshots/01-skill-picker.png" alt="Mandatory UI Design and UX Animation Skill Selection" width="100%" /> | <img src="./assets/screenshots/02-discovery-mockup.png" alt="Interactive Discovery Mockup Preview before writing any app code" width="100%" /> |
+| <img src="./assets/screenshots/01-skill-picker.png" alt="Virtual Tech Company Discovery interactive UI Design and UX Animation skill selector in Google Antigravity" width="100%" /> | <img src="./assets/screenshots/02-discovery-mockup.png" alt="Zero-Code Discovery interactive HTML mockup preview running on localhost before generating source code" width="100%" /> |
 | **3. 5 Parallel Coders on Isolated Git Worktrees** | **4. AI-Code Security Gate & Delivered App (`127.0.0.1:5173`)** |
-| <img src="./assets/screenshots/03-swarm-parallel-coders.png" alt="Swarm Members: 5 coders working in parallel across Neon and Hydrogen" width="100%" /> | <img src="./assets/screenshots/05-pomodoro-live-result.png" alt="Delivered Pomodoro Focus Live App" width="100%" /> |
+| <img src="./assets/screenshots/03-swarm-parallel-coders.png" alt="Five parallel AI coders working on isolated Git worktrees across Gemini Neon and Hydrogen tiers in Antigravity Swarm" width="100%" /> | <img src="./assets/screenshots/05-pomodoro-live-result.png" alt="Production Pomodoro Focus web application built autonomously by Virtual Tech Company multi-agent workflow" width="100%" /> |
 
 <details>
 <summary>🔎 View <code>QA_REPORT.md</code> — AI-Code Security Gate &amp; Cross-Tier Judge Audit (<code>Accept</code>)</summary>
 <br />
 <p align="center">
-  <img src="./assets/screenshots/04-security-judge-gate.png" alt="AI-Code Security Gate and Final Verdict in QA_REPORT.md" width="85%" />
+  <img src="./assets/screenshots/04-security-judge-gate.png" alt="AI-Code Security Gate and Cross-Tier Brutal Judge verification report in QA_REPORT.md" width="85%" />
 </p>
 </details>
 
@@ -85,6 +86,26 @@ npx --yes github:bqhkda/virtual-tech-company --uninstall
 ```
 
 The installer deploys cleanly to `~/.gemini/config/plugins/virtual-tech-company` (`%USERPROFILE%\.gemini\config\plugins\virtual-tech-company` on Windows) and preserves Unix executable permissions. Open a new Antigravity session after installing.
+
+---
+
+## 🚀 Usage (30-Second Quickstart)
+
+Once installed, open your project folder in Google Antigravity and invoke any of the three slash workflows:
+
+```text
+# 1. Recommended for new products: clarify requirements, pick UI/Motion skills & preview mockup (zero app code)
+/discovery Build a personal finance & subscription tracker web app with clean dark mode
+
+# 2. Full multi-agent execution (inherits .company/ from /discovery if available, stops at Gate 1 & Gate 2)
+/company Build the subscription tracker approved in .company/PRD.md
+
+# 3. Fast Track for bug fixes, small UI tweaks, or focused refactors (Surgical Minimal Diff)
+/quick Fix mobile header overflow on screens < 375px and run static typecheck + tests
+```
+
+- **Supported Tech Stacks (Auto-Detected):** Web / Node.js (`TypeScript`, `React`, `Vite`, `Next.js`), `Flutter / Dart`, `Python` (`FastAPI`, CLI), `Go`, and `Rust`.
+- **Two Human Approval Gates:** Review & approve **Gate 1** (`PRD.md` + `DESIGN_SPEC.md`) before coding begins, then accept **Gate 2** (`HANDOVER.md` + `CHANGELOG.md`) after `Dual-QA` (`100% PASS`) and `AI-Code Security Gate`.
 
 ---
 
