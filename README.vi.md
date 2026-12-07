@@ -66,7 +66,7 @@ Yêu cầu: **Node.js >= 18** và **Git** đã cài sẵn trên máy.
 npx --yes github:bqhkda/virtual-tech-company
 
 # Hoặc cài đúng phiên bản theo tag (tránh cache cũ của npx)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.1
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.2
 
 # Gỡ cài đặt khi cần
 npx --yes github:bqhkda/virtual-tech-company --uninstall
@@ -113,11 +113,11 @@ Chỉ đọc đúng **1 skill UI + 1 skill Animation** được bạn chọn t�
   - `impeccable`: Bộ từ vựng thiết kế, audit & polish chống UI AI rập khuôn trên Web/iOS/Android.
   - `design-md-presets`: 12 preset `DESIGN.md` chuẩn sản phẩm (`stripe`, `vercel`, `notion`, `apple`, `figma`, `airbnb`, `supabase`, `claude`, `raycast`, `framer`, `cursor`, `spotify`) nạp thẳng vào **StitchMCP**.
   - `/canvas-design`: Thiết kế poster / visual art xuất `.png` / `.pdf`.
-- **Nhóm UX Animation (Vuốt chạm, Popup, Menu, Sidebar, Drawer):**
-  - `ux-motion-interactions` *(Emil Kowalski)*: Đóng/mở popup & menu neo gốc (`origin-aware`), sidebar/drawer trượt mượt, vuốt chạm 1:1 và GPU 60/120fps.
-  - `/apple-design`: Vật lý Apple (interruptible springs, velocity handoff, translucent depth, optical typography).
-  - `framer-motion-perf`: Motion / Framer Motion tối ưu cho React/Next.js (`AnimatePresence`, `layoutId`, `useMotionValue` kéo vuốt không re-render, `LazyMotion`).
-  - `flutter-motion`: Chuẩn animation & gesture Flutter (`SpringSimulation`, `DraggableScrollableSheet`, `showGeneralDialog`, `Drawer`, `Hero`, `disableAnimations`).
+- **Nhóm UX Animation, Xúc giác & Haptics (Vuốt chạm, Nhấn giữ, Popup, Menu, Sidebar, Drawer):**
+  - `ux-motion-interactions` *(Emil Kowalski)*: Đóng/mở popup & menu neo gốc (`origin-aware`), sidebar/drawer, vuốt chạm 1:1, nhấn giữ `hold-to-confirm`, tactile press & Web haptics 60/120fps.
+  - `/apple-design`: Vật lý Apple (interruptible springs, velocity handoff, translucent depth, optical typography & multimodal haptics).
+  - `framer-motion-perf`: Motion / Framer Motion tối ưu cho React/Next.js (`AnimatePresence`, `layoutId`, `useMotionValue` kéo vuốt không re-render, `whileTap` & `hold-to-confirm`).
+  - `flutter-motion`: Chuẩn animation, xúc giác & rung haptic Flutter (`SpringSimulation`, `DraggableScrollableSheet`, `showGeneralDialog`, `AnimatedScale`, `LongPress`, `HapticFeedback`, `disableAnimations`).
 
 ---
 

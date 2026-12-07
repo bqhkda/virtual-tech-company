@@ -56,7 +56,7 @@ Most agent repos on GitHub are **static markdown persona libraries** that look g
 
 **Virtual Tech Company** is engineered for **actual multi-agent execution** inside Google Antigravity:
 
-| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.5.1`) |
+| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.5.2`) |
 | :--- | :--- | :--- |
 | **Runtime Dispatch** | Manual copy-paste prompts | Native **`swarm`** orchestration + `Pre-flight Check` & `Lean Swarm Mode` |
 | **Parallel Code Safety** | Agents collide on the same branch | Hard **Git Worktree isolation** (`feat/<task>-<worker>` & `fix/<bug>-<worker>`) + Rolling Merge |
@@ -65,7 +65,7 @@ Most agent repos on GitHub are **static markdown persona libraries** that look g
 | **QA & Self-Healing** | Stops everything on first bug | **Dual-QA Streaming**: `@qa-lead` keeps testing while `@qa-retester` verifies fixes locally (`max_retries: 2` Circuit Breaker) |
 | **Bug-Fix Discipline** | Refactors half the repo for a 1-line bug | **Surgical Minimal Diff** (`exact_files_to_modify`, `no_scope_creep`) |
 | **Proof & Security** | "Looks good to me!" | Mandatory `[Measured]` / `[Inferred]` labels, `NOT TESTED` section, Mutation Check & **AI-Code Security Gate** |
-| **UI & UX Motion** | Single generic style hardcoded | Interactive choice of **UI Design Skill** + **UX Animation Skill** (lazy-loaded) |
+| **UI & UX Motion** | Single generic style hardcoded | Interactive **UI Design** + **UX Motion / Tactile / Long-Press / Haptics** skills (deep lazy-loaded) |
 | **Quota Efficiency** | Burns top-tier model everywhere | **Pure-Gemini Smart-Tier** (compatible with Antigravity **Pro** & **Ultra**) |
 
 ---
@@ -79,7 +79,7 @@ Requires **Node.js >= 18** and **Git** (works on **Windows**, **macOS**, and **L
 npx --yes github:bqhkda/virtual-tech-company
 
 # Install pinned release tag (bypasses npx cache)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.1
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.2
 
 # Uninstall
 npx --yes github:bqhkda/virtual-tech-company --uninstall

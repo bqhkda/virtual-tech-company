@@ -24,3 +24,12 @@ Quy chuẩn xây dựng chuyển động mượt **60/120fps** và tương tác 
    - Bọc vùng animate độc lập nặng trong `RepaintBoundary` khi cần; luôn `dispose()` mọi `AnimationController` trong `State.dispose()`.
 6. **Tôn trọng Accessibility (`disableAnimations`):**
    - Kiểm tra `MediaQuery.disableAnimationsOf(context)` (hoặc `accessibleNavigation`): khi bật, giảm `duration` về `Duration.zero` hoặc chuyển sang `FadeTransition` ngắn, giữ nguyên phản hồi ngữ nghĩa (`Semantics`).
+7. **Phản hồi Xúc giác, Nhấn giữ & Haptic Touch (`HapticFeedback` + `LongPress` + `Tactile Press`):**
+   - **Tactile Press Scale:** Mọi nút CTA chính, thẻ chọn vai trò, chip bộ lọc quan trọng cần có độ lún vật lý nhẹ khi chạm (`AnimatedScale` `1.0 -> 0.96–0.97` trong `80–110ms`, `Curves.easeOutCubic`, trả về mượt khi nhả/hủy chạm) kết hợp hiệu ứng nền chuẩn OS (`InkWell` Material 3 trên Android, opacity/scale trên iOS Cupertino).
+   - **Haptic Feedback (đồng bộ đúng frame chuyển động — không spam rung trên mọi tap vặt):**
+     - `HapticFeedback.selectionClick()`: đổi tab, gạt switch, chọn bước/option trong Wizard hoặc cuộn snap điểm.
+     - `HapticFeedback.lightImpact()`: bấm CTA chính, mở/đóng Bottom Sheet, kéo thẻ chạm ngưỡng snap.
+     - `HapticFeedback.mediumImpact()` / `heavyImpact()`: hoàn tất thao tác quan trọng (xác nhận KYC/Submit, hoàn thành **Long-Press**), hoặc báo lỗi biên.
+   - **Nhấn giữ bất đối xứng (`Long-Press` / Hold-to-Confirm & Context Menu):**
+     - Với hành động cần chủ đích (xóa, reset, xác nhận nhạy cảm, mở preview/context menu): dùng `Listener` (`onPointerDown`/`Up`/`Cancel`) hoặc `GestureDetector` (`onLongPress*`) gắn `AnimationController` chạy **`Curves.linear`** trong pha giữ (`500–800ms`, hiển thị vòng/thanh tiến trình trung thực theo thời gian), bắn `HapticFeedback.mediumImpact()` đúng frame hoàn tất; nếu người dùng buông tay dở chừng thì thu hồi tức thì bằng `Curves.easeOutCubic` (`120–160ms`).
+     - Bảo đảm vùng chạm tối thiểu `48×48dp` (Android) / `44×44pt` (iOS) và không chặn cử chỉ vuốt mép quay lại của hệ điều hành.

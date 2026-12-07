@@ -7,9 +7,9 @@ description: "UX micro-interaction and motion engineering skill (based on Emil K
 
 Bộ kỹ năng chuyên biệt về **trải nghiệm chuyển động UX** (tổng hợp có bản quyền MIT từ `emilkowalski/skills`: `animate`, `gestures`, `animation-performance`), tập trung vào các tương tác thường xuyên nhất của sản phẩm: **vuốt chạm, đóng/mở popup, modal, dropdown menu, popover, sidebar, bottom sheet/drawer và toast**.
 
-## Tài liệu tham chiếu chi tiết (Đọc theo đúng nhu cầu)
+## Tài liệu tham chiếu chi tiết (BẮT BUỘC đọc thêm file con phù hợp)
 - **Đóng/mở Popup, Modal, Menu, Popover, Sidebar & chọn đường cong Easing:** đọc [references/animate.md](./references/animate.md)
-- **Vuốt chạm 1:1, Kéo thả Drawer/Sheet, Velocity Projection & Rubber-banding:** đọc [references/gestures.md](./references/gestures.md)
+- **Vuốt chạm 1:1, Kéo thả Drawer/Sheet, Nhấn giữ (Hold-to-Confirm), Velocity Projection & Rubber-banding:** đọc [references/gestures.md](./references/gestures.md)
 - **Tối ưu hiệu năng 60/120fps, GPU Compositor & tránh Layout Thrashing:** đọc [references/animation-performance.md](./references/animation-performance.md)
 
 ## Quy tắc cốt lõi (Áp dụng ngay cho mọi thành phần UX)
@@ -23,6 +23,11 @@ Bộ kỹ năng chuyên biệt về **trải nghiệm chuyển động UX** (t�
 3. **Vuốt chạm (Swipe / Drag Gestures):**
    - Bám ngón tay **1:1** trong vùng hợp lệ, áp dụng lực cản đàn hồi (`rubber-banding`) khi kéo vượt biên.
    - Quyết định đóng/mở dựa trên **vận tốc hất (velocity)** kết hợp ngưỡng khoảng cách — một cú hất nhẹ nhanh vẫn đóng được drawer/sheet.
-4. **Hiệu năng & Accessibility:**
+4. **Phản hồi Xúc giác, Nhấn giữ (Long-Press / Hold-to-Confirm) & Web Haptics:**
+   - **Tactile Press (`:active`):** Mọi nút CTA, thẻ tương tác đều có phản hồi lún vật lý `transform: scale(0.97)` trong `90–110ms` (`ease-out`); khóa hiệu ứng hover sau `@media (hover: hover) and (pointer: fine)` để mobile không bị dính hover ảo khi chạm.
+   - **Nhấn giữ bất đối xứng (`Hold-to-Confirm`):** Pha giữ dùng **`linear`** (`500–800ms`, kèm `user-select: none`, `-webkit-touch-callout: none`, `touch-action` và vòng/thanh tiến trình hiển thị trung thực thời gian); khi nhả tay trước lúc đầy thì thu hồi nhanh bằng `ease-out` (`120ms`).
+   - **Web Haptic Feedback (Progressive Enhancement):** Có thể gọi an toàn `navigator.vibrate?.(10)` (chọn/snap) hoặc `navigator.vibrate?.([12, 30, 18])` (hoàn tất xác nhận/lỗi) cho Android Chrome, nhưng **luôn phải có phản hồi thị giác đồng bộ đúng frame** vì iOS Safari Web không hỗ trợ Vibration API.
+   - Đảm bảo vùng chạm cảm ứng tối thiểu **`44×44px`** (mở rộng hitbox bằng `::before` nếu icon nhỏ).
+5. **Hiệu năng & Accessibility:**
    - Chỉ animate thuộc tính compositor (`transform`, `opacity`, `clip-path`).
    - Bắt buộc tôn trọng `@media (prefers-reduced-motion: reduce)` (chuyển về cross-fade ngắn hoặc bỏ trượt dài, giữ nguyên phản hồi trạng thái).

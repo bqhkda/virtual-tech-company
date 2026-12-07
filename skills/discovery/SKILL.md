@@ -56,13 +56,13 @@ Sử dụng công cụ `ask_question` (đặt phương án **`(Recommended)`** l
          2. `impeccable (Chống UI AI rập khuôn, mạnh về typography, audit & polish chuẩn sản phẩm cao cấp)`
          3. `design-md-presets + StitchMCP (12 preset chuẩn Stripe / Vercel / Notion / Apple / Figma / Airbnb / Supabase / Raycast...)`
          4. `Giữ nguyên Design System hiện có của dự án / Tự thiết kế tự do`
-    2. **Câu hỏi chọn Skill UX Animation & Tương tác (Vuốt chạm, Đóng/mở Popup, Menu, Sidebar, Drawer):**
-       - *"Bạn muốn dùng bộ Skill UX Animation nào cho trải nghiệm vuốt chạm, đóng mở popup, menu, sidebar?"*
+    2. **Câu hỏi chọn Skill UX Animation, Xúc giác & Haptic (Vuốt chạm, Nhấn giữ, Đóng/mở Popup, Menu, Sidebar):**
+       - *"Bạn muốn dùng bộ Skill UX Animation & mức tương tác xúc giác (nhấn giữ, vuốt chạm, rung haptic) nào cho sản phẩm?"*
        - Các lựa chọn:
-         1. `(Recommended — cho Web) ux-motion-interactions (Emil Kowalski: đóng/mở popup & menu neo gốc, sidebar/drawer, vuốt chạm 1:1, GPU 60/120fps)`
-         2. `(Recommended — cho React/Next.js nhiều overlay) framer-motion-perf (AnimatePresence exit mượt, layoutId trượt tab/sidebar, kéo vuốt không re-render)`
-         3. `(Recommended — cho Flutter Mobile) flutter-motion (SpringSimulation, DraggableScrollableSheet, showGeneralDialog, Drawer & Hero)`
-         4. `apple-design (Vật lý Apple: interruptible springs, velocity handoff, translucent materials & depth)`
+         1. `(Recommended — cho Web) ux-motion-interactions (Emil Kowalski: popup/menu neo gốc, sidebar/drawer, vuốt chạm 1:1, nhấn giữ hold-to-confirm, tactile press & Web haptics)`
+         2. `(Recommended — cho React/Next.js nhiều overlay) framer-motion-perf (AnimatePresence exit mượt, layoutId trượt tab/sidebar, kéo vuốt không re-render, whileTap & hold-to-confirm)`
+         3. `(Recommended — cho Flutter Mobile) flutter-motion (SpringSimulation, DraggableScrollableSheet, showGeneralDialog, Tactile Press, Long-Press & HapticFeedback)`
+         4. `apple-design (Vật lý Apple: interruptible springs, velocity handoff, translucent materials & multimodal motion+sound+haptics)`
          5. `minimal-css (Tối giản: chỉ chuyển đổi opacity/transform nhẹ 150–200ms, ưu tiên tốc độ tối đa)`
     3. **Câu hỏi CUỐI CÙNG về Mockup preview:**
        - *"Bạn có muốn xây dựng/thiết kế Mockup trước để preview trực quan không?"*
@@ -106,20 +106,20 @@ Tài liệu tư vấn chiến lược & cầu nối thực thi gồm 4 phần:
   - Danh sách tài liệu đầu vào mà agent/skill kế tiếp cần đọc (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`), Tech Stack khuyến nghị, các module/file dự kiến cần tạo hoặc chạm tới, và câu lệnh copy-paste chạy tiếp ngay.
 
 ### 3. `.company/DESIGN_SPEC.md` & `.company/DESIGN_TOKENS.json` *(Khi ý tưởng có Web/App UI và người dùng không từ chối thiết kế UI)*
-- **Khóa lựa chọn & Lazy-Load đúng 2 Skill đã chọn (`design_skills_catalog.json`):**
+- **Khóa lựa chọn & Lazy-Load sâu đúng 2 Skill đã chọn (`design_skills_catalog.json`):**
   - Ghi cố định 2 dòng này lên đầu `.company/DESIGN_SPEC.md`:
     - `Selected UI Skill: <id> (<skill_path hoặc none>)`
     - `Selected Motion Skill: <id> (<skill_path hoặc minimal-css>)`
-  - **Chỉ đọc đúng 2 file `SKILL.md` mà người dùng đã chọn** (không đọc thừa các skill khác để tiết kiệm context). Nếu chọn `design-md-presets` và có `StitchMCP`, có thể nạp preset qua `create_design_system_from_design_md` / `upload_design_md`.
-  - Ghi rõ quy chuẩn chuyển động UX cho **Popup/Modal, Menu/Dropdown/Popover, Sidebar/Drawer, Bottom Sheet/Swipe** cùng quy tắc `prefers-reduced-motion` / `disableAnimations` theo đúng Motion Skill đã chọn.
-- Hệ thống **Design Tokens** (`DESIGN_TOKENS.json`: bảng màu Hex, Typography, Spacing, Radius, Shadow, Motion/Spring presets).
+  - **Chỉ đọc đúng 2 skill người dùng chọn, NHƯNG BẮT BUỘC đọc luôn các file `required_references` của 2 skill đó** (ví dụ `impeccable/reference/craft-floor.md` + `reference/animate.md` + `ios.md`/`android.md` khi làm Mobile/Flutter; hoặc `ux-motion-interactions/references/gestures.md` + `animate.md`). Không đọc thừa các skill khác để tiết kiệm context. Nếu chọn `design-md-presets` và có `StitchMCP`, có thể nạp preset qua `create_design_system_from_design_md` / `upload_design_md`.
+  - Ghi rõ quy chuẩn chuyển động UX cho **Popup/Modal, Menu/Dropdown/Popover, Sidebar/Drawer, Bottom Sheet/Swipe** VÀ **Ma trận Xúc giác, Nhấn giữ & Haptics** (`press scale`, thao tác `Long-Press / Hold-to-Confirm`, bảng ánh xạ `HapticFeedback` / safe `navigator.vibrate`, vùng chạm `>= 44x44pt / 48x48dp`) cùng `prefers-reduced-motion` / `disableAnimations` theo đúng Motion Skill đã chọn.
+- Hệ thống **Design Tokens** (`DESIGN_TOKENS.json`: bảng màu Hex, Typography, Spacing, Radius, Shadow, Motion/Spring & Tactile/Haptic presets).
 - **Screen Navigation Map** (`mermaid`).
 - Đặc tả chi tiết từng màn hình kèm **4 trạng thái bắt buộc**: `Default`, `Loading`, `Empty`, `Error`.
 - **Hợp đồng `data-testid` / Semantics keys** chuẩn hóa để bất kỳ Coder & QA agent nào ở bước sau cũng dùng chung 1 định danh thống nhất.
 
 ### 4. Thiết Kế Mockup Preview *(CHỈ KHI người dùng chọn CÓ dựng Mockup ở câu hỏi cuối)*
 - **Nếu môi trường có kết nối StitchMCP hoặc Figma MCP:** Ưu tiên tạo/trích xuất màn hình thiết kế trên Stitch/Figma và lưu liên kết/ID vào `.company/DESIGN_SPEC.md`.
-- **Nếu dựng Mockup HTML/SVG cục bộ:** Tạo bản **Interactive Visual Mockup** cô lập tại `<PROJECT_ROOT>/.company/mockup/index.html` (chỉ HTML/CSS/SVG tĩnh mô phỏng luồng màn hình chính, trạng thái rỗng/lỗi — **tuyệt đối không tạo thư mục code app `src/`, `lib/`, `package.json`**). Có thể khởi chạy preview tĩnh tạm và kiểm tra nhanh qua `browser` subagent để đảm bảo hiển thị đẹp trước khi trình bày cho người dùng.
+- **Nếu dựng Mockup HTML/SVG cục bộ:** Tạo bản **Interactive Visual Mockup** cô lập tại `<PROJECT_ROOT>/.company/mockup/index.html` (chỉ HTML/CSS/JS tĩnh mô phỏng luồng màn hình chính, trạng thái rỗng/lỗi **kèm bấm thử trực tiếp hiệu ứng tactile press, nhấn giữ, đóng/mở sheet/popup và chuyển Light/Dark nếu có** — **tuyệt đối không tạo thư mục code app `src/`, `lib/`, `package.json`**). Có thể khởi chạy preview tĩnh tạm và kiểm tra nhanh qua `browser` subagent để đảm bảo hiển thị đẹp trước khi trình bày cho người dùng.
 
 ---
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.5.2 (2026-12-07)
+- **Deep Reference Loading for Selected UI & Motion Skills (`design_skills_catalog.json` v1.1.0):** Unlocked automatic reading of `required_references` for the chosen skill pair only (e.g., `impeccable/reference/craft-floor.md`, `animate.md`, `ios.md`, `android.md`, and `ux-motion-interactions/references/gestures.md`, `animate.md`, `animation-performance.md`) without bulk-loading unselected skills.
+- **Tactile Press, Asymmetric Long-Press & Haptic Feedback Standards:** Added concrete tactile & haptic specifications across `flutter-motion` (`AnimatedScale`, `HapticFeedback.selectionClick/lightImpact/mediumImpact`, `LongPress` linear hold + fast ease-out cancel), `ux-motion-interactions` (`:active` press scale, `hold-to-confirm`, safe `navigator.vibrate` + visual frame sync), and `framer-motion-perf` (`whileTap`, `useMotionValue` hold progress).
+- **Mandatory Tactile & Haptic Matrix in Design Spec:** Updated `vc_designer_agent.md`, `skills/discovery/SKILL.md`, `vc_junior_coder_agent.md`, and `vc_intern_coder_agent.md` so `.company/DESIGN_SPEC.md`, `DESIGN_TOKENS.json`, and interactive mockups explicitly define and preserve tactile, press-hold, hit-target, and haptic interactions.
+
 ## v2.5.1 (2026-12-04)
 - **Coder Verify Budget & Fail-Fast `[BLOCKED]` Protocol (`max_local_verify_attempts: 3`):** Capped total local verification failures per coder task/bug to `3` (regardless of whether errors change between attempts) and banned `--watch` / blocking commands inside coder worktrees. Upon hitting the cap or detecting missing `contracts.*` types, coders must stop immediately and emit `[BLOCKED]` on the Swarm Board for `@tech-lead` / `@scrum-master` resolution instead of burning quota in thrashing loops.
 - **Zombie-Working Watchdog (`> 12–15m`):** Documented non-intrusive escalation to `@coordinator` (without per-minute `eta_minutes` deadline nagging) if a worker stays `working` abnormally long without telemetry progress.

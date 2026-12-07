@@ -1,11 +1,12 @@
 {
-  "version": "1.0.0",
-  "lazy_load_policy": "ONLY read the single UI Design skill and single UX Animation skill selected by the user and recorded in .company/DESIGN_SPEC.md. Never bulk-load unselected skills into context.",
+  "version": "1.1.0",
+  "lazy_load_policy": "ONLY read the single UI Design skill and single UX Animation skill selected by the user and recorded in .company/DESIGN_SPEC.md, PLUS their listed required_references (deep reference loading for the chosen pair only). Never bulk-load unselected skills into context.",
   "ui_design_skills": [
     {
       "id": "ui-ux-pro-max",
       "label": "UI/UX Pro Max (Searchable Multi-Industry Design Intelligence)",
       "skill_path": "skills/ui-ux-pro-max/SKILL.md",
+      "required_references": [],
       "best_for": ["SaaS", "Multi-screen Web/Mobile App", "Flutter", "E-commerce", "EdTech", "Dashboard"],
       "summary": "Kho dữ liệu 80 style, 194 bảng màu ngành, 74 font pairings và 23 tech stack (có Flutter, Next.js, Tailwind) kèm script search.py."
     },
@@ -13,13 +14,20 @@
       "id": "impeccable",
       "label": "Impeccable (Anti-AI-Slop Visual Craft & Design Audit)",
       "skill_path": "skills/impeccable/SKILL.md",
-      "best_for": ["Landing Page", "Product Redesign", "High-Craft Web UI", "Visual Audit & Polish"],
-      "summary": "Bộ từ vựng thiết kế & kiểm định chống UI rập khuôn, mạnh về typography, màu sắc, bố cục, polish và audit iOS/Android/Web."
+      "required_references": [
+        "skills/impeccable/reference/craft-floor.md",
+        "skills/impeccable/reference/animate.md",
+        "skills/impeccable/reference/ios.md",
+        "skills/impeccable/reference/android.md"
+      ],
+      "best_for": ["Landing Page", "Product Redesign", "High-Craft Web UI", "Native iOS/Android/Flutter", "Visual Audit & Polish"],
+      "summary": "Bộ từ vựng thiết kế & kiểm định chống UI rập khuôn, mạnh về typography, màu sắc, bố cục, craft-floor, polish và audit iOS/Android/Web."
     },
     {
       "id": "design-md-presets",
       "label": "Design.md Brand Presets + StitchMCP (Stripe/Vercel/Linear-style/Notion/Apple...)",
       "skill_path": "skills/design-md-presets/SKILL.md",
+      "required_references": [],
       "best_for": ["Brand-Inspired SaaS", "StitchMCP Prototype", "Fast Token System"],
       "summary": "12 preset DESIGN.md chuẩn hãng lớn (Stripe, Vercel, Notion, Apple, Figma, Airbnb, Supabase, Claude, Raycast, Framer, Cursor, Spotify), nạp thẳng vào StitchMCP."
     },
@@ -27,6 +35,7 @@
       "id": "none",
       "label": "Tự do / Giữ nguyên Design System hiện có của dự án",
       "skill_path": null,
+      "required_references": [],
       "best_for": ["Existing Repo Redesign-Free", "Backend/CLI"],
       "summary": "Không áp đặt skill UI mới; tuân thủ tuyệt đối hệ thống UI sẵn có trong mã nguồn dự án."
     }
@@ -34,36 +43,45 @@
   "ux_animation_skills": [
     {
       "id": "ux-motion-interactions",
-      "label": "UX Motion & Micro-Interactions (Emil Kowalski: Popup, Menu, Sidebar, Drawer, Swipe)",
+      "label": "UX Motion & Micro-Interactions (Emil Kowalski: Popup, Menu, Sidebar, Swipe, Long-Press & Haptics)",
       "skill_path": "skills/ux-motion-interactions/SKILL.md",
-      "best_for": ["Web App", "Popup / Modal / Popover", "Menu / Dropdown", "Sidebar / Drawer", "Swipe Gestures"],
-      "summary": "Chuyên trị đóng/mở popup, menu neo gốc (origin-aware), sidebar/drawer trượt mượt, vuốt chạm 1:1 và tối ưu GPU 60/120fps."
+      "required_references": [
+        "skills/ux-motion-interactions/references/animate.md",
+        "skills/ux-motion-interactions/references/gestures.md",
+        "skills/ux-motion-interactions/references/animation-performance.md"
+      ],
+      "best_for": ["Web App", "Popup / Modal / Popover", "Menu / Dropdown", "Sidebar / Drawer", "Swipe & Long-Press Gestures"],
+      "summary": "Chuyên trị đóng/mở popup & menu neo gốc, sidebar/drawer, vuốt chạm 1:1, nhấn giữ bất đối xứng (hold-to-confirm), tactile press & Web haptics 60/120fps."
     },
     {
       "id": "apple-design",
-      "label": "Apple Fluid Interfaces (Spring Physics, Momentum, Materials & Depth)",
+      "label": "Apple Fluid Interfaces (Spring Physics, Momentum, Materials, Depth & Multimodal Haptics)",
       "skill_path": "skills/apple-design/SKILL.md",
+      "required_references": [],
       "best_for": ["iOS-style Web", "Fluid Sheet/Gesture", "Glass/Translucent Depth", "High-Craft Consumer UI"],
-      "summary": "Triết lý vật lý Apple: interruptible springs, velocity handoff, rubber-banding, translucent depth và optical typography."
+      "summary": "Triết lý vật lý Apple: interruptible springs, velocity handoff, rubber-banding, translucent depth, optical typography và multimodal motion+sound+haptics."
     },
     {
       "id": "framer-motion-perf",
-      "label": "Framer Motion Performance (React / Next.js: AnimatePresence, layoutId, Zero-Rerender Drag)",
+      "label": "Framer Motion Performance (React / Next.js: AnimatePresence, layoutId, Zero-Rerender Drag & Tactile)",
       "skill_path": "skills/framer-motion-perf/SKILL.md",
+      "required_references": [],
       "best_for": ["React", "Next.js", "Complex Overlay Exit Animations", "Tab/Sidebar Morphing"],
-      "summary": "Kỷ luật Motion/Framer Motion cho React/Next.js: AnimatePresence đóng mở mượt, layoutId trượt tab/sidebar, useMotionValue kéo vuốt không re-render."
+      "summary": "Kỷ luật Motion/Framer Motion cho React/Next.js: AnimatePresence, layoutId, useMotionValue kéo vuốt không re-render, whileTap tactile & hold-to-confirm."
     },
     {
       "id": "flutter-motion",
-      "label": "Flutter UX Motion & Gestures (SpringSimulation, BottomSheet, Drawer, Hero)",
+      "label": "Flutter UX Motion, Gestures & Haptics (SpringSimulation, BottomSheet, Long-Press, HapticFeedback)",
       "skill_path": "skills/flutter-motion/SKILL.md",
+      "required_references": [],
       "best_for": ["Flutter", "Android", "iOS", "Mobile App"],
-      "summary": "Chuẩn animation & vuốt chạm Flutter: showGeneralDialog popup mượt, DraggableScrollableSheet, Drawer/NavigationRail, Hero và disableAnimations."
+      "summary": "Chuẩn animation, nhấn giữ & rung haptic Flutter: showGeneralDialog, DraggableScrollableSheet, SpringSimulation, HapticFeedback, LongPress và disableAnimations."
     },
     {
       "id": "minimal-css",
       "label": "Tối giản (CSS/Native Transitions nhẹ, ưu tiên tốc độ tối đa)",
       "skill_path": null,
+      "required_references": [],
       "best_for": ["Admin Internal Tool", "Low-End Devices", "Minimal MVP"],
       "summary": "Chỉ dùng chuyển đổi opacity/transform cơ bản 150ms–200ms, không thêm thư viện animation ngoài."
     }

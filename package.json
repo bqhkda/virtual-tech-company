@@ -1,6 +1,6 @@
 {
   "name": "virtual-tech-company",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "description": "Multi-agent Virtual Tech Company plugin for Google Antigravity — /discovery, /company (Swarm, git worktree, Dual-QA, Pure-Gemini Smart-Tier), /quick & curated UI/UX animation skills.",
   "type": "module",
   "license": "Apache-2.0",

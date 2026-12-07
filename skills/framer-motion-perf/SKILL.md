@@ -24,3 +24,6 @@ Quy chuẩn triển khai chuyển động UX mượt **60–120fps** cho ứng d
    - Bọc ứng dụng trong `<LazyMotion features={domAnimation}>` (hoặc `domMax` khi cần `layout`/`drag`) và dùng `m.div` thay vì `motion.div` để giảm đáng kể JS bundle.
 6. **Reduced Motion Toàn cục:**
    - Bọc root bằng `<MotionConfig reducedMotion="user">` để tự động tắt chuyển động dịch chuyển dài khi người dùng bật Reduce Motion trên hệ điều hành.
+7. **Tactile Press (`whileTap`), Hold-to-Confirm & Safe Haptics:**
+   - Mọi CTA chính/card tương tác dùng `whileTap={{ scale: 0.97 }}` (`transition={{ duration: 0.09, ease: "easeOut" }}`); tránh dính hover ảo trên cảm ứng.
+   - Với thao tác nhấn giữ (`onPointerDown` / `onPointerUp` / `onPointerLeave` / `onPointerCancel`), điều khiển tiến trình bằng `useMotionValue` + `animate(..., { ease: "linear" })` trong pha giữ (`500–800ms`) và thu hồi nhanh bằng `easeOut` khi hủy; gọi an toàn `navigator.vibrate?.(10)` đúng frame hoàn tất/snap (kèm phản hồi thị giác đồng bộ cho iOS Safari).
