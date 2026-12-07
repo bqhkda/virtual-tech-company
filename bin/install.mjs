@@ -124,6 +124,9 @@ function main() {
     path.join(opts.target, "skills", "company", "scripts", "init_company.sh")
   );
   makeExecutableIfUnix(
+    path.join(opts.target, "skills", "company", "templates", "run_check.sh")
+  );
+  makeExecutableIfUnix(
     path.join(opts.target, "skills", "impeccable", "scripts", "impeccable")
   );
 

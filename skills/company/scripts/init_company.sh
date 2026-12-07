@@ -68,4 +68,13 @@ if [ -f "$TEMPLATE_RULES_PATH" ] && [ ! -f "$TARGET_RULES_PATH" ]; then
   cp "$TEMPLATE_RULES_PATH" "$TARGET_RULES_PATH"
 fi
 
-echo "Initialized .company/ v2.0 workspace at $COMPANY_DIR (max_retries = 2)"
+for wrapper in run_check.sh run_check.ps1; do
+  SRC_WRAPPER="$SCRIPT_DIR/../templates/$wrapper"
+  DST_WRAPPER="$COMPANY_DIR/$wrapper"
+  if [ -f "$SRC_WRAPPER" ]; then
+    cp "$SRC_WRAPPER" "$DST_WRAPPER"
+    chmod +x "$DST_WRAPPER" || true
+  fi
+done
+
+echo "Initialized .company/ v2.6 workspace at $COMPANY_DIR (max_retries = 2, OS timeout wrapper = run_check.sh)"

@@ -60,4 +60,12 @@ if ((Test-Path $templateRulesPath) -and (-not (Test-Path $targetRulesPath))) {
     Copy-Item -Path $templateRulesPath -Destination $targetRulesPath -Force
 }
 
-Write-Output "Initialized .company/ v2.0 workspace at $companyDir (max_retries = 2)"
+foreach ($wrapperName in @("run_check.ps1", "run_check.sh")) {
+    $srcWrapper = Join-Path $PSScriptRoot "..\templates\$wrapperName"
+    $dstWrapper = Join-Path $companyDir $wrapperName
+    if (Test-Path $srcWrapper) {
+        Copy-Item -Path $srcWrapper -Destination $dstWrapper -Force
+    }
+}
+
+Write-Output "Initialized .company/ v2.6 workspace at $companyDir (max_retries = 2, OS timeout wrapper = run_check.ps1)"

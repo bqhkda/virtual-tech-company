@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.6.0 (2026-12-07)
+- **OS-Level Anti-Hang Test Wrapper (`.company/run_check.ps1` & `.company/run_check.sh`):** Automatically provisioned by `init_company.ps1/.sh`. Enforces a hard 90s OS process-tree kill (`taskkill /T /F` on Windows; `timeout` / process-group kill on macOS/Linux, returning exit `124` + last 40 log lines) so hung `flutter test` / `vitest` / `pytest` runs can never stall background workers indefinitely.
+- **No-Deadlock Swarm Rules & Fast-Path Bug Verification:** Forbade calling `swarm_wait` while any background command (`task-XX`) is still running, shortened `@coordinator` `schedule` watchdog from `600s` to `300s` (`TimerCondition: "any"`), placed the `monitor` + `schedule` startup checklist at the very top of `skills/company/SKILL.md` & `rules/AGENTS.md`, and allowed `@tech-lead` to fast-path close code/unit/widget bug fixes on `main` via `.company/run_check.*` (reserving `@qa-retester` for `browser`/device E2E verification).
+
 ## v2.5.3 (2026-12-07)
 - **Active Coordinator Watchdog (`schedule` 600s, `TimerCondition: "any"`):** Replaced passive paper-only watchdog notes with a real self-cancelling 10-minute `schedule` timer (0 extra quota when workers report on time) so `@coordinator` wakes automatically to run `swarm(action: "status")` and unblock stuck `working` / silent `waiting` workers.
 - **Mandatory Test Timeouts & Flutter No-Hang Rule:** Enforced stack-level test timeouts (`flutter test --timeout 45s --reporter compact`, `npx vitest run --testTimeout=15000`, `npx playwright test --timeout=30000`, `pytest --timeout=30`, `go test -timeout 45s ./...`) + `NotificationTimeoutSeconds: 90` on `run_command`, and banned `tester.pumpAndSettle()` on Flutter widgets with repeating animations/timers.
