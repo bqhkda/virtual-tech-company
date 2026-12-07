@@ -51,7 +51,7 @@
 **Virtual Tech Company** giải quyết triệt để các lỗi đó:
 - **`Swarm-First` & Cô lập `Git Worktree`:** 5 Coder làm việc trên các nhánh tách biệt (`feat/*` & `fix/<bug-id>-<worker>`), tuyệt đối không sửa trực tiếp lên `main`, merge cuốn chiếu qua `@tech-lead`.
 - **Single-Writer Telemetry:** Chỉ `@scrum-master` (hoặc `@coordinator`) ghi `.company/BACKLOG.json`; toàn bộ worker khác ghi log append-only vào `ACTIVITY_LOG.jsonl` và báo qua `post_message` → không bao giờ xảy ra race condition.
-- **Dual-QA Streaming (`max_retries: 2`), Fail-fast `[BLOCKED]` (`max_local_verify_attempts: 3`) & Zombie Watchdog:** `@qa-lead` chạy xuyên suốt bộ test không dừng chờ; `@qa-retester` (mặc định `STANDING BY` tốn 0 quota) chỉ thức dậy retest cục bộ. Coder chạm trần `3` lần verify fail hoặc vướng hợp đồng `contracts.*` phải dừng và post `[BLOCKED]` ngay (cấm lệnh `--watch`), tránh tự xoay mù đốt quota.
+- **Dual-QA Streaming (`max_retries: 2`), Fail-fast `[BLOCKED]` (`max_local_verify_attempts: 3`) & Active Watchdog (`schedule`):** `@qa-lead` chạy xuyên suốt kèm `--timeout` cứng (cấm `pumpAndSettle()` treo trên Flutter); `@qa-retester` mặc định `STANDING BY` (0 quota). Coder chạm trần `3` lần verify fail phải post `[BLOCKED]` có `@mention` rõ ràng; `@coordinator` đặt timer `schedule` 10 phút tự hủy để tự gỡ kẹt nếu có worker bị treo.
 - **Kỷ luật chất lượng thật:** `Surgical Minimal Diff` cho `/quick` & `fix/*`, `AI-Code Security Gate`, `Anti-Generic UI Gate`, Mutation Check cho `Must Not Break`, nhãn `[Measured]/[Inferred]` và mục `NOT TESTED` minh bạch.
 - **Pure-Gemini Smart-Tier (`Pro` & `Ultra` Safe):** Không lệ thuộc Claude, không bật `Neon XHigh` hay `Carbon High` làm mặc định ở bước lặp lại; tự kích hoạt **`Lean Swarm Mode`** khi quota `< 25%` hoặc trên gói **Antigravity Pro**.
 
@@ -66,7 +66,7 @@ Yêu cầu: **Node.js >= 18** và **Git** đã cài sẵn trên máy.
 npx --yes github:bqhkda/virtual-tech-company
 
 # Hoặc cài đúng phiên bản theo tag (tránh cache cũ của npx)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.2
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.3
 
 # Gỡ cài đặt khi cần
 npx --yes github:bqhkda/virtual-tech-company --uninstall

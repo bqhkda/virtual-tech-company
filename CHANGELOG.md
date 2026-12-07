@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.5.3 (2026-12-07)
+- **Active Coordinator Watchdog (`schedule` 600s, `TimerCondition: "any"`):** Replaced passive paper-only watchdog notes with a real self-cancelling 10-minute `schedule` timer (0 extra quota when workers report on time) so `@coordinator` wakes automatically to run `swarm(action: "status")` and unblock stuck `working` / silent `waiting` workers.
+- **Mandatory Test Timeouts & Flutter No-Hang Rule:** Enforced stack-level test timeouts (`flutter test --timeout 45s --reporter compact`, `npx vitest run --testTimeout=15000`, `npx playwright test --timeout=30000`, `pytest --timeout=30`, `go test -timeout 45s ./...`) + `NotificationTimeoutSeconds: 90` on `run_command`, and banned `tester.pumpAndSettle()` on Flutter widgets with repeating animations/timers.
+- **Mandatory `monitor`, Explicit `@mention` Handoffs & Intern Scope Guardrails:** Made `swarm_monitor` mandatory in Full Swarm, required explicit `@mention` recipients (`@tech-lead`, `@scrum-master`, `@coordinator`) on every terminal `post_message`, and routed complex Flutter widget/fake-async test suites away from `intern-coder` (`Hydrogen`) to `junior-coder` (`Neon`) or `@qa-lead`.
+
 ## v2.5.2 (2026-12-07)
 - **Deep Reference Loading for Selected UI & Motion Skills (`design_skills_catalog.json` v1.1.0):** Unlocked automatic reading of `required_references` for the chosen skill pair only (e.g., `impeccable/reference/craft-floor.md`, `animate.md`, `ios.md`, `android.md`, and `ux-motion-interactions/references/gestures.md`, `animate.md`, `animation-performance.md`) without bulk-loading unselected skills.
 - **Tactile Press, Asymmetric Long-Press & Haptic Feedback Standards:** Added concrete tactile & haptic specifications across `flutter-motion` (`AnimatedScale`, `HapticFeedback.selectionClick/lightImpact/mediumImpact`, `LongPress` linear hold + fast ease-out cancel), `ux-motion-interactions` (`:active` press scale, `hold-to-confirm`, safe `navigator.vibrate` + visual frame sync), and `framer-motion-perf` (`whileTap`, `useMotionValue` hold progress).

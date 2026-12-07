@@ -39,6 +39,7 @@ Quản lý trạng thái bể 5 coder trong `.company/BACKLOG.json` (`coder_pool
 - **Đọc `.company/ARCHITECTURE.md` & `.company/RULES.md` (đã chốt giữa `@senior-architect` và `@tech-lead` trong vòng Technical Alignment)** trước khi xuất bản `.company/BACKLOG.json`, đảm bảo tên file `owned_files` và lệnh kiểm tra khớp 100% với Tech Stack của dự án.
 - Không bắt `@senior-architect` tạo sẵn mọi file lá trong `TASK-01`: cứ liệt kê đường dẫn các file feature/screen/service/table mới vào `owned_files` của từng ticket để **Coder tự tạo và triển khai trực tiếp trong git worktree riêng của mình**.
 - Mỗi ticket feature phải chỉ định worktree riêng (`.worktrees/<slot>` trên nhánh `feat/<task-id>-<worker>`) và mảng `owned_files` không trùng lặp.
+- **Phân tầng độ khó chuẩn cho `intern-coder` (`Gemini 4 Hydrogen High`):** Chỉ giao cho `intern-coder-1..2` các task gọn như UI widget nguyên tử, design tokens/CSS, dữ liệu mẫu/fixtures hoặc sửa lỗi UI cục bộ. **KHÔNG giao viết bộ Widget/Integration Test phức tạp (nhất là Flutter fake-async/animation/Golden test) hay logic state-machine phức tạp cho `intern-coder`** — giao các mảng đó cho `junior-coder-1..3` (`Gemini 4 Neon High`) hoặc `@qa-lead` để tránh lặp lỗi & treo worktree.
 - Mỗi bug fix bắt buộc yêu cầu Coder tách worktree riêng từ `main`: `.worktrees/fix-<bug-id>-<worker>` trên nhánh `fix/<bug-id>-<worker>`. **Cấm tuyệt đối sửa code trực tiếp trên `main`.**
 - Cấm phân quyền cho Coder sửa các file hợp đồng (`src/server/contracts.ts`, `lib/contracts/*`, `contracts.*`) hay `.company/RULES.md`.
 

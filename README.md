@@ -56,12 +56,12 @@ Most agent repos on GitHub are **static markdown persona libraries** that look g
 
 **Virtual Tech Company** is engineered for **actual multi-agent execution** inside Google Antigravity:
 
-| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.5.2`) |
+| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.5.3`) |
 | :--- | :--- | :--- |
 | **Runtime Dispatch** | Manual copy-paste prompts | Native **`swarm`** orchestration + `Pre-flight Check` & `Lean Swarm Mode` |
 | **Parallel Code Safety** | Agents collide on the same branch | Hard **Git Worktree isolation** (`feat/<task>-<worker>` & `fix/<bug>-<worker>`) + Rolling Merge |
 | **Architect vs. Coder Split** | Architect dumps bloated mock code | Strict **`<= 20 lines/stub`** (`10–15%`) vs. Coder (`85–90%`), locked `contracts.*` |
-| **Fail-Fast Anti-Loop Guard** | Coders loop blindly until quota dies | **`max_local_verify_attempts: 3`** → `[BLOCKED]` escalation, no `--watch` hangs & Zombie-Working Watchdog |
+| **Fail-Fast & Anti-Hang Guard** | Coders/tests hang blindly until quota dies | **`max_local_verify_attempts: 3`** → `[BLOCKED]`, mandatory test `--timeout`, Active `schedule` Watchdog & explicit `@mention` handoffs |
 | **QA & Self-Healing** | Stops everything on first bug | **Dual-QA Streaming**: `@qa-lead` keeps testing while `@qa-retester` verifies fixes locally (`max_retries: 2` Circuit Breaker) |
 | **Bug-Fix Discipline** | Refactors half the repo for a 1-line bug | **Surgical Minimal Diff** (`exact_files_to_modify`, `no_scope_creep`) |
 | **Proof & Security** | "Looks good to me!" | Mandatory `[Measured]` / `[Inferred]` labels, `NOT TESTED` section, Mutation Check & **AI-Code Security Gate** |
@@ -79,7 +79,7 @@ Requires **Node.js >= 18** and **Git** (works on **Windows**, **macOS**, and **L
 npx --yes github:bqhkda/virtual-tech-company
 
 # Install pinned release tag (bypasses npx cache)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.2
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.5.3
 
 # Uninstall
 npx --yes github:bqhkda/virtual-tech-company --uninstall

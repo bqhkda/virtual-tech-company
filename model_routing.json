@@ -42,8 +42,18 @@
     "max_local_verify_attempts": 3,
     "forbid_watch_mode_commands": true,
     "fail_fast_blocker_tag": "[BLOCKED]",
-    "zombie_working_watchdog_minutes": 15,
+    "require_swarm_monitor": true,
+    "require_explicit_mention_on_handoff": true,
+    "active_coordinator_watchdog_seconds": 600,
+    "zombie_working_watchdog_minutes": 10,
     "no_per_minute_eta_ping": true,
+    "test_command_timeouts": {
+      "flutter": "flutter test --timeout 45s --reporter compact",
+      "web_vitest": "npx vitest run --testTimeout=15000",
+      "web_playwright": "npx playwright test --timeout=30000",
+      "python": "pytest --timeout=30",
+      "run_command_notification_timeout_seconds": 90
+    },
     "flow": "qa-lead / qa-retester -> scrum-master -> coder(fix/<bug-id>-<worker>) -> tech-lead -> qa-retester",
     "on_exceed": "halt_and_report_to_pm_po"
   },
