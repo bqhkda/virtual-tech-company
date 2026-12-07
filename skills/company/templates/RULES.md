@@ -38,7 +38,7 @@ Tài liệu này là **hiến pháp kỹ thuật bắt buộc** cho toàn bộ �
 
 ## 2. Kỷ Luật Kỹ Thuật Chung (Engineering Standards)
 
-1. **Zero File-Collision (`owned_files`) & Surgical Minimal Diff (`fix/*`):** Hai ticket/bug chạy song song tuyệt đối không được sửa trùng file ngoài `owned_files`. Riêng nhánh sửa bug (`fix/<bug-id>-<worker>`) chỉ sửa đúng `exact_files_to_modify` và nguyên nhân gốc, cấm refactor code hàng xóm hay mở rộng phạm vi (`no_scope_creep`).
+1. **Zero File-Collision (`owned_files`), Cross-Module Integration Check & Surgical Minimal Diff (`fix/*`):** Hai ticket/bug chạy song song tuyệt đối không được sửa trùng file ngoài `owned_files`. Sau khi merge đủ nhánh `feat/*`, `@tech-lead` bắt buộc chạy **Cross-Module Integration Check** kiểm tra nối dây/ngữ nghĩa xuyên module và gắn cờ mọi thay đổi thuộc vùng nhạy cảm (**Auth, Security Rules, DB Migration, Billing**) để PM/PO review ở Gate 2. Riêng nhánh sửa bug (`fix/<bug-id>-<worker>`) chỉ sửa đúng `exact_files_to_modify` và nguyên nhân gốc, cấm refactor code hàng xóm hay mở rộng phạm vi (`no_scope_creep`).
 2. **Bảo toàn `data-testid` Contract & Minh bạch `NOT TESTED`:** Mọi phần tử tương tác UI phải giữ chính xác `data-testid` / Semantics keys theo `.company/DESIGN_SPEC.md`. Mọi báo cáo `QA_REPORT.md` phải ghi rõ mục `NOT TESTED` và gắn nhãn `[Measured]` / `[Inferred]`.
 3. **Xử lý Lỗi Nghiêm ngặt:** Cấm để `empty catch` (`catch (e) {}`); mọi thao tác I/O ghi cấu hình trong `.company/` phải dùng Atomic Write (`.tmp` + `rename`).
 4. **Circuit Breaker (`max_retries: 2`), Fail-fast `[BLOCKED]` (`max_local_verify_attempts: 3`) & Kỷ Luật Chống Treo Test:**

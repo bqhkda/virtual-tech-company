@@ -56,7 +56,7 @@ Most agent repos on GitHub are **static markdown persona libraries** that look g
 
 **Virtual Tech Company** is engineered for **actual multi-agent execution** inside Google Antigravity:
 
-| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.6.0`) |
+| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.6.1`) |
 | :--- | :--- | :--- |
 | **Runtime Dispatch** | Manual copy-paste prompts | Native **`swarm`** orchestration + `Pre-flight Check` & `Lean Swarm Mode` |
 | **Parallel Code Safety** | Agents collide on the same branch | Hard **Git Worktree isolation** (`feat/<task>-<worker>` & `fix/<bug>-<worker>`) + Rolling Merge |
@@ -79,7 +79,7 @@ Requires **Node.js >= 18** and **Git** (works on **Windows**, **macOS**, and **L
 npx --yes github:bqhkda/virtual-tech-company
 
 # Install pinned release tag (bypasses npx cache)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.6.0
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.6.1
 
 # Uninstall
 npx --yes github:bqhkda/virtual-tech-company --uninstall
@@ -168,6 +168,20 @@ Designed for **Antigravity Pro & Ultra** without requiring locked third-party mo
 | `tech-writer` | `HANDOVER.md`, `CHANGELOG.md`, `README` | **Gemini 4 Hydrogen (High)** | Gate 2 documentation |
 
 > Automatic `Pre-flight Check`, `fallback_chains`, and **`Lean Swarm Mode`** (`< 25%` quota or Antigravity Pro) keep multi-agent runs safe inside rolling 5-hour quota windows.
+
+---
+
+## 🛡️ Scope, Guarantees & Mandatory Human Review
+
+**Virtual Tech Company** is an **AI-assisted engineering workflow**, not an unattended replacement for senior engineers or security audits.
+
+| Workload Type | Recommended Mode | Human Review Requirement |
+| :--- | :--- | :--- |
+| **Greenfield MVPs, CRUD dashboards, React/Vite/Next.js & Flutter UI features** | `/discovery` → `/company` | Approve **Gate 1** (`PRD` + `DESIGN_SPEC`) and verify **Gate 2** (`Try First`) |
+| **Small bug fixes, UI polish, localized refactors (`1–3` files)** | `/quick` | Inspect git diff (`Surgical Minimal Diff`) |
+| **Auth / RBAC, Firebase/Supabase Security Rules, DB Migrations, Billing, Production Infra** | **Controlled Trial Only** | **Mandatory engineer diff review** before merging or deploying — `AI-Code Security Gate` is a pre-screen, not a full security audit |
+
+- **Cross-Module Integration Check:** After rolling-merging parallel `feat/*` branches into `main`, `@tech-lead` explicitly checks cross-module wiring and semantic compatibility across worker slices (not just isolated branch unit tests) before tagging `v1.0.0-rc.1`.
 
 ---
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.6.1 (2026-12-07)
+- **Cross-Module Integration Check & Sensitive Boundary Flag (`@tech-lead`):** Before tagging `v1.0.0-rc.1`, `@tech-lead` now verifies end-to-end wiring and semantic consistency across merged coder slices (`Router -> Screen -> Controller -> Service -> Storage/API`) and explicitly flags changes touching sensitive areas (Auth/RBAC, Security Rules, DB Migrations, Billing) for Gate 2 human review.
+- **Transparent Scope & Human-Review Table (`README.md` & `README.vi.md`):** Clearly positioned `Virtual Tech Company` as an **AI-assisted engineering workflow** with explicit human review requirements for security-critical production code.
+
 ## v2.6.0 (2026-12-07)
 - **OS-Level Anti-Hang Test Wrapper (`.company/run_check.ps1` & `.company/run_check.sh`):** Automatically provisioned by `init_company.ps1/.sh`. Enforces a hard 90s OS process-tree kill (`taskkill /T /F` on Windows; `timeout` / process-group kill on macOS/Linux, returning exit `124` + last 40 log lines) so hung `flutter test` / `vitest` / `pytest` runs can never stall background workers indefinitely.
 - **No-Deadlock Swarm Rules & Fast-Path Bug Verification:** Forbade calling `swarm_wait` while any background command (`task-XX`) is still running, shortened `@coordinator` `schedule` watchdog from `600s` to `300s` (`TimerCondition: "any"`), placed the `monitor` + `schedule` startup checklist at the very top of `skills/company/SKILL.md` & `rules/AGENTS.md`, and allowed `@tech-lead` to fast-path close code/unit/widget bug fixes on `main` via `.company/run_check.*` (reserving `@qa-retester` for `browser`/device E2E verification).

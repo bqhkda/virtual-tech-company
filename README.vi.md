@@ -51,7 +51,7 @@
 **Virtual Tech Company** giải quyết triệt để các lỗi đó:
 - **`Swarm-First` & Cô lập `Git Worktree`:** 5 Coder làm việc trên các nhánh tách biệt (`feat/*` & `fix/<bug-id>-<worker>`), tuyệt đối không sửa trực tiếp lên `main`, merge cuốn chiếu qua `@tech-lead`.
 - **Single-Writer Telemetry:** Chỉ `@scrum-master` (hoặc `@coordinator`) ghi `.company/BACKLOG.json`; toàn bộ worker khác ghi log append-only vào `ACTIVITY_LOG.jsonl` và báo qua `post_message` → không bao giờ xảy ra race condition.
-- **Dual-QA Streaming (`max_retries: 2`), OS Anti-Hang Wrapper & Fast-Path Verify (`v2.6.0`):** `init_company` sinh sẵn `.company/run_check.ps1`/`.sh` khóa cứng timeout **90 giây** cấp OS (tự kill cả cây process nếu `flutter test`/test runner treo), cấm `swarm_wait` khi đang có lệnh nền, `@tech-lead` fast-path xác minh bug code/unit ngay sau merge, và `@coordinator` đặt `monitor` + `schedule` **300s** chống kẹt tuyệt đối.
+- **Dual-QA Streaming (`max_retries: 2`), OS Anti-Hang Wrapper & Fast-Path Verify (`v2.6.1`):** `init_company` sinh sẵn `.company/run_check.ps1`/`.sh` khóa cứng timeout **90 giây** cấp OS (tự kill cả cây process nếu `flutter test`/test runner treo), cấm `swarm_wait` khi đang có lệnh nền, `@tech-lead` chạy `Cross-Module Integration Check` + fast-path xác minh bug code/unit ngay sau merge, và `@coordinator` đặt `monitor` + `schedule` **300s** chống kẹt tuyệt đối.
 - **Kỷ luật chất lượng thật:** `Surgical Minimal Diff` cho `/quick` & `fix/*`, `AI-Code Security Gate`, `Anti-Generic UI Gate`, Mutation Check cho `Must Not Break`, nhãn `[Measured]/[Inferred]` và mục `NOT TESTED` minh bạch.
 - **Pure-Gemini Smart-Tier (`Pro` & `Ultra` Safe):** Không lệ thuộc Claude, không bật `Neon XHigh` hay `Carbon High` làm mặc định ở bước lặp lại; tự kích hoạt **`Lean Swarm Mode`** khi quota `< 25%` hoặc trên gói **Antigravity Pro**.
 
@@ -66,7 +66,7 @@ Yêu cầu: **Node.js >= 18** và **Git** đã cài sẵn trên máy.
 npx --yes github:bqhkda/virtual-tech-company
 
 # Hoặc cài đúng phiên bản theo tag (tránh cache cũ của npx)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.6.0
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.6.1
 
 # Gỡ cài đặt khi cần
 npx --yes github:bqhkda/virtual-tech-company --uninstall
@@ -135,6 +135,20 @@ Chỉ đọc đúng **1 skill UI + 1 skill Animation** được bạn chọn t�
 | `qa-retester` | `vc_qa_retester_agent` | **Gemini 4 Hydrogen (High)** | Mặc định `STANDING BY`, retest cục bộ |
 | `intern-coder-1..2` | `vc_intern_coder_agent` | **Gemini 4 Hydrogen (High)** | Task nhẹ & UI nguyên tử |
 | `tech-writer` | `vc_tech_writer_agent` | **Gemini 4 Hydrogen (High)** | `HANDOVER.md`, `CHANGELOG.md`, `README.md` |
+
+---
+
+## 🛡️ Phạm Vi Phù Hợp & Giới Hạn Cần Kỹ Sư Review
+
+**Virtual Tech Company** là một **quy trình điều phối kỹ thuật có AI hỗ trợ (AI-assisted engineering workflow)** — không thay thế hoàn toàn vai trò chịu trách nhiệm cuối cùng của Tech Lead / kỹ sư bảo mật trên production.
+
+| Loại tác vụ | Chế độ khuyên dùng | Yêu cầu Con người Kiểm soát |
+| :--- | :--- | :--- |
+| **MVP mới, CRUD dashboard, landing page, tính năng UI React / Vite / Next.js / Flutter** | `/discovery` → `/company` | Duyệt **Gate 1** (`PRD` + `DESIGN_SPEC`) và bấm nghiệm thu **Gate 2** (`Try First`) |
+| **Sửa bug nhỏ, chỉnh giao diện, refactor gọn (`1–3` file)** | `/quick` | Đọc nhanh git diff (`Surgical Minimal Diff`) |
+| **Auth / Phân quyền, Firebase/Supabase Security Rules, DB Migration, Thanh toán, Hạ tầng Production** | **Thử nghiệm có kiểm soát** | **Bắt buộc kỹ sư người thật review diff** trước khi merge/deploy (`AI-Code Security Gate` chỉ là lớp lọc nhanh, không thay thế penetration test / security audit) |
+
+- **Cross-Module Integration Check:** Sau khi merge cuốn chiếu các nhánh `feat/*` vào `main`, `@tech-lead` kiểm tra điểm nối xuyên module giữa các Coder (tránh tình trạng nhánh lẻ test xanh nhưng ghép lại lệch ngữ nghĩa) trước khi gắn tag `v1.0.0-rc.1`.
 
 ---
 
