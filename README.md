@@ -56,7 +56,7 @@ Most agent repos on GitHub are **static markdown persona libraries** that look g
 
 **Virtual Tech Company** is engineered for **actual multi-agent execution** inside Google Antigravity:
 
-| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.6.1`) |
+| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.7.0`) |
 | :--- | :--- | :--- |
 | **Runtime Dispatch** | Manual copy-paste prompts | Native **`swarm`** orchestration + `Pre-flight Check` & `Lean Swarm Mode` |
 | **Parallel Code Safety** | Agents collide on the same branch | Hard **Git Worktree isolation** (`feat/<task>-<worker>` & `fix/<bug>-<worker>`) + Rolling Merge |
@@ -79,7 +79,7 @@ Requires **Node.js >= 18** and **Git** (works on **Windows**, **macOS**, and **L
 npx --yes github:bqhkda/virtual-tech-company
 
 # Install pinned release tag (bypasses npx cache)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.6.1
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.7.0
 
 # Uninstall
 npx --yes github:bqhkda/virtual-tech-company --uninstall
@@ -91,16 +91,19 @@ The installer deploys cleanly to `~/.gemini/config/plugins/virtual-tech-company`
 
 ## 🚀 Usage (30-Second Quickstart)
 
-Once installed, open your project folder in Google Antigravity and invoke any of the three slash workflows:
+Once installed, open your project folder in Google Antigravity and invoke any of the four slash workflows:
 
 ```text
-# 1. Recommended for new products: clarify requirements, pick UI/Motion skills & preview mockup (zero app code)
+# 1. New idea: clarify requirements, pick UI/Motion skills & preview mockup (zero app code)
 /discovery Build a personal finance & subscription tracker web app with clean dark mode
 
-# 2. Full multi-agent execution (inherits .company/ from /discovery if available, stops at Gate 1 & Gate 2)
+# 2. Post-discovery critique & edits: stay anchored to .company/ docs & sync mockup (zero code, no swarm)
+/refine Change onboarding KYC from modal to swipeable bottom sheet and add 600ms long-press confirm
+
+# 3. Full multi-agent build: inherits .company/ docs, stops at Gate 1 & Gate 2, tears down Swarm on finish
 /company Build the subscription tracker approved in .company/PRD.md
 
-# 3. Fast Track for bug fixes, small UI tweaks, or focused refactors (Surgical Minimal Diff)
+# 4. Fast Track for bug fixes or small UI tweaks after build (direct single-agent, no swarm)
 /quick Fix mobile header overflow on screens < 375px and run static typecheck + tests
 ```
 
@@ -113,26 +116,29 @@ Once installed, open your project folder in Google Antigravity and invoke any of
 
 ```mermaid
 flowchart LR
-    D["/discovery (Zero-Code)"] --> G1(["Gate 1: Approve PRD + UI/Motion Skills"])
+    D["/discovery (Zero-Code)"] --> R["/refine (Context-Anchored Spec Sync)"]
+    R --> G1(["Gate 1: Approve PRD + UI/Motion Skills"])
+    D --> G1
     G1 --> TA["Technical Alignment: Architect + Tech Lead + Scrum Master"]
     TA --> S["Minimal Scaffold + Tag v0.1.0-arch"]
     S --> CP["5-Coder Pool on Isolated Git Worktrees (feat/*)"]
     CP --> TL["Tech Lead Rolling Merge -> Tag v1.0.0-rc.1 + Staging"]
     TL --> QAL["@qa-lead (Streaming Discovery QA + Persona & Mutation Check)"]
     QAL -->|Bug found| SM["@scrum-master -> Free Coder (fix/* Minimal Diff)"]
-    SM --> TL2["@tech-lead Merge -> @qa-retester (max_retries: 2)"]
+    SM --> TL2["@tech-lead Merge -> Fast-Path / @qa-retester (max_retries: 2)"]
     QAL -->|100% PASS| SEC["AI-Code Security Gate + Cross-Tier Judge"]
-    SEC --> G2(["Gate 2: Tag v1.0.0 + HANDOVER.md"])
+    SEC --> G2(["Gate 2: Tag v1.0.0 + HANDOVER.md + Swarm Teardown"])
 ```
 
 ---
 
 ## 🛠️ Core Workflows & Curated Skills
 
-### 1. Three Core Slash Commands
+### 1. Four Core Slash Commands
 - **`/discovery <idea>`** *(Zero-Code Product Discovery)*: Challenges requirements (`>= 5` edge cases), recommends architecture & MVP scope, prompts you to pick **UI Design Skill + UX Animation Skill + optional interactive Mockup**, and outputs execution-ready `.company/` docs (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`) **without touching app source code**.
-- **`/company <requirement>`** *(Full Streaming Pipeline)*: Auto-detects stack (`Web TS/JS`, `Flutter/Dart`, `Python`, `Go/Rust`), inherits `/discovery` docs if present, runs 1-round Technical Alignment, dispatches coders across git worktrees, runs Dual-QA Streaming + AI-Code Security Gate, and delivers Gate 2 handover.
-- **`/quick <small task>`** *(Fast Track)*: Single `Gemini 4 Neon (High)` coder enforcing **Surgical Minimal Diff** + real build/test verification.
+- **`/refine <change or critique>`** *(Zero-Code, No-Swarm Spec Refinement)*: Anchors directly to your existing `.company/` docs (`MVP`, `AC/EC`, `Must Not Break`, `Selected UI/Motion Skill`), critiques scope/impact without drifting, and updates `.company/` + `.company/mockup/` in lockstep before `/company` (or between releases).
+- **`/company <requirement>`** *(Full Streaming Pipeline)*: Auto-detects stack (`Web TS/JS`, `Flutter/Dart`, `Python`, `Go/Rust`), inherits `/discovery` + `/refine` docs if present, runs 1-round Technical Alignment, dispatches coders across git worktrees, runs Dual-QA Streaming + AI-Code Security Gate, delivers Gate 2 handover, and **tears down Swarm cleanly** (`kill` workers + `[done]`).
+- **`/quick <small task>`** *(Fast Track — Direct, No-Swarm)*: Direct single-flow execution enforcing **Surgical Minimal Diff** + `.company/run_check.*` verification without waking Swarm (and redirects to `/refine` if no app source exists yet).
 
 ### 2. Lazy-Loaded UI Design & UX Animation Catalog ([`design_skills_catalog.json`](./design_skills_catalog.json))
 Only the **1 UI Design skill** + **1 UX Animation skill** you select at Gate 1 are loaded into context:

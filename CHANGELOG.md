@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.7.0 (2026-12-08)
+- **New `/refine` Workflow (`skills/refine/SKILL.md`):** Dedicated Zero-Code, No-Swarm refinement command for critiquing and editing existing `.company/` dossiers (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`, `.company/mockup/`). Enforces a mandatory **Context Anchor** step before critique and **Cross-Artifact Sync** so post-`/discovery` edits stay focused and never drift across files.
+- **Gate 2 Swarm Teardown (`orchestrator.md`, `skills/company/SKILL.md`, `AGENTS.md`):** After all worktrees are merged cleanly into `main` and `HANDOVER.md` is delivered at Gate 2, `@coordinator` now cancels any remaining watchdog timers, posts `[done]` so `monitor` stops cron, and executes `swarm(action: "kill")` to tear down old Swarm workers cleanly.
+- **Strict No-Swarm `/quick` & Pre-Code Guard (`skills/quick/SKILL.md`):** Explicitly forbade `/quick` from waking or spawning `swarm` (even in a conversation that previously ran `/company`), and blocked `/quick` from writing premature application code when a project only has `.company/` discovery docs (redirecting to `/refine` or `/company`).
+
 ## v2.6.1 (2026-12-07)
 - **Cross-Module Integration Check & Sensitive Boundary Flag (`@tech-lead`):** Before tagging `v1.0.0-rc.1`, `@tech-lead` now verifies end-to-end wiring and semantic consistency across merged coder slices (`Router -> Screen -> Controller -> Service -> Storage/API`) and explicitly flags changes touching sensitive areas (Auth/RBAC, Security Rules, DB Migrations, Billing) for Gate 2 human review.
 - **Transparent Scope & Human-Review Table (`README.md` & `README.vi.md`):** Clearly positioned `Virtual Tech Company` as an **AI-assisted engineering workflow** with explicit human review requirements for security-critical production code.

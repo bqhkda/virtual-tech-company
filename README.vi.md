@@ -51,7 +51,7 @@
 **Virtual Tech Company** giải quyết triệt để các lỗi đó:
 - **`Swarm-First` & Cô lập `Git Worktree`:** 5 Coder làm việc trên các nhánh tách biệt (`feat/*` & `fix/<bug-id>-<worker>`), tuyệt đối không sửa trực tiếp lên `main`, merge cuốn chiếu qua `@tech-lead`.
 - **Single-Writer Telemetry:** Chỉ `@scrum-master` (hoặc `@coordinator`) ghi `.company/BACKLOG.json`; toàn bộ worker khác ghi log append-only vào `ACTIVITY_LOG.jsonl` và báo qua `post_message` → không bao giờ xảy ra race condition.
-- **Dual-QA Streaming (`max_retries: 2`), OS Anti-Hang Wrapper & Fast-Path Verify (`v2.6.1`):** `init_company` sinh sẵn `.company/run_check.ps1`/`.sh` khóa cứng timeout **90 giây** cấp OS (tự kill cả cây process nếu `flutter test`/test runner treo), cấm `swarm_wait` khi đang có lệnh nền, `@tech-lead` chạy `Cross-Module Integration Check` + fast-path xác minh bug code/unit ngay sau merge, và `@coordinator` đặt `monitor` + `schedule` **300s** chống kẹt tuyệt đối.
+- **Dual-QA Streaming (`max_retries: 2`), OS Anti-Hang Wrapper & Gate 2 Swarm Teardown (`v2.7.0`):** `init_company` sinh sẵn `.company/run_check.ps1`/`.sh` khóa cứng timeout **90 giây** cấp OS, cấm `swarm_wait` khi đang có lệnh nền, `@tech-lead` chạy `Cross-Module Integration Check` + fast-path xác minh bug code/unit, và **Gate 2 tự động đóng sạch Swarm** (`[done]` + `kill` workers) để không đánh thức nhầm Swarm khi chạy `/quick`.
 - **Kỷ luật chất lượng thật:** `Surgical Minimal Diff` cho `/quick` & `fix/*`, `AI-Code Security Gate`, `Anti-Generic UI Gate`, Mutation Check cho `Must Not Break`, nhãn `[Measured]/[Inferred]` và mục `NOT TESTED` minh bạch.
 - **Pure-Gemini Smart-Tier (`Pro` & `Ultra` Safe):** Không lệ thuộc Claude, không bật `Neon XHigh` hay `Carbon High` làm mặc định ở bước lặp lại; tự kích hoạt **`Lean Swarm Mode`** khi quota `< 25%` hoặc trên gói **Antigravity Pro**.
 
@@ -66,7 +66,7 @@ Yêu cầu: **Node.js >= 18** và **Git** đã cài sẵn trên máy.
 npx --yes github:bqhkda/virtual-tech-company
 
 # Hoặc cài đúng phiên bản theo tag (tránh cache cũ của npx)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.6.1
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.7.0
 
 # Gỡ cài đặt khi cần
 npx --yes github:bqhkda/virtual-tech-company --uninstall
@@ -78,16 +78,19 @@ Script tự cài gọn vào `~/.gemini/config/plugins/virtual-tech-company` (`%U
 
 ## 🚀 Cách Sử Dụng Nhanh (Usage)
 
-Sau khi cài xong, mở thư mục dự án trong Google Antigravity và gõ một trong 3 lệnh sau:
+Sau khi cài xong, mở thư mục dự án trong Google Antigravity và gõ một trong 4 lệnh sau:
 
 ```text
 # 1. Nên chạy trước cho ý tưởng mới: phản biện, chọn Skill UI/Motion & xem thử Mockup (chưa viết code app)
 /discovery Xây dựng web app quản lý chi tiêu cá nhân tối giản, hỗ trợ dark mode và biểu đồ theo tháng
 
-# 2. Chạy toàn bộ dây chuyền đa-agent (tự kế thừa .company/ từ /discovery nếu có, dừng duyệt tại Gate 1 & Gate 2)
+# 2. Sửa & phản biện lại hồ sơ sau /discovery (neo ngữ cảnh .company/, không sửa lan man, chưa code, không mở Swarm)
+/refine Đổi màn hình xác nhận KYC sang Bottom Sheet kéo 1:1 và thêm nút nhấn giữ 600ms + rung haptic
+
+# 3. Chạy toàn bộ dây chuyền đa-agent (tự kế thừa .company/ từ /discovery + /refine, xong Gate 2 tự đóng Swarm)
 /company Triển khai ứng dụng quản lý chi tiêu đã chốt trong .company/PRD.md
 
-# 3. Fast Track cho sửa bug nhỏ, chỉnh giao diện hoặc refactor cục bộ (Surgical Minimal Diff)
+# 4. Fast Track cho sửa bug nhỏ / chỉnh UI sau khi đã có code (1 luồng trực tiếp, KHÔNG kích hoạt Swarm)
 /quick Sửa lỗi tràn header trên màn hình mobile < 375px và chạy kiểm tra build/test
 ```
 
@@ -97,13 +100,15 @@ Sau khi cài xong, mở thư mục dự án trong Google Antigravity và gõ m�
 
 ## 🛠️ Các Lệnh & Kho Skill Tích Hợp
 
-### A. Ba Quy Trình Lõi
+### A. Bốn Quy Trình Lõi
 1. **`/discovery <Ý tưởng / Yêu cầu>`** *(Zero-Code Discovery)*:
    - Phản biện ý tưởng (kèm `(Recommended)`), **hỏi bắt buộc chọn 1 UI Design Skill + 1 UX Animation Skill + Mockup preview** (nếu có Web/App UI), đánh giá khả thi và xuất bộ tài liệu `.company/` (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`) — **tuyệt đối không viết code ứng dụng**.
-2. **`/company <Yêu cầu / Ý tưởng>`** *(Full v2.5 Streaming Pipeline)*:
-   - Tự nhận diện Tech Stack (`Web TS/JS`, `Flutter/Dart`, `Python`, `Go/Rust`), tự khởi tạo `.company/` + Git, kế thừa hồ sơ `/discovery` nếu có, họp Technical Alignment 1 vòng, chạy 5 Coder trên git worktree, Dual-QA Streaming, `AI-Code Security Gate` và bàn giao Gate 2.
-3. **`/quick <Yêu cầu nhỏ>`** *(Fast Track — Surgical Minimal Diff)*:
-   - Dùng 1 Coder `Gemini 4 Neon (High)` sửa gọn đúng phạm vi tối thiểu (không refactor lan man), chạy lệnh build/test thực tế xác nhận exit code `0`.
+2. **`/refine <Yêu cầu chỉnh / phản biện>`** *(Zero-Code, No-Swarm Refinement)*:
+   - Bắt buộc đọc & in khối **Neo Ngữ Cảnh (`Context Anchor`)** từ bộ hồ sơ `.company/` hiện có, phản biện tác động có trọng tâm (tránh sửa lan man hay lệch scope) và cập nhật đồng bộ `PRD.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`, `FEASIBILITY_AND_RECOMMENDATIONS.md` & `.company/mockup/` — không viết code app, không mở Swarm.
+3. **`/company <Yêu cầu / Ý tưởng>`** *(Full v2.7 Streaming Pipeline)*:
+   - Tự nhận diện Tech Stack (`Web TS/JS`, `Flutter/Dart`, `Python`, `Go/Rust`), tự khởi tạo `.company/` + Git, kế thừa hồ sơ `/discovery` + `/refine` nếu có, họp Technical Alignment 1 vòng, chạy 5 Coder trên git worktree, Dual-QA Streaming, `AI-Code Security Gate`, bàn giao Gate 2 và **tự động đóng sạch Swarm**.
+4. **`/quick <Yêu cầu nhỏ>`** *(Fast Track — No-Swarm, Surgical Minimal Diff)*:
+   - Chạy **trực tiếp 1 luồng** (CẤM gọi `swarm`) sửa gọn đúng phạm vi tối thiểu, chạy `.company/run_check.*` / build/test thực tế xác nhận exit code `0` (nếu dự án mới chỉ có `.company/` chưa có code thì nhắc chuyển sang `/refine`).
 
 ### B. Kho UI Design & UX Animation (Lazy-Load theo lựa chọn của bạn)
 Chỉ đọc đúng **1 skill UI + 1 skill Animation** được bạn chọn tại Bước 1 (`/discovery`) hoặc Gate 1 (`/company`) và khóa cố định vào đầu `.company/DESIGN_SPEC.md`:

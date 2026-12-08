@@ -1,7 +1,7 @@
 {
   "name": "virtual-tech-company",
-  "version": "2.6.1",
-  "description": "Multi-agent Virtual Tech Company plugin for Google Antigravity — /discovery, /company (Swarm, git worktree, Dual-QA, Pure-Gemini Smart-Tier), /quick & curated UI/UX animation skills.",
+  "version": "2.7.0",
+  "description": "Multi-agent Virtual Tech Company plugin for Google Antigravity — /discovery, /refine, /company (Swarm, git worktree, Dual-QA, Pure-Gemini Smart-Tier), /quick & curated UI/UX animation skills.",
   "type": "module",
   "license": "Apache-2.0",
   "author": "Bùi Quang Huy <https://github.com/bqhkda>",

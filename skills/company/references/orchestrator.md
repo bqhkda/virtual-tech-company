@@ -144,5 +144,9 @@ flowchart LR
   1. **Cross-Tier Brutal Judge & `AI-Code Security Gate`:**
      - *(Tùy chọn khi Full Swarm — dùng `gemini-4-carbon-medium` phản biện chéo Coder `Neon`):* `@tech-lead` (hoặc worker `review-judge`) phản biện chéo diff lần cuối đối chiếu `Must Not Break`, ghi rõ **`Accept / Reject / Defer`** trong `QA_REPORT.md`.
      - *(Bắt buộc)* `@tech-lead` chạy nhanh **`AI-Code Security Gate`** (kiểm tra secret/client env prefix, DB RLS / `user_metadata` auth, prompt-injection sink nếu có LLM) và xác nhận rescan sạch.
-  2. **`@tech-lead` (`Neon High`):** Bump version trong manifest (`package.json` / `pubspec.yaml`...), dọn sạch dev server thừa/secret, và đánh Annotated Tag local `v1.0.0` (hoặc SemVer kế tiếp, ghi kèm kết quả QA & số vòng Self-Healing trong tag message).
+  2. **`@tech-lead` (`Neon High`):** Bump version trong manifest (`package.json` / `pubspec.yaml`...), dọn sạch dev server thừa/secret, xác nhận **không còn worktree/nhánh chưa merge vào `main`**, và đánh Annotated Tag local `v1.0.0` (hoặc SemVer kế tiếp, ghi kèm kết quả QA & số vòng Self-Healing trong tag message).
   3. **`@tech-writer` (`Hydrogen High`):** Cập nhật Live Telemetry và xuất bản `.company/HANDOVER.md` (đủ nhãn `[Measured]` & mục **`Try First`** 3 bước nghiệm thu nhanh cho PM/PO), `CHANGELOG.md` (tổng hợp từ Conventional Commits) và `README.md` để bàn giao cho PM/PO.
+  4. **Đóng Vòng Đời Swarm (`Gate 2 Swarm Teardown` — BẮT BUỘC sau khi mọi edit đã về `main`):**
+     - Hủy các timer `schedule` watchdog còn dư (qua `manage_task`).
+     - Gửi `post_message` kết thúc có chuỗi **`[done]`** lên Swarm Board để `monitor` tự động dừng cron (`Going dormant`), rồi gọi **`swarm(action: "kill", name: "<worker>")`** giải phóng toàn bộ worker của đợt `/company` vừa xong — tránh tình trạng sửa vặt ở bước sau vô tình đánh thức lại cả bầy Swarm cũ.
+     - Trong tin nhắn bàn giao Gate 2 cho PM/PO, ghi rõ lối đi tiếp theo: chỉnh sửa nhỏ code/UI dùng **`/quick`** (không Swarm); tinh chỉnh/phản biện hồ sơ dùng **`/refine`**; triển khai feature lớn hoàn toàn mới nên **mở chat mới** chạy `/discovery` hoặc `/company`.
