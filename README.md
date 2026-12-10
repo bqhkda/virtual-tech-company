@@ -56,7 +56,7 @@ Most agent repos on GitHub are **static markdown persona libraries** that look g
 
 **Virtual Tech Company** is engineered for **actual multi-agent execution** inside Google Antigravity:
 
-| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.7.0`) |
+| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.7.1`) |
 | :--- | :--- | :--- |
 | **Runtime Dispatch** | Manual copy-paste prompts | Native **`swarm`** orchestration + `Pre-flight Check` & `Lean Swarm Mode` |
 | **Parallel Code Safety** | Agents collide on the same branch | Hard **Git Worktree isolation** (`feat/<task>-<worker>` & `fix/<bug>-<worker>`) + Rolling Merge |
@@ -64,7 +64,7 @@ Most agent repos on GitHub are **static markdown persona libraries** that look g
 | **Fail-Fast & OS Anti-Hang** | Coders/tests hang indefinitely | **`.company/run_check.*` OS timeout wrapper (`90s`)**, `max_local_verify_attempts: 3`, no `swarm_wait` on pending bg tasks, `300s` `schedule` watchdog & fast-path bug verify |
 | **QA & Self-Healing** | Stops everything on first bug | **Dual-QA Streaming**: `@qa-lead` keeps testing while `@qa-retester` verifies fixes locally (`max_retries: 2` Circuit Breaker) |
 | **Bug-Fix Discipline** | Refactors half the repo for a 1-line bug | **Surgical Minimal Diff** (`exact_files_to_modify`, `no_scope_creep`) |
-| **Proof & Security** | "Looks good to me!" | Mandatory `[Measured]` / `[Inferred]` labels, `NOT TESTED` section, Mutation Check & **AI-Code Security Gate** |
+| **Proof & Security** | "Looks good to me!" | Mandatory `[Measured]` / `[Inferred]` labels, `NOT TESTED` section, Mutation Check, **AI-Code Security Gate** & **zero-overhead `scripts/metrics.mjs` Duration/Token telemetry** |
 | **UI & UX Motion** | Single generic style hardcoded | Interactive **UI Design** + **UX Motion / Tactile / Long-Press / Haptics** skills (deep lazy-loaded) |
 | **Quota Efficiency** | Burns top-tier model everywhere | **Pure-Gemini Smart-Tier** (compatible with Antigravity **Pro** & **Ultra**) |
 
@@ -79,7 +79,7 @@ Requires **Node.js >= 18** and **Git** (works on **Windows**, **macOS**, and **L
 npx --yes github:bqhkda/virtual-tech-company
 
 # Install pinned release tag (bypasses npx cache)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.7.0
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.7.1
 
 # Uninstall
 npx --yes github:bqhkda/virtual-tech-company --uninstall
@@ -191,11 +191,16 @@ Designed for **Antigravity Pro & Ultra** without requiring locked third-party mo
 
 ---
 
-## 🤝 Maintainer Verification
+## 🤝 Maintainer Verification & Telemetry
 
 Run the built-in consistency linter anytime on Windows:
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\lint-plugin.ps1
+```
+
+Inspect `[Measured]` task durations (`.company/ACTIVITY_LOG.jsonl`) and real Antigravity worker token usage (`transcript.jsonl`) with zero LLM overhead (automatically appended to `.company/HANDOVER.md` by `@tech-writer` at Gate 2):
+```bash
+node scripts/metrics.mjs --project /path/to/your/project
 ```
 
 ## 📜 License & Credits

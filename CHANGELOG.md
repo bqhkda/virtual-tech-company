@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.7.1 (2026-12-10)
+- **Zero-Overhead Duration & Token Telemetry (`scripts/metrics.mjs`):** Added a zero-dependency Node.js CLI reporter (`--project`, `--append-handover`, `--json`) that computes `[Measured]` per-task/phase wall-clock durations from `.company/ACTIVITY_LOG.jsonl` (resilient against concatenated `}{` JSON lines and mixed timezone offsets) and reads actual Antigravity worker token usage (`Input mới / uncached`, `Cache Read`, `Output`, plus Prompt Cache hit rate) directly from local `transcript.jsonl` `PLANNER_RESPONSE` records — adding **zero extra LLM token overhead** during active Swarm work.
+- **Automated Gate 2 Telemetry in `HANDOVER.md` (`@tech-writer`, `orchestrator.md`):** Granted `run_command` to `@tech-writer` and wired Gate 2 to run `scripts/metrics.mjs --append-handover`, automatically appending/updating Section 5 (`Đo Lường Thời Gian & Token [Measured]`) cleanly via HTML marker idempotency.
+- **Installer CLI Output Sync (`bin/install.mjs`):** Updated post-install summary to list `/discovery, /refine, /company, /quick`.
+
 ## v2.7.0 (2026-12-08)
 - **New `/refine` Workflow (`skills/refine/SKILL.md`):** Dedicated Zero-Code, No-Swarm refinement command for critiquing and editing existing `.company/` dossiers (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`, `.company/mockup/`). Enforces a mandatory **Context Anchor** step before critique and **Cross-Artifact Sync** so post-`/discovery` edits stay focused and never drift across files.
 - **Gate 2 Swarm Teardown (`orchestrator.md`, `skills/company/SKILL.md`, `AGENTS.md`):** After all worktrees are merged cleanly into `main` and `HANDOVER.md` is delivered at Gate 2, `@coordinator` now cancels any remaining watchdog timers, posts `[done]` so `monitor` stops cron, and executes `swarm(action: "kill")` to tear down old Swarm workers cleanly.

@@ -52,7 +52,7 @@
 - **`Swarm-First` & Cô lập `Git Worktree`:** 5 Coder làm việc trên các nhánh tách biệt (`feat/*` & `fix/<bug-id>-<worker>`), tuyệt đối không sửa trực tiếp lên `main`, merge cuốn chiếu qua `@tech-lead`.
 - **Single-Writer Telemetry:** Chỉ `@scrum-master` (hoặc `@coordinator`) ghi `.company/BACKLOG.json`; toàn bộ worker khác ghi log append-only vào `ACTIVITY_LOG.jsonl` và báo qua `post_message` → không bao giờ xảy ra race condition.
 - **Dual-QA Streaming (`max_retries: 2`), OS Anti-Hang Wrapper & Gate 2 Swarm Teardown (`v2.7.0`):** `init_company` sinh sẵn `.company/run_check.ps1`/`.sh` khóa cứng timeout **90 giây** cấp OS, cấm `swarm_wait` khi đang có lệnh nền, `@tech-lead` chạy `Cross-Module Integration Check` + fast-path xác minh bug code/unit, và **Gate 2 tự động đóng sạch Swarm** (`[done]` + `kill` workers) để không đánh thức nhầm Swarm khi chạy `/quick`.
-- **Kỷ luật chất lượng thật:** `Surgical Minimal Diff` cho `/quick` & `fix/*`, `AI-Code Security Gate`, `Anti-Generic UI Gate`, Mutation Check cho `Must Not Break`, nhãn `[Measured]/[Inferred]` và mục `NOT TESTED` minh bạch.
+- **Kỷ luật chất lượng thật & Đo lường `[Measured]` (`v2.7.1`):** `Surgical Minimal Diff` cho `/quick` & `fix/*`, `AI-Code Security Gate`, `Anti-Generic UI Gate`, Mutation Check, nhãn `[Measured]/[Inferred]`, và script **`scripts/metrics.mjs`** tự động tổng hợp thời gian từng task (`ACTIVITY_LOG.jsonl`) + token thực tế từng worker từ Antigravity `transcript.jsonl` gắn thẳng vào `HANDOVER.md` lúc Gate 2 (không tốn thêm 1 token hỏi lại AI).
 - **Pure-Gemini Smart-Tier (`Pro` & `Ultra` Safe):** Không lệ thuộc Claude, không bật `Neon XHigh` hay `Carbon High` làm mặc định ở bước lặp lại; tự kích hoạt **`Lean Swarm Mode`** khi quota `< 25%` hoặc trên gói **Antigravity Pro**.
 
 ---
@@ -66,7 +66,7 @@ Yêu cầu: **Node.js >= 18** và **Git** đã cài sẵn trên máy.
 npx --yes github:bqhkda/virtual-tech-company
 
 # Hoặc cài đúng phiên bản theo tag (tránh cache cũ của npx)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.7.0
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.7.1
 
 # Gỡ cài đặt khi cần
 npx --yes github:bqhkda/virtual-tech-company --uninstall
