@@ -66,7 +66,7 @@ Yêu cầu: **Node.js >= 18** và **Git** đã cài sẵn trên máy.
 npx --yes github:bqhkda/virtual-tech-company
 
 # Hoặc cài đúng phiên bản theo tag (tránh cache cũ của npx)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.7.1
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.7.2
 
 # Gỡ cài đặt khi cần
 npx --yes github:bqhkda/virtual-tech-company --uninstall
@@ -78,10 +78,13 @@ Script tự cài gọn vào `~/.gemini/config/plugins/virtual-tech-company` (`%U
 
 ## 🚀 Cách Sử Dụng Nhanh (Usage)
 
-Sau khi cài xong, mở thư mục dự án trong Google Antigravity và gõ một trong 4 lệnh sau:
+Sau khi cài xong, mở thư mục dự án trong Google Antigravity và gõ một trong 5 lệnh sau:
 
 ```text
-# 1. Nên chạy trước cho ý tưởng mới: phản biện, chọn Skill UI/Motion & xem thử Mockup (chưa viết code app)
+# 0. Thảo luận sâu đa vòng, đọc codebase/migrations, search web & xin phép đọc CSDL (chưa viết code, không mở Swarm)
+/discuss Đối chiếu danh mục ngành nghề VN/JP trong project với chuẩn thế giới và đề xuất cấu trúc lưu đơn tuyển dụng
+
+# 1. Nên chạy trước cho ý tưởng mới: phản biện, chốt mức tài liệu (chỉ PRD hay kèm UI/Mockup) — chưa viết code app
 /discovery Xây dựng web app quản lý chi tiêu cá nhân tối giản, hỗ trợ dark mode và biểu đồ theo tháng
 
 # 2. Sửa & phản biện lại hồ sơ sau /discovery (neo ngữ cảnh .company/, không sửa lan man, chưa code, không mở Swarm)
@@ -100,9 +103,11 @@ Sau khi cài xong, mở thư mục dự án trong Google Antigravity và gõ m�
 
 ## 🛠️ Các Lệnh & Kho Skill Tích Hợp
 
-### A. Bốn Quy Trình Lõi
+### A. Năm Quy Trình Lõi
+0. **`/discuss <Chủ đề / Bài toán>`** *(Thảo luận mở đa vòng — No-Swarm, Zero Code, Zero Secret Leak)*:
+   - Đọc sâu codebase/migrations/seeds, chủ động `search_web` đối chiếu chuẩn ngoài, và **hỏi xin phép rõ 1 câu trước khi truy vấn CSDL Read-Only** từ cấu hình dự án (tuyệt đối không lộ `.env` ra chat). Phản biện Trade-offs kèm `(Recommended)` + câu hỏi mở nhiều vòng, tùy chọn chốt `.company/DISCUSS_NOTES.md`.
 1. **`/discovery <Ý tưởng / Yêu cầu>`** *(Zero-Code Discovery)*:
-   - Phản biện ý tưởng (kèm `(Recommended)`), **hỏi bắt buộc chọn 1 UI Design Skill + 1 UX Animation Skill + Mockup preview** (nếu có Web/App UI), đánh giá khả thi và xuất bộ tài liệu `.company/` (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`) — **tuyệt đối không viết code ứng dụng**.
+   - Kế thừa `.company/DISCUSS_NOTES.md` (nếu có), phản biện ý tưởng (kèm `(Recommended)`), chốt ở cuối Vòng 1 xem có cần thiết kế UI/Mockup không (**chỉ mở Vòng 2 hỏi chọn 1 UI Design Skill + 1 UX Animation Skill nếu bạn chọn Có**), đánh giá khả thi và xuất bộ `.company/` — **tuyệt đối không viết code ứng dụng**.
 2. **`/refine <Yêu cầu chỉnh / phản biện>`** *(Zero-Code, No-Swarm Refinement)*:
    - Bắt buộc đọc & in khối **Neo Ngữ Cảnh (`Context Anchor`)** từ bộ hồ sơ `.company/` hiện có, phản biện tác động có trọng tâm (tránh sửa lan man hay lệch scope) và cập nhật đồng bộ `PRD.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`, `FEASIBILITY_AND_RECOMMENDATIONS.md` & `.company/mockup/` — không viết code app, không mở Swarm.
 3. **`/company <Yêu cầu / Ý tưởng>`** *(Full v2.7 Streaming Pipeline)*:

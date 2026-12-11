@@ -132,7 +132,7 @@ function main() {
 
   console.log("");
   console.log(`[OK] Installed Virtual Tech Company v${version} successfully!`);
-  console.log("Slash commands ready: /discovery, /refine, /company, /quick");
+  console.log("Slash commands ready: /discuss, /discovery, /refine, /company, /quick");
   console.log("UI Design & UX Animation skills registered via design_skills_catalog.json");
   console.log("Source: https://github.com/bqhkda/virtual-tech-company");
   console.log("Tip: Open a new Antigravity chat or refresh Plugins to activate.");

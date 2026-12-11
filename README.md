@@ -56,7 +56,7 @@ Most agent repos on GitHub are **static markdown persona libraries** that look g
 
 **Virtual Tech Company** is engineered for **actual multi-agent execution** inside Google Antigravity:
 
-| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.7.1`) |
+| Capability | Typical Prompt Collections | Virtual Tech Company (`v2.7.2`) |
 | :--- | :--- | :--- |
 | **Runtime Dispatch** | Manual copy-paste prompts | Native **`swarm`** orchestration + `Pre-flight Check` & `Lean Swarm Mode` |
 | **Parallel Code Safety** | Agents collide on the same branch | Hard **Git Worktree isolation** (`feat/<task>-<worker>` & `fix/<bug>-<worker>`) + Rolling Merge |
@@ -79,7 +79,7 @@ Requires **Node.js >= 18** and **Git** (works on **Windows**, **macOS**, and **L
 npx --yes github:bqhkda/virtual-tech-company
 
 # Install pinned release tag (bypasses npx cache)
-npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.7.1
+npx --yes git+https://github.com/bqhkda/virtual-tech-company.git#v2.7.2
 
 # Uninstall
 npx --yes github:bqhkda/virtual-tech-company --uninstall
@@ -91,10 +91,13 @@ The installer deploys cleanly to `~/.gemini/config/plugins/virtual-tech-company`
 
 ## 🚀 Usage (30-Second Quickstart)
 
-Once installed, open your project folder in Google Antigravity and invoke any of the four slash workflows:
+Once installed, open your project folder in Google Antigravity and invoke any of the five slash workflows:
 
 ```text
-# 1. New idea: clarify requirements, pick UI/Motion skills & preview mockup (zero app code)
+# 0. Open technical/domain sparring: deep codebase trace + web research + optional Read-Only DB check
+/discuss Compare our project's job taxonomy against global standards (ISCO/ESCO/JSCO) and propose a multi-market schema
+
+# 1. New idea: clarify requirements, pick scope (PRD only vs. UI/Motion skills + mockup) with zero app code
 /discovery Build a personal finance & subscription tracker web app with clean dark mode
 
 # 2. Post-discovery critique & edits: stay anchored to .company/ docs & sync mockup (zero code, no swarm)
@@ -116,7 +119,8 @@ Once installed, open your project folder in Google Antigravity and invoke any of
 
 ```mermaid
 flowchart LR
-    D["/discovery (Zero-Code)"] --> R["/refine (Context-Anchored Spec Sync)"]
+    DI["/discuss (Open Sparring & Research)"] -.->|"DISCUSS_NOTES.md"| D["/discovery (Zero-Code)"]
+    D --> R["/refine (Context-Anchored Spec Sync)"]
     R --> G1(["Gate 1: Approve PRD + UI/Motion Skills"])
     D --> G1
     G1 --> TA["Technical Alignment: Architect + Tech Lead + Scrum Master"]
@@ -134,8 +138,9 @@ flowchart LR
 
 ## 🛠️ Core Workflows & Curated Skills
 
-### 1. Four Core Slash Commands
-- **`/discovery <idea>`** *(Zero-Code Product Discovery)*: Challenges requirements (`>= 5` edge cases), recommends architecture & MVP scope, prompts you to pick **UI Design Skill + UX Animation Skill + optional interactive Mockup**, and outputs execution-ready `.company/` docs (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`) **without touching app source code**.
+### 1. Five Core Slash Commands
+- **`/discuss <topic>`** *(Multi-Turn Technical Sparring — No-Swarm, Zero Code)*: Investigates existing code, migrations/seeds, and live web research (`search_web`), asks explicit permission before running any Read-Only DB query (never leaking `.env` secrets), debates trade-offs over open back-and-forth turns, and optionally saves `.company/DISCUSS_NOTES.md`.
+- **`/discovery <idea>`** *(Zero-Code Product Discovery)*: Challenges requirements (`>= 5` edge cases), recommends architecture & MVP scope, asks whether you want PRD/Feasibility only or full UI/UX + Mockup (loading **UI Design + UX Animation** skills conditionally in Round 2), and outputs execution-ready `.company/` docs (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, and optional `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`) **without touching app source code**.
 - **`/refine <change or critique>`** *(Zero-Code, No-Swarm Spec Refinement)*: Anchors directly to your existing `.company/` docs (`MVP`, `AC/EC`, `Must Not Break`, `Selected UI/Motion Skill`), critiques scope/impact without drifting, and updates `.company/` + `.company/mockup/` in lockstep before `/company` (or between releases).
 - **`/company <requirement>`** *(Full Streaming Pipeline)*: Auto-detects stack (`Web TS/JS`, `Flutter/Dart`, `Python`, `Go/Rust`), inherits `/discovery` + `/refine` docs if present, runs 1-round Technical Alignment, dispatches coders across git worktrees, runs Dual-QA Streaming + AI-Code Security Gate, delivers Gate 2 handover, and **tears down Swarm cleanly** (`kill` workers + `[done]`).
 - **`/quick <small task>`** *(Fast Track — Direct, No-Swarm)*: Direct single-flow execution enforcing **Surgical Minimal Diff** + `.company/run_check.*` verification without waking Swarm (and redirects to `/refine` if no app source exists yet).

@@ -25,6 +25,7 @@ Khi người dùng gõ `/refine <nội dung cần chỉnh hoặc phản biện>`
    - Tìm tất cả tài liệu đặc tả hiện có trong `<PROJECT_ROOT>/.company/` (nếu dự án chia nhiều đợt theo thư mục con như `.company/<feature>/`, đọc đúng thư mục mà yêu cầu nhắm tới hoặc hỏi 1 câu ngắn nếu có nhiều thư mục ngang nhau).
    - Nếu **chưa hề có** `PRD.md` hay `DESIGN_SPEC.md` trong `.company/`: **dừng ngay** và gợi ý người dùng chạy **`/discovery <ý tưởng>`** để lập hồ sơ gốc trước (không tự bịa).
 2. **Đọc đầy đủ các file neo ngữ cảnh:**
+   - `.company/DISCUSS_NOTES.md` (nếu có — ghi chú kiến trúc/dữ liệu từ phiên `/discuss` trước).
    - `.company/PRD.md` (tập trung `Scope MVP`, `Out of Scope / Do Not`, `AC-xx`, `EC-xx`, `Must Not Break`, `Riskiest Unknown`).
    - `.company/FEASIBILITY_AND_RECOMMENDATIONS.md` (nếu có).
    - `.company/DESIGN_SPEC.md` & `.company/DESIGN_TOKENS.json` (khóa chặt `Selected UI Skill`, `Selected Motion Skill`, `required_references`, `Ma trận Xúc giác/Haptic` và `data-testid` contract).

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.7.2 (2026-12-11)
+- **New `/discuss` Workflow (`skills/discuss/SKILL.md`):** Open multi-turn technical & domain sparring mode (No-Swarm, Zero Application Code, Zero Secret Ingestion). Investigates codebase schemas/migrations/seeds, runs external `search_web` research, enforces a single explicit Read-Only permission prompt before reading project DB config/data (keeping `.env` values out of chat/markdown), and optionally saves decisions to `.company/DISCUSS_NOTES.md` for `/discovery`, `/refine`, `/quick`, or `/company`.
+- **Two-Stage Progressive UI/UX Questions in `/discovery` (`skills/discovery/SKILL.md`):** Moved the *"PRD & Feasibility only vs. Design Spec vs. Full Mockup"* scope gate to the end of Round 1 and made the UI Design + UX Motion skill picker conditional on Round 2 — preventing unnecessary UI/UX prompts when exploring business logic, backend changes, or early-stage concepts, while inheriting `.company/DISCUSS_NOTES.md` if present.
+- **Rules, Installer & Docs Sync:** Updated `rules/AGENTS.md`, `bin/install.mjs`, `README.md`, and `README.vi.md` across all 5 slash commands (`/discuss`, `/discovery`, `/refine`, `/company`, `/quick`).
+
 ## v2.7.1 (2026-12-10)
 - **Zero-Overhead Duration & Token Telemetry (`scripts/metrics.mjs`):** Added a zero-dependency Node.js CLI reporter (`--project`, `--append-handover`, `--json`) that computes `[Measured]` per-task/phase wall-clock durations from `.company/ACTIVITY_LOG.jsonl` (resilient against concatenated `}{` JSON lines and mixed timezone offsets) and reads actual Antigravity worker token usage (`Input mới / uncached`, `Cache Read`, `Output`, plus Prompt Cache hit rate) directly from local `transcript.jsonl` `PLANNER_RESPONSE` records — adding **zero extra LLM token overhead** during active Swarm work.
 - **Automated Gate 2 Telemetry in `HANDOVER.md` (`@tech-writer`, `orchestrator.md`):** Granted `run_command` to `@tech-writer` and wired Gate 2 to run `scripts/metrics.mjs --append-handover`, automatically appending/updating Section 5 (`Đo Lường Thời Gian & Token [Measured]`) cleanly via HTML marker idempotency.

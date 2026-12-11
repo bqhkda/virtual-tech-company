@@ -26,7 +26,8 @@ Khi người dùng gõ `/discovery <nội dung ý tưởng>`, bạn đóng vai t
 1. **Xác định thư mục hồ sơ (`<PROJECT_ROOT>`):**
    - Nếu đang có Active Workspace: dùng ngay workspace hiện tại.
    - Nếu chưa có workspace: tạo thư mục con hợp lý trong thư mục scratch (`%USERPROFILE%\.gemini\antigravity\scratch\<ten-du-an>` trên Windows, hoặc `~/.gemini/antigravity/scratch/<ten-du-an>` trên macOS/Linux) để lưu bộ tài liệu `.company/` và nhắc người dùng đặt làm Active Workspace.
-2. **Nếu `<PROJECT_ROOT>` đã có mã nguồn sẵn (Read-Only Survey):**
+2. **Nếu `<PROJECT_ROOT>` đã có mã nguồn hoặc ghi chú thảo luận sẵn (Read-Only Survey):**
+   - Nếu đã có `<PROJECT_ROOT>/.company/DISCUSS_NOTES.md` (từ phiên `/discuss` trước): **đọc trước tiên** để kế thừa bối cảnh, dữ liệu đã đối chiếu và các quyết định kiến trúc đã chốt (không hỏi lại những gì người dùng vừa thống nhất).
    - Quét nhanh file gốc (`package.json`, `pubspec.yaml`, `pyproject.toml`, `go.mod`, `Cargo.toml`, cấu trúc thư mục, schema DB hiện có) để hiểu Tech Stack và giới hạn hiện tại trước khi đặt câu hỏi phản biện.
    - **Không sửa bất kỳ file code hiện có nào.**
 
@@ -46,33 +47,35 @@ Sử dụng công cụ `ask_question` (đặt phương án **`(Recommended)`** l
    - Ngoại lệ đặc thù của bài toán (múi giờ, tiền tệ, làm tròn, trùng lịch, xung đột trạng thái...)
 4. **Ràng buộc kỹ thuật & Phi chức năng:** Nền tảng mục tiêu (Web, Flutter Mobile/Desktop, Backend API, CLI), tích hợp bên thứ 3, yêu cầu hiệu năng/bảo mật.
 
-### Quy tắc Bắt buộc Cho Các Câu Hỏi Thiết Kế UI, UX Animation & Mockup (Khi Có Web / App UI)
-- Kiểm tra xem ý tưởng có liên quan đến **xây dựng mới hoặc chỉnh sửa giao diện Web / App (Mobile, Desktop, Dashboard, Landing Page, Extension UI...)** hay không:
-  - **Nếu CÓ:** Bắt buộc chèn **3 câu hỏi liên tiếp ở cuối `ask_question`** (đọc danh mục tại `design_skills_catalog.json` và đặt phương án **`(Recommended)`** phù hợp với Tech Stack/ngành lên đầu):
-    1. **Câu hỏi chọn Skill UI Design (Thị giác, Bố cục & Hệ thống màu/chữ):**
-       - *"Ý tưởng có giao diện Web/App — bạn muốn dùng bộ Skill UI Design nào làm chuẩn thị giác & bố cục?"*
-       - Các lựa chọn:
-         1. `(Recommended — theo bài toán) ui-ux-pro-max (Kho 80 style, 194 bảng màu ngành, 74 font pairing, hỗ trợ cả Web & Flutter)`
-         2. `impeccable (Chống UI AI rập khuôn, mạnh về typography, audit & polish chuẩn sản phẩm cao cấp)`
-         3. `design-md-presets + StitchMCP (12 preset chuẩn Stripe / Vercel / Notion / Apple / Figma / Airbnb / Supabase / Raycast...)`
-         4. `Giữ nguyên Design System hiện có của dự án / Tự thiết kế tự do`
-    2. **Câu hỏi chọn Skill UX Animation, Xúc giác & Haptic (Vuốt chạm, Nhấn giữ, Đóng/mở Popup, Menu, Sidebar):**
-       - *"Bạn muốn dùng bộ Skill UX Animation & mức tương tác xúc giác (nhấn giữ, vuốt chạm, rung haptic) nào cho sản phẩm?"*
-       - Các lựa chọn:
-         1. `(Recommended — cho Web) ux-motion-interactions (Emil Kowalski: popup/menu neo gốc, sidebar/drawer, vuốt chạm 1:1, nhấn giữ hold-to-confirm, tactile press & Web haptics)`
-         2. `(Recommended — cho React/Next.js nhiều overlay) framer-motion-perf (AnimatePresence exit mượt, layoutId trượt tab/sidebar, kéo vuốt không re-render, whileTap & hold-to-confirm)`
-         3. `(Recommended — cho Flutter Mobile) flutter-motion (SpringSimulation, DraggableScrollableSheet, showGeneralDialog, Tactile Press, Long-Press & HapticFeedback)`
-         4. `apple-design (Vật lý Apple: interruptible springs, velocity handoff, translucent materials & multimodal motion+sound+haptics)`
-         5. `minimal-css (Tối giản: chỉ chuyển đổi opacity/transform nhẹ 150–200ms, ưu tiên tốc độ tối đa)`
-    3. **Câu hỏi CUỐI CÙNG về Mockup preview:**
-       - *"Bạn có muốn xây dựng/thiết kế Mockup trước để preview trực quan không?"*
-       - Các lựa chọn:
-         1. `(Recommended) Có — xuất .company/DESIGN_SPEC.md + DESIGN_TOKENS.json và dựng Mockup tương tác để preview trực quan (tuyệt đối chưa viết code app thật)`
-         2. `Chỉ xuất đặc tả bố cục & quy chuẩn UI dạng tài liệu (.company/DESIGN_SPEC.md), chưa cần dựng Mockup preview`
-         3. `Không cần thiết kế UI/Mockup ở bước này, chỉ chốt tài liệu nghiệp vụ & đánh giá khả thi`
-  - **Nếu KHÔNG** (thuần Backend API, CLI, Data Pipeline, Cron Script...): Bỏ qua cả 3 câu hỏi trên và ghi chú rõ *"Không áp dụng UI/Animation/Mockup (Pure Backend/CLI)"* ở tài liệu đầu ra.
+### Quy tắc 2 Vòng Hỏi Có Điều Kiện Cho Thiết Kế UI, UX Animation & Mockup (Progressive Disclosure)
+- **Không nhồi 2 câu chọn Skill UI/UX chung một lượt với câu hỏi "có thiết kế hay không"** (vì `ask_question` hiển thị tất cả các câu cùng lúc — người dùng chọn "Không" vẫn phải bấm qua 2 câu thừa). Thay vào đó, tách làm **2 vòng có điều kiện**:
+- **Nếu ý tưởng thuần Backend API, CLI, Data Pipeline, Cron Script...** (không có Web/App UI): **Bỏ qua hoàn toàn** cả Vòng 1 câu chốt UI lẫn Vòng 2, và ghi chú *"Không áp dụng UI/Animation/Mockup (Pure Backend/CLI)"* ở tài liệu đầu ra.
+- **Nếu ý tưởng có liên quan đến Web / App (Mobile, Desktop, Dashboard, Landing Page, Extension UI...):**
+  - **Vòng 1 (`ask_question` — Nghiệp vụ & Mức đầu ra):** Đặt **1 câu chốt phạm vi thiết kế ở cuối cùng**:
+    - *"Với bước `/discovery` này, bạn muốn làm tới mức nào?"*
+      1. `Chỉ chốt Nghiệp vụ (PRD) & Đánh giá Khả thi — chưa thiết kế UI/Mockup lúc này` *(đặt `(Recommended)` lên đầu khi ý tưởng mới ở mức thô, thiên về logic/dữ liệu trên app đã có UI sẵn, hoặc người dùng chưa yêu cầu làm giao diện)*
+      2. `Chốt Nghiệp vụ + Đặc tả UI/UX (DESIGN_SPEC.md & Tokens), chưa cần dựng Mockup`
+      3. `Làm trọn bộ (PRD + DESIGN_SPEC.md + Interactive Mockup preview)` *(đặt `(Recommended)` lên đầu khi làm sản phẩm Web/App mới cần chốt giao diện trực quan)*
+  - **Rẽ nhánh sau khi người dùng trả lời Vòng 1:**
+    - Nếu chọn **(1)**: **Dừng hỏi ngay** (bỏ qua hoàn toàn Vòng 2 UI/UX Skill) và đi thẳng sang Bước 2 xuất `PRD.md` + `FEASIBILITY_AND_RECOMMENDATIONS.md`. Ghi chú ở cuối `PRD.md` rằng UI/Motion Skill sẽ được chọn sau khi chạy `/refine` hoặc tại Gate 1 của `/company`.
+    - Nếu chọn **(2)** hoặc **(3)**: Mới gọi tiếp **Vòng 2 (`ask_question` ngắn chỉ gồm 2 câu)** — đọc danh mục `design_skills_catalog.json` và đặt **`(Recommended)`** phù hợp Tech Stack lên đầu mỗi câu:
+      1. **Câu hỏi chọn Skill UI Design (Thị giác, Bố cục & Hệ thống màu/chữ):**
+         - *"Ý tưởng cần thiết kế giao diện Web/App — bạn muốn dùng bộ Skill UI Design nào làm chuẩn thị giác & bố cục?"*
+         - Các lựa chọn:
+           1. `(Recommended — theo bài toán) ui-ux-pro-max (Kho 80 style, 194 bảng màu ngành, 74 font pairing, hỗ trợ cả Web & Flutter)`
+           2. `impeccable (Chống UI AI rập khuôn, mạnh về typography, audit & polish chuẩn sản phẩm cao cấp)`
+           3. `design-md-presets + StitchMCP (12 preset chuẩn Stripe / Vercel / Notion / Apple / Figma / Airbnb / Supabase / Raycast...)`
+           4. `Giữ nguyên Design System hiện có của dự án / Tự thiết kế tự do`
+      2. **Câu hỏi chọn Skill UX Animation, Xúc giác & Haptic (Vuốt chạm, Nhấn giữ, Đóng/mở Popup, Menu, Sidebar):**
+         - *"Bạn muốn dùng bộ Skill UX Animation & mức tương tác xúc giác (nhấn giữ, vuốt chạm, rung haptic) nào cho sản phẩm?"*
+         - Các lựa chọn:
+           1. `(Recommended — cho Web) ux-motion-interactions (Emil Kowalski: popup/menu neo gốc, sidebar/drawer, vuốt chạm 1:1, nhấn giữ hold-to-confirm, tactile press & Web haptics)`
+           2. `(Recommended — cho React/Next.js nhiều overlay) framer-motion-perf (AnimatePresence exit mượt, layoutId trượt tab/sidebar, kéo vuốt không re-render, whileTap & hold-to-confirm)`
+           3. `(Recommended — cho Flutter Mobile) flutter-motion (SpringSimulation, DraggableScrollableSheet, showGeneralDialog, Tactile Press, Long-Press & HapticFeedback)`
+           4. `apple-design (Vật lý Apple: interruptible springs, velocity handoff, translucent materials & multimodal motion+sound+haptics)`
+           5. `minimal-css (Tối giản: chỉ chuyển đổi opacity/transform nhẹ 150–200ms, ưu tiên tốc độ tối đa)`
 
-*(Nếu sau vòng câu hỏi đầu tiên vẫn còn điểm mơ hồ nghiêm trọng về nghiệp vụ hoặc phạm vi, có thể hỏi bổ sung tối đa 1 vòng làm rõ nữa trước khi viết tài liệu.)*
+*(Nếu sau vòng câu hỏi nghiệp vụ đầu tiên vẫn còn điểm mơ hồ nghiêm trọng về phạm vi/dữ liệu, có thể gộp tối đa 1 vòng làm rõ cùng Vòng 2 trước khi viết tài liệu.)*
 
 ---
 
@@ -105,7 +108,7 @@ Tài liệu tư vấn chiến lược & cầu nối thực thi gồm 4 phần:
   - Gợi ý rõ bước tiếp theo nên chạy **`/company`** (nếu bài toán lớn/đa module/từ A–Z) hay **`/quick`** (nếu phạm vi nhỏ 1–3 file).
   - Danh sách tài liệu đầu vào mà agent/skill kế tiếp cần đọc (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`), Tech Stack khuyến nghị, các module/file dự kiến cần tạo hoặc chạm tới, và câu lệnh copy-paste chạy tiếp ngay.
 
-### 3. `.company/DESIGN_SPEC.md` & `.company/DESIGN_TOKENS.json` *(Khi ý tưởng có Web/App UI và người dùng không từ chối thiết kế UI)*
+### 3. `.company/DESIGN_SPEC.md` & `.company/DESIGN_TOKENS.json` *(CHỈ KHI người dùng chọn phương án (2) hoặc (3) ở Vòng 1 — không xuất nếu chỉ chốt Nghiệp vụ/Khả thi)*
 - **Khóa lựa chọn & Lazy-Load sâu đúng 2 Skill đã chọn (`design_skills_catalog.json`):**
   - Ghi cố định 2 dòng này lên đầu `.company/DESIGN_SPEC.md`:
     - `Selected UI Skill: <id> (<skill_path hoặc none>)`
@@ -117,7 +120,7 @@ Tài liệu tư vấn chiến lược & cầu nối thực thi gồm 4 phần:
 - Đặc tả chi tiết từng màn hình kèm **4 trạng thái bắt buộc**: `Default`, `Loading`, `Empty`, `Error`.
 - **Hợp đồng `data-testid` / Semantics keys** chuẩn hóa để bất kỳ Coder & QA agent nào ở bước sau cũng dùng chung 1 định danh thống nhất.
 
-### 4. Thiết Kế Mockup Preview *(CHỈ KHI người dùng chọn CÓ dựng Mockup ở câu hỏi cuối)*
+### 4. Thiết Kế Mockup Preview *(CHỈ KHI người dùng chọn phương án (3) "Làm trọn bộ có Mockup preview" ở Vòng 1)*
 - **Nếu môi trường có kết nối StitchMCP hoặc Figma MCP:** Ưu tiên tạo/trích xuất màn hình thiết kế trên Stitch/Figma và lưu liên kết/ID vào `.company/DESIGN_SPEC.md`.
 - **Nếu dựng Mockup HTML/SVG cục bộ:** Tạo bản **Interactive Visual Mockup** cô lập tại `<PROJECT_ROOT>/.company/mockup/index.html` (chỉ HTML/CSS/JS tĩnh mô phỏng luồng màn hình chính, trạng thái rỗng/lỗi **kèm bấm thử trực tiếp hiệu ứng tactile press, nhấn giữ, đóng/mở sheet/popup và chuyển Light/Dark nếu có** — **tuyệt đối không tạo thư mục code app `src/`, `lib/`, `package.json`**). Có thể khởi chạy preview tĩnh tạm và kiểm tra nhanh qua `browser` subagent để đảm bảo hiển thị đẹp trước khi trình bày cho người dùng.
 

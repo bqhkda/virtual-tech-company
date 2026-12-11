@@ -1,9 +1,10 @@
 # Quy tắc Vận hành Công ty Công nghệ Ảo (Virtual Tech Company Rules v2.7)
 
-Chỉ áp dụng bộ quy tắc này khi người dùng gọi `/discovery`, `/refine`, `/company`, `/quick`, yêu cầu vận hành theo mô hình **Công ty Công nghệ Ảo**, hoặc dự án có thư mục `.company/`. Với các tác vụ thông thường ngoài phạm vi trên, bỏ qua để tiết kiệm ngữ cảnh.
+Chỉ áp dụng bộ quy tắc này khi người dùng gọi `/discuss`, `/discovery`, `/refine`, `/company`, `/quick`, yêu cầu vận hành theo mô hình **Công ty Công nghệ Ảo**, hoặc dự án có thư mục `.company/`. Với các tác vụ thông thường ngoài phạm vi trên, bỏ qua để tiết kiệm ngữ cảnh.
 
-## 1. Bốn Lệnh Tắt Chuẩn Hóa (Slash Commands)
-- **`/discovery <Ý tưởng>`**: Phản biện ý tưởng (kèm `(Recommended)`), hỏi chọn **UI Design Skill** + **UX Animation Skill** + Mockup (nếu có Web/App UI), đánh giá khả thi và xuất hồ sơ `.company/` (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`). **TUYỆT ĐỐI KHÔNG viết code ứng dụng.**
+## 1. Năm Lệnh Tắt Chuẩn Hóa (Slash Commands)
+- **`/discuss <Chủ đề / Bài toán>`**: Thảo luận kỹ thuật & nghiệp vụ mở nhiều vòng (**Không mở Swarm, Zero Application Code, cấm đọc thẳng `.env*`**). Đọc sâu codebase/migrations/seeds, research web (`search_web`), hỏi xin phép trước khi truy vấn CSDL Read-Only, trình bày Trade-offs kèm `(Recommended)` + câu hỏi mở, và tùy chọn lưu `.company/DISCUSS_NOTES.md`.
+- **`/discovery <Ý tưởng>`**: Phản biện ý tưởng (kèm `(Recommended)`), chốt mức đầu ra ở cuối Vòng 1 (chỉ hỏi Vòng 2 chọn **UI Design Skill** + **UX Animation Skill** khi người dùng chọn thiết kế UI/Mockup), đánh giá khả thi và xuất hồ sơ `.company/` (`PRD.md`, `FEASIBILITY_AND_RECOMMENDATIONS.md`, và tùy chọn `DESIGN_SPEC.md`, `DESIGN_TOKENS.json`). **TUYỆT ĐỐI KHÔNG viết code ứng dụng.**
 - **`/refine <Yêu cầu chỉnh/phản biện>`**: Đọc & neo lại ngữ cảnh hồ sơ `.company/` hiện có, phản biện tác động có trọng tâm (chống lan man) và cập nhật đồng bộ chéo `.company/` (+ `.company/mockup/` nếu có). **Zero Application Code & Không mở Swarm.**
 - **`/company <Yêu cầu>`**: Tự động nhận diện Tech Stack (Web, Flutter/Dart, Python, Go/Rust...), kế thừa `.company/` từ `/discovery` + `/refine` (nếu có) và chạy trọn bộ dây chuyền đa-agent trên git worktree. Đọc đầy đủ `skills/company/references/orchestrator.md`, `model_routing.json` và `design_skills_catalog.json`.
 - **`/quick <Yêu cầu nhỏ>`**: Fast Track **trực tiếp 1 luồng (CẤM dùng `swarm`)** theo kỷ luật **Surgical Minimal Diff** + chạy `.company/run_check.*` / lệnh kiểm tra build/test của stack (nếu dự án chưa có code app mà mới có `.company/` hậu-`/discovery` thì dừng và nhắc dùng `/refine`).
