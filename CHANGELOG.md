@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.8.0 (2026-12-24)
+- **Swarm Profiles for `/company` (`Ultra` / `Pro` / `Basic`):** New first step asks which mode to run. `Ultra` keeps the current routing; `Pro` moves every subagent to Helium Medium (deep work) or Low (light work) with no High; `Basic` uses Helium Low everywhere and spawns fewer coders (2), QA (no pre-spawned retester) and a just-in-time minimal writer, while keeping worktree isolation, Gate 1/2, `run_check`, `max_retries: 2` and the security gate. Defined in `model_routing.json` (`swarm_profiles`) and `orchestrator.md` section 2.0.
+- **Hydrogen replaced by Helium:** Default routing, agents, init scripts and docs now use Helium (model IDs `gemini-helium-*`; confirm via `swarm(action: models)`).
+
 ## v2.7.2 (2026-12-11)
 - **New `/discuss` Workflow (`skills/discuss/SKILL.md`):** Open multi-turn technical & domain sparring mode (No-Swarm, Zero Application Code, Zero Secret Ingestion). Investigates codebase schemas/migrations/seeds, runs external `search_web` research, enforces a single explicit Read-Only permission prompt before reading project DB config/data (keeping `.env` values out of chat/markdown), and optionally saves decisions to `.company/DISCUSS_NOTES.md` for `/discovery`, `/refine`, `/quick`, or `/company`.
 - **Two-Stage Progressive UI/UX Questions in `/discovery` (`skills/discovery/SKILL.md`):** Moved the *"PRD & Feasibility only vs. Design Spec vs. Full Mockup"* scope gate to the end of Round 1 and made the UI Design + UX Motion skill picker conditional on Round 2 — preventing unnecessary UI/UX prompts when exploring business logic, backend changes, or early-stage concepts, while inheriting `.company/DISCUSS_NOTES.md` if present.

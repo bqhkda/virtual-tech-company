@@ -23,7 +23,7 @@
 <div align="center">
   <img src="./assets/screenshots/swarm-hive-replay.gif" alt="Replay đồ thị Google Antigravity Swarm Hive chạy thực tế 10 AI Agent xây dựng Pomodoro Focus" width="540" />
   <br />
-  <sub><b>Replay Swarm Hive Graph thực tế:</b> Coordinator + Senior Architect (Carbon) + Tech Lead (Neon) + Scrum Master (Hydrogen) + 5 Coder trên Git Worktree + Dual-QA</sub>
+  <sub><b>Replay Swarm Hive Graph thực tế:</b> Coordinator + Senior Architect (Carbon) + Tech Lead (Neon) + Scrum Master (Helium) + 5 Coder trên Git Worktree + Dual-QA</sub>
 </div>
 
 <br />
@@ -98,6 +98,7 @@ Sau khi cài xong, mở thư mục dự án trong Google Antigravity và gõ m�
 ```
 
 - **Tự động nhận diện Tech Stack:** Web / Node.js (`TypeScript`, `React`, `Vite`, `Next.js`), `Flutter / Dart`, `Python` (`FastAPI`, CLI), `Go`, `Rust`.
+- **Chế độ Swarm (hỏi đầu tiên khi chạy `/company`):** `Ultra` (mặc định, model cao cấp) / `Pro` (mọi subagent dùng Helium Medium/Low, không High) / `Basic` (toàn bộ Helium Low, giảm số coder/QA/writer được spawn, vẫn giữ quy trình tối thiểu).
 
 ---
 
@@ -141,10 +142,10 @@ Chỉ đọc đúng **1 skill UI + 1 skill Animation** được bạn chọn t�
 | `junior-coder-1..3` | `vc_junior_coder_agent` | **Gemini 4 Neon (High)** | Triển khai logic/UI trên worktree |
 | `qa-lead` | `vc_qa_automation_agent` | **Gemini 4 Neon (High)** | Discovery QA chạy xuyên suốt |
 | `ui-designer` | `vc_designer_agent` | **Gemini 4 Neon (Medium)** | `DESIGN_SPEC.md`, Tokens & Prototype |
-| `scrum-master` | `vc_scrum_master_agent` | **Gemini 4 Hydrogen (High)** | Điều phối pool & Single-Writer `BACKLOG.json` |
-| `qa-retester` | `vc_qa_retester_agent` | **Gemini 4 Hydrogen (High)** | Mặc định `STANDING BY`, retest cục bộ |
-| `intern-coder-1..2` | `vc_intern_coder_agent` | **Gemini 4 Hydrogen (High)** | Task nhẹ & UI nguyên tử |
-| `tech-writer` | `vc_tech_writer_agent` | **Gemini 4 Hydrogen (High)** | `HANDOVER.md`, `CHANGELOG.md`, `README.md` |
+| `scrum-master` | `vc_scrum_master_agent` | **Gemini Helium (High)** | Điều phối pool & Single-Writer `BACKLOG.json` |
+| `qa-retester` | `vc_qa_retester_agent` | **Gemini Helium (High)** | Mặc định `STANDING BY`, retest cục bộ |
+| `intern-coder-1..2` | `vc_intern_coder_agent` | **Gemini Helium (High)** | Task nhẹ & UI nguyên tử |
+| `tech-writer` | `vc_tech_writer_agent` | **Gemini Helium (High)** | `HANDOVER.md`, `CHANGELOG.md`, `README.md` |
 
 ---
 

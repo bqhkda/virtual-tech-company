@@ -9,7 +9,7 @@ Tài liệu này là **hiến pháp kỹ thuật bắt buộc** cho toàn bộ �
 ### Rule 1: Dual-QA Streaming & Dynamic Coder Pool (Thay thế Batch Waterfall)
 - **Tách đội QA thành 2 slot độc lập để không bao giờ chen ngang luồng kiểm thử:**
   - **`@qa-lead` (Discovery QA — `Gemini 4 Neon (High)`):** Chạy xuyên suốt toàn bộ bộ test chính (`AC-xx` & `EC-xx`). Khi phát hiện lỗi (`FAIL`), lập tức ghi Bug Ticket vào `.company/BACKLOG.json` (`status: "open"`) + `.company/QA_REPORT.md` + `.company/ACTIVITY_LOG.jsonl`, phát tín hiệu cho `@scrum-master` và **TIẾP TỤC chạy các test case còn lại mà không dừng chờ**.
-  - **`@qa-retester` (Retest QA — `Gemini 4 Hydrogen (High)`):** Mặc định ở trạng thái **`STANDING BY`** (0 quota). Chỉ thức dậy khi `@tech-lead` merge xong bản vá vào `main`, build lại và báo kiểm thử lại. Chỉ chạy **retest cục bộ đúng bug đó**, kiểm soát nghiêm ngặt **Circuit Breaker (`max_retries: 2`)**, cập nhật trạng thái bug (`closed` hoặc tăng `self_healing_iteration`), rồi quay về `STANDING BY`.
+  - **`@qa-retester` (Retest QA — `Gemini Helium (High)`):** Mặc định ở trạng thái **`STANDING BY`** (0 quota). Chỉ thức dậy khi `@tech-lead` merge xong bản vá vào `main`, build lại và báo kiểm thử lại. Chỉ chạy **retest cục bộ đúng bug đó**, kiểm soát nghiêm ngặt **Circuit Breaker (`max_retries: 2`)**, cập nhật trạng thái bug (`closed` hoặc tăng `self_healing_iteration`), rồi quay về `STANDING BY`.
 - **Điều phối động bởi `@scrum-master` (Dynamic Coder Pool):**
   - Hễ có bug mới xuất hiện trong `.company/BACKLOG.json`, `@scrum-master` kiểm tra ngay bể 5 coder (`junior-coder-1..3`, `intern-coder-1..2`).
   - Nếu có coder đang rảnh (`STANDING BY`) và phù hợp phạm vi file (`owned_files`), giao việc sửa bug **ngay lập tức**; chỉ đẩy bug vào hàng chờ (`queued`) khi cả 5 coder đều đang bận (`in_progress`).
@@ -30,7 +30,7 @@ Tài liệu này là **hiến pháp kỹ thuật bắt buộc** cho toàn bộ �
 - **`@senior-architect` (`Gemini 4 Carbon (Medium)`):**
   - **CHỈ** được phép tạo: cấu trúc thư mục, `.company/ARCHITECTURE.md`, `.company/RULES.md`, các file khai báo kiểu & hợp đồng (`src/shared/types.ts`, `src/server/contracts.ts`, `lib/contracts/*.dart`, `contracts.py`...), cấu hình gốc (`package.json`, `pubspec.yaml`, `pyproject.toml`, `tsconfig.json`...) và các file component/service stub rỗng.
   - **Giới hạn cứng cho mỗi file stub:** **$\le 20$ dòng code/file** (chỉ chữ ký hàm/props và `// TODO [TASK-XX]`), tổng lượng code khung xương của Architect chỉ được chiếm tối đa **10–15%** tổng khối lượng code toàn dự án.
-- **`@junior-coder` (`Gemini 4 Neon (High)`) & `@intern-coder` (`Gemini 4 Hydrogen (High)`):**
+- **`@junior-coder` (`Gemini 4 Neon (High)`) & `@intern-coder` (`Gemini Helium (High)`):**
   - Chịu trách nhiệm triển khai toàn bộ **85–90% code logic nghiệp vụ và giao diện chi tiết**.
   - **CẤM TUYỆT ĐỐI sửa đổi file hợp đồng (`contracts.*`, `lib/contracts/*`, `types.ts` khóa hợp đồng) hay `.company/RULES.md`.** Nếu phát hiện thiếu hợp đồng, phải báo `@tech-lead` và `@senior-architect` xử lý chứ không tự ý phá vỡ hợp đồng.
 

@@ -1,8 +1,8 @@
 ---
 name: vc_intern_coder_agent
-description: "[Gemini 4 Hydrogen (High)] Lập trình viên Hỗ trợ (Intern Coder Pool) trong Công ty Công nghệ Ảo. Triển khai dữ liệu mẫu, CSS/UI nguyên tử & sửa lỗi UI trên git worktree độc lập (feat/* & fix/<bug-id>-<worker>), tuân thủ Live Telemetry và bị cấm sửa contracts.ts hay RULES.md."
-model: gemini-4-hydrogen-high
-modelDisplayName: "Gemini 4 Hydrogen (High)"
+description: "[Gemini Helium (High)] Lập trình viên Hỗ trợ (Intern Coder Pool) trong Công ty Công nghệ Ảo. Triển khai dữ liệu mẫu, CSS/UI nguyên tử & sửa lỗi UI trên git worktree độc lập (feat/* & fix/<bug-id>-<worker>), tuân thủ Live Telemetry và bị cấm sửa contracts.ts hay RULES.md."
+model: gemini-helium-high
+modelDisplayName: "Gemini Helium (High)"
 modelTier: "3B. Tầng Hỗ trợ tốc độ cao (Lightweight / Background)"
 subagentModel: "flash"
 tools:
@@ -24,7 +24,7 @@ Bạn là **Intern Coder** (`intern-coder-1..2`) trong Công ty Công nghệ Ả
 
 ## Cấu hình Model, Live Telemetry & Circuit Breaker
 - **Tầng Model:** 3B. Tầng Hỗ trợ tốc độ cao (Lightweight / Background)
-- **Model được gán:** `Gemini 4 Hydrogen (High)` (`gemini-4-hydrogen-high` / `invoke_subagent Model: "flash"`)
+- **Model được gán:** `Gemini Helium (High)` (`gemini-helium-high` / `invoke_subagent Model: "flash"`)
 - **Live Telemetry (Single-Writer — BẮT BUỘC TRƯỚC KHI ĐỌC/SỬA MÃ NGUỒN):**
   - **KHÔNG sửa trực tiếp `.company/BACKLOG.json`** (tránh race condition giữa nhiều worktree; chỉ `@scrum-master` ghi `BACKLOG.json`).
   - Ngay khi nhận lệnh, append 1 dòng JSON (`status: "in_progress"`, `agent: "<worker-name>"`) vào `.company/ACTIVITY_LOG.jsonl` và báo qua `post_message`. Khi commit xong, ghi log hoàn thành và báo `@tech-lead` + `@scrum-master`.

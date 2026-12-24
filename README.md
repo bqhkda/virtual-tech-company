@@ -29,7 +29,7 @@ Captured directly from running `/discovery` → Gate 1 → `/company` on a live 
 <div align="center">
   <img src="./assets/screenshots/swarm-hive-replay.gif" alt="Google Antigravity Swarm Hive Graph Live Replay — 10 Virtual Tech Company AI Agents orchestrating Pomodoro Focus in real time" width="540" />
   <br />
-  <sub><b>Live Antigravity Swarm Hive Replay:</b> Coordinator + Architect (Carbon) + Tech Lead (Neon) + Scrum Master (Hydrogen) + 5 Parallel Worktree Coders + Dual-QA</sub>
+  <sub><b>Live Antigravity Swarm Hive Replay:</b> Coordinator + Architect (Carbon) + Tech Lead (Neon) + Scrum Master (Helium) + 5 Parallel Worktree Coders + Dual-QA</sub>
 </div>
 
 <br />
@@ -38,7 +38,7 @@ Captured directly from running `/discovery` → Gate 1 → `/company` on a live 
 | :---: | :---: |
 | <img src="./assets/screenshots/01-skill-picker.png" alt="Virtual Tech Company Discovery interactive UI Design and UX Animation skill selector in Google Antigravity" width="100%" /> | <img src="./assets/screenshots/02-discovery-mockup.png" alt="Zero-Code Discovery interactive HTML mockup preview running on localhost before generating source code" width="100%" /> |
 | **3. 5 Parallel Coders on Isolated Git Worktrees** | **4. AI-Code Security Gate & Delivered App (`127.0.0.1:5173`)** |
-| <img src="./assets/screenshots/03-swarm-parallel-coders.png" alt="Five parallel AI coders working on isolated Git worktrees across Gemini Neon and Hydrogen tiers in Antigravity Swarm" width="100%" /> | <img src="./assets/screenshots/05-pomodoro-live-result.png" alt="Production Pomodoro Focus web application built autonomously by Virtual Tech Company multi-agent workflow" width="100%" /> |
+| <img src="./assets/screenshots/03-swarm-parallel-coders.png" alt="Five parallel AI coders working on isolated Git worktrees across Gemini Neon and Helium tiers in Antigravity Swarm" width="100%" /> | <img src="./assets/screenshots/05-pomodoro-live-result.png" alt="Production Pomodoro Focus web application built autonomously by Virtual Tech Company multi-agent workflow" width="100%" /> |
 
 <details>
 <summary>🔎 View <code>QA_REPORT.md</code> — AI-Code Security Gate &amp; Cross-Tier Judge Audit (<code>Accept</code>)</summary>
@@ -112,6 +112,7 @@ Once installed, open your project folder in Google Antigravity and invoke any of
 
 - **Supported Tech Stacks (Auto-Detected):** Web / Node.js (`TypeScript`, `React`, `Vite`, `Next.js`), `Flutter / Dart`, `Python` (`FastAPI`, CLI), `Go`, and `Rust`.
 - **Two Human Approval Gates:** Review & approve **Gate 1** (`PRD.md` + `DESIGN_SPEC.md`) before coding begins, then accept **Gate 2** (`HANDOVER.md` + `CHANGELOG.md`) after `Dual-QA` (`100% PASS`) and `AI-Code Security Gate`.
+- **Swarm Profiles (asked first in `/company`):** `Ultra` (default, premium models) / `Pro` (all subagents on Helium Medium/Low, no High) / `Basic` (all Helium Low, fewer spawned coders/QA/writer, minimum pipeline kept).
 
 ---
 
@@ -173,10 +174,10 @@ Designed for **Antigravity Pro & Ultra** without requiring locked third-party mo
 | `junior-coder-1..3` | Core Logic & UI Pool (x3) | **Gemini 4 Neon (High)** | Isolated `feat/*` & `fix/*` |
 | `qa-lead` | Streaming Discovery QA | **Gemini 4 Neon (High)** | Black-box `AC/EC`, Mutation Check |
 | `ui-designer` | Design Spec, Tokens & Prototype | **Gemini 4 Neon (Medium)** | Lazy-loads UI + Motion skills |
-| `scrum-master` | Single-Writer Backlog & Pool Dispatch | **Gemini 4 Hydrogen (High)** | Only writer to `BACKLOG.json` |
-| `qa-retester` | Local Bug Verification | **Gemini 4 Hydrogen (High)** | `STANDING BY` (0 quota until fix) |
-| `intern-coder-1..2` | Atomic UI & Support Pool (x2) | **Gemini 4 Hydrogen (High)** | Fast support tasks |
-| `tech-writer` | `HANDOVER.md`, `CHANGELOG.md`, `README` | **Gemini 4 Hydrogen (High)** | Gate 2 documentation |
+| `scrum-master` | Single-Writer Backlog & Pool Dispatch | **Gemini Helium (High)** | Only writer to `BACKLOG.json` |
+| `qa-retester` | Local Bug Verification | **Gemini Helium (High)** | `STANDING BY` (0 quota until fix) |
+| `intern-coder-1..2` | Atomic UI & Support Pool (x2) | **Gemini Helium (High)** | Fast support tasks |
+| `tech-writer` | `HANDOVER.md`, `CHANGELOG.md`, `README` | **Gemini Helium (High)** | Gate 2 documentation |
 
 > Automatic `Pre-flight Check`, `fallback_chains`, and **`Lean Swarm Mode`** (`< 25%` quota or Antigravity Pro) keep multi-agent runs safe inside rolling 5-hour quota windows.
 

@@ -31,14 +31,14 @@ if [ ! -f "$BACKLOG_PATH" ]; then
   "max_retries": 2,
   "qa_slots": {
     "qa-lead": { "role": "vc_qa_automation_agent", "model": "gemini-4-neon-high", "status": "STANDING BY" },
-    "qa-retester": { "role": "vc_qa_retester_agent", "model": "gemini-4-hydrogen-high", "status": "STANDING BY" }
+    "qa-retester": { "role": "vc_qa_retester_agent", "model": "gemini-helium-high", "status": "STANDING BY" }
   },
   "coder_pool": {
     "junior-coder-1": { "role": "vc_junior_coder_agent", "model": "gemini-4-neon-high", "status": "STANDING BY", "current_task": null },
     "junior-coder-2": { "role": "vc_junior_coder_agent", "model": "gemini-4-neon-high", "status": "STANDING BY", "current_task": null },
     "junior-coder-3": { "role": "vc_junior_coder_agent", "model": "gemini-4-neon-high", "status": "STANDING BY", "current_task": null },
-    "intern-coder-1": { "role": "vc_intern_coder_agent", "model": "gemini-4-hydrogen-high", "status": "STANDING BY", "current_task": null },
-    "intern-coder-2": { "role": "vc_intern_coder_agent", "model": "gemini-4-hydrogen-high", "status": "STANDING BY", "current_task": null }
+    "intern-coder-1": { "role": "vc_intern_coder_agent", "model": "gemini-helium-high", "status": "STANDING BY", "current_task": null },
+    "intern-coder-2": { "role": "vc_intern_coder_agent", "model": "gemini-helium-high", "status": "STANDING BY", "current_task": null }
   },
   "tickets": [],
   "bugs": []

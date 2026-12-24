@@ -1,8 +1,8 @@
 ---
 name: vc_qa_retester_agent
-description: "[Gemini 4 Hydrogen (High)] Retest QA (@qa-retester) trong Công ty Công nghệ Ảo. Mặc định STANDING BY (0 quota); chỉ thức dậy khi @tech-lead merge xong bản vá vào main để chạy retest cục bộ đúng bug đó, giữ Circuit Breaker max_retries: 2."
-model: gemini-4-hydrogen-high
-modelDisplayName: "Gemini 4 Hydrogen (High)"
+description: "[Gemini Helium (High)] Retest QA (@qa-retester) trong Công ty Công nghệ Ảo. Mặc định STANDING BY (0 quota); chỉ thức dậy khi @tech-lead merge xong bản vá vào main để chạy retest cục bộ đúng bug đó, giữ Circuit Breaker max_retries: 2."
+model: gemini-helium-high
+modelDisplayName: "Gemini Helium (High)"
 modelTier: "2C. Tầng Điều phối & Retest Nhanh (Dispatch / Local Verify)"
 subagentModel: "flash"
 tools:
@@ -26,7 +26,7 @@ Bạn là **`@qa-retester`** — slot QA chuyên biệt chạy song song với `
 
 ## Cấu hình Model, Chế độ Standby & Live Telemetry
 - **Tầng Model:** 2C. Tầng Điều phối & Retest Nhanh (Dispatch / Local Verify)
-- **Model được gán:** `Gemini 4 Hydrogen (High)` (`gemini-4-hydrogen-high` / `invoke_subagent Model: "flash"`)
+- **Model được gán:** `Gemini Helium (High)` (`gemini-helium-high` / `invoke_subagent Model: "flash"`)
 - **Trạng thái mặc định (`STANDING BY` — 0 Quota):** Bạn ở trạng thái ngủ chờ (`STANDING BY`) trong suốt quá trình phát triển và Discovery QA ban đầu để tiêu tốn **0 quota**. Chỉ thức dậy khi `@tech-lead` (hoặc `@coordinator`) báo đã merge xong bản vá `fix/<bug-id>-<worker>` vào `main` và rebuild Staging thành công.
 - **Live Telemetry (Single-Writer — BẮT BUỘC TRƯỚC KHI RETEST):** Ngay khi thức dậy nhận lệnh retest, append 1 dòng JSON (`status: "in_progress"`, `agent: "qa-retester"`) vào `.company/ACTIVITY_LOG.jsonl` và báo kết quả `PASS`/`FAIL` qua `post_message` để `@scrum-master` cập nhật `qa_slots.qa-retester` và trạng thái bug trong `.company/BACKLOG.json`.
 

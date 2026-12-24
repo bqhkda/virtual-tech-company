@@ -79,17 +79,73 @@
     "omit_model_on_exhaustion": true,
     "mid_run_quota_switch": "swarm(action: \"model\", name: \"<slot>\", model: \"<fallback_or_cross_quota_model>\")",
     "lean_swarm_mode": {
-      "trigger": "Available quota < 25% OR running on Antigravity Pro / tight-quota plan OR explicitly requested by PM/PO",
+      "trigger": "Deprecated in favour of swarm_profiles (pro / basic chosen by PM/PO at the start of /company). Auto-suggest Basic when available quota < 25%.",
       "coder_pool": ["junior-coder-1", "junior-coder-2"],
       "qa_pool": ["qa-lead"],
       "reuse_protocol": "Reuse workers via post_message across sequential git worktree tasks instead of spawning 8-10 simultaneous workers; keep git worktree isolation & max_retries: 2 intact."
+    }
+  },
+  "swarm_profiles": {
+    "_note": "Chosen by PM/PO at the very first step of /company. agents[*].runtime_model_id below describe the ULTRA defaults; Pro/Basic override the model per slot at swarm(action: add). Pre-flight swarm(action: models) must confirm each id exists, otherwise use fallback_chains / inherit_session_model.",
+    "default": "ultra",
+    "helium_resolution": "VERIFIED 2026-12-24 via swarm(action: models, all: true): Helium is exposed as separate runtime ids gemini-helium-low / -medium / -high / -xhigh (display 'Gemini Helium (Low|Medium|High|XHigh)'); the swarm tool has no separate thinking parameter, so use these ids directly. If a future run does not list an id, use fallback_chains / inherit_session_model and never silently use High/XHigh in pro/basic.",
+    "ultra": {
+      "label": "Ultra (default, premium models for deep work)",
+      "model_overrides": {},
+      "spawn": "full",
+      "coder_pool": ["junior-coder-1", "junior-coder-2", "junior-coder-3", "intern-coder-1", "intern-coder-2"],
+      "qa_slots": ["qa-lead", "qa-retester"],
+      "writer_mode": "full_tech_writer"
+    },
+    "pro": {
+      "label": "Pro (quota-optimized, standard pipeline kept)",
+      "rule": "No High / XHigh. Deep-work slots use Helium Medium, light slots use Helium Low.",
+      "model_overrides": {
+        "monitor": "gemini-helium-low",
+        "ba-agent": "gemini-helium-medium",
+        "senior-architect": "gemini-helium-medium",
+        "tech-lead": "gemini-helium-medium",
+        "ui-designer": "gemini-helium-medium",
+        "qa-lead": "gemini-helium-medium",
+        "junior-coder-1": "gemini-helium-medium",
+        "junior-coder-2": "gemini-helium-medium",
+        "junior-coder-3": "gemini-helium-medium",
+        "scrum-master": "gemini-helium-low",
+        "qa-retester": "gemini-helium-low",
+        "intern-coder-1": "gemini-helium-low",
+        "intern-coder-2": "gemini-helium-low",
+        "tech-writer": "gemini-helium-low"
+      },
+      "escalation": "On retry_count >= 1 or heavy merge conflict, raise only the affected slot to gemini-helium-medium (or Neon Medium if available); never default to High.",
+      "spawn": "full",
+      "coder_pool": ["junior-coder-1", "junior-coder-2", "junior-coder-3", "intern-coder-1", "intern-coder-2"],
+      "qa_slots": ["qa-lead", "qa-retester"],
+      "writer_mode": "full_tech_writer"
+    },
+    "basic": {
+      "label": "Basic (minimum quota, minimum /company standard kept)",
+      "rule": "Every spawned worker (including monitor) uses gemini-helium-low. Fewer workers are spawned; none of the mandatory safeguards are removed.",
+      "model_overrides": "ALL_SLOTS=gemini-helium-low",
+      "spawn": "reduced",
+      "coder_pool": ["junior-coder-1", "junior-coder-2"],
+      "coder_pool_note": "2 coders (not 5), reused sequentially via post_message across git worktrees; intern-coder-1..2 not spawned.",
+      "qa_slots": ["qa-lead"],
+      "qa_note": "qa-retester is NOT pre-spawned; tech-lead fast-path verifies code/unit bugs via run_check; spawn qa-retester just-in-time only for browser/device verification.",
+      "writer_mode": "just_in_time_minimal",
+      "writer_note": "tech-writer is spawned only at Gate 2 and writes HANDOVER.md (Try First + [Measured] + metrics.mjs section); CHANGELOG.md / README.md only updated when the run changed them.",
+      "optional_slots": {
+        "ui-designer": "spawn only if the project has Web/App UI",
+        "ba-agent": "skip if PRD.md from /discovery already exists (coordinator reads it and asks only missing points)"
+      },
+      "always_kept": ["monitor", "scrum-master", "senior-architect", "tech-lead", "qa-lead"],
+      "invariants": ["git worktree isolation", "Gate 1 and Gate 2", "run_check 90s wrapper", "max_retries: 2", "max_local_verify_attempts: 3", "AI-Code Security Gate", "[Measured] labels and NOT TESTED section", "300s watchdog"]
     }
   },
   "fallback_chains": {
     "tier_1_brain": [
       "gemini-4-neon-high",
       "gemini-4-carbon-medium",
-      "gemini-4-hydrogen-high",
+      "gemini-helium-high",
       "inherit_session_model"
     ],
     "tier_2_gate": [
@@ -102,22 +158,22 @@
     "tier_2_execution": [
       "gemini-4-neon-high",
       "gemini-4-neon-medium",
-      "gemini-4-hydrogen-high",
+      "gemini-helium-high",
       "inherit_session_model"
     ],
     "tier_2_dispatch_retest": [
-      "gemini-4-hydrogen-high",
+      "gemini-helium-high",
       "gemini-4-neon-medium",
       "inherit_session_model"
     ],
     "tier_3_discovery_qa": [
       "gemini-4-neon-high",
       "gemini-4-carbon-medium",
-      "gemini-4-hydrogen-high",
+      "gemini-helium-high",
       "inherit_session_model"
     ],
     "tier_3_lightweight": [
-      "gemini-4-hydrogen-high",
+      "gemini-helium-high",
       "gemini-4-neon-medium",
       "inherit_session_model"
     ]
@@ -143,8 +199,8 @@
       "persona": "Scrum Master / Bridge BA (Dynamic Pool Dispatcher)",
       "swarm_slot": "scrum-master",
       "tier": "2C. Tầng Điều phối & Retest Nhanh (Dispatch / Local Verify)",
-      "display_model": "Gemini 4 Hydrogen (High)",
-      "runtime_model_id": "gemini-4-hydrogen-high",
+      "display_model": "Gemini Helium (High)",
+      "runtime_model_id": "gemini-helium-high",
       "subagent_model": "flash"
     },
     "vc_designer_agent": {
@@ -176,8 +232,8 @@
       "swarm_slot": "qa-retester",
       "default_state": "STANDING BY",
       "tier": "2C. Tầng Điều phối & Retest Nhanh (Dispatch / Local Verify)",
-      "display_model": "Gemini 4 Hydrogen (High)",
-      "runtime_model_id": "gemini-4-hydrogen-high",
+      "display_model": "Gemini Helium (High)",
+      "runtime_model_id": "gemini-helium-high",
       "subagent_model": "flash"
     },
     "vc_qa_automation_agent": {
@@ -192,16 +248,16 @@
       "persona": "Intern Coders (x2 Pool: intern-coder-1..2)",
       "swarm_slot": "intern-coder-1..2",
       "tier": "3B. Tầng Hỗ trợ tốc độ cao (Lightweight / Background)",
-      "display_model": "Gemini 4 Hydrogen (High)",
-      "runtime_model_id": "gemini-4-hydrogen-high",
+      "display_model": "Gemini Helium (High)",
+      "runtime_model_id": "gemini-helium-high",
       "subagent_model": "flash"
     },
     "vc_tech_writer_agent": {
       "persona": "Technical Writer",
       "swarm_slot": "tech-writer",
       "tier": "3B. Tầng Hỗ trợ tốc độ cao (Lightweight / Background)",
-      "display_model": "Gemini 4 Hydrogen (High)",
-      "runtime_model_id": "gemini-4-hydrogen-high",
+      "display_model": "Gemini Helium (High)",
+      "runtime_model_id": "gemini-helium-high",
       "subagent_model": "flash"
     }
   }

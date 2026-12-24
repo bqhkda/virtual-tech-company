@@ -14,6 +14,21 @@ Khi người dùng gõ `/company <nội dung yêu cầu>`, bạn đóng vai trò
 
 ---
 
+## Bước -1: Chọn Chế Độ Swarm (`Swarm Profile`) — HỎI TRƯỚC KHI LÀM BẤT CỨ VIỆC GÌ
+
+Trước Bước 0 (kể cả trước khi khởi tạo `.company/` hay đọc hồ sơ), gọi `ask_question` (hoặc `/grill-me` nếu người dùng đang dùng) với **đúng 1 câu hỏi, 3 đáp án**:
+
+> **Bạn muốn chạy chế độ nào?**
+> 1. `Ultra (mặc định, ưu tiên model cao cấp cho tác vụ chuyên sâu)`
+> 2. `Pro (dành cho tài khoản Pro khi muốn tối ưu Quota nhưng vẫn đảm bảo quy trình chuẩn)`
+> 3. `Basic (Giảm bớt số lượng sub-agent được spawn, và sử dụng toàn bộ model Helium Low, nhưng vẫn đảm bảo quy trình tối thiểu của /company)`
+
+- Nếu người dùng đã nêu rõ chế độ ngay trong lệnh (ví dụ `/company --mode pro ...`) hoặc đã khóa `swarm_profile` trong `.company/BACKLOG.json` của cùng đợt chạy: dùng luôn, **không hỏi lại**. Không trả lời / bỏ qua câu hỏi $\rightarrow$ `Ultra`.
+- Ghi lựa chọn vào `.company/BACKLOG.json` (`swarm_profile`: `ultra` | `pro` | `basic`) khi khởi tạo `.company/`, và nhắc lại trong `brief` của mọi worker.
+- Cấu hình chi tiết từng chế độ nằm ở khóa `swarm_profiles` trong [model_routing.json](../../model_routing.json) và mục **2.0** của [orchestrator.md](./references/orchestrator.md). Chọn chế độ **không** làm đổi `Gate 1`, `Gate 2`, git worktree isolation, `run_check`, `max_retries: 2`, `AI-Code Security Gate`.
+
+---
+
 ## Bước 0: Tự Động Chuẩn Bị Hạ Tầng & Auto-Detect Tech Stack
 
 1. **Xác định thư mục dự án (`<PROJECT_ROOT>`):**
@@ -47,7 +62,7 @@ Khi người dùng gõ `/company <nội dung yêu cầu>`, bạn đóng vai trò
 Đọc và chạy đầy đủ [references/orchestrator.md](./references/orchestrator.md) cùng [model_routing.json](../../model_routing.json):
 
 > **FIRST-ACTION ANTI-HANG CHECKLIST (KHÔNG ĐƯỢC BỎ SÓT KHI MỞ SWARM GIAI ĐOẠN 2):**
-> 1. Gọi `swarm(action: "models", all: true)` kiểm tra model & quota; nếu quota `< 25%` hoặc chạy trên gói **Antigravity Pro**, bật **`Lean Swarm`** (2–3 coder tái sử dụng qua `post_message` + 1 QA slot, vẫn giữ git worktree và `max_retries: 2`).
+> 1. Gọi `swarm(action: "models", all: true)` kiểm tra model & quota; áp đúng `Swarm Profile` đã chọn ở Bước -1 (`swarm_profiles` trong `model_routing.json`): `ultra` giữ nguyên model mặc định; `pro` ghi đè model từng slot về Helium Medium/Low; `basic` ghi đè toàn bộ về Helium Low và chỉ spawn tập worker rút gọn. Nếu quota `< 25%` mà đang ở `ultra`/`pro`, gợi ý người dùng chuyển `basic` (không tự đổi). Model nào không có trong danh sách `models` thì dùng `fallback_chains` / `inherit_session_model`.
 > 2. Khi `swarm` khả dụng, **TUYỆT ĐỐI dùng `swarm`** (`title` $\rightarrow$ **`add` ngay `monitor` dùng `swarm_monitor`** $\rightarrow$ `add` các worker với đúng `Runtime Model ID`) — **KHÔNG dùng `invoke_subagent` để gọi `vc_*_agent`** (chỉ dùng `invoke_subagent` cho `browser` / `flutter_a11y_agent`).
 > 3. **Trước mỗi lượt `@coordinator` dừng chờ worker**, BẮT BUỘC gọi `schedule(DurationSeconds: 300, TimerCondition: "any", Prompt: "[watchdog] 5m no swarm update — inspect swarm(action: 'status') & unblock stuck tasks")`. Nếu worker báo tin trước 5 phút, timer tự hủy (**0 tốn quota**).
 > 4. Trong `brief` của mỗi worker: nhắc đọc `agents/vc_*_agent.md`, chạy mọi lệnh test/check qua **`.company/run_check.ps1` / `.company/run_check.sh`** (khóa OS timeout 90s), **tuyệt đối không gọi `swarm_wait` khi đang có background task chưa kết thúc**, và mọi `post_message` kết thúc turn/`[BLOCKED]` bắt buộc mở đầu bằng `@mention` (`@tech-lead` / `@scrum-master` / `@coordinator`). Cuối lượt tạo Swarm luôn đặt `[Open the Swarm UI](sidecar://swarm/swarm_board/)` trên 1 dòng riêng.
@@ -58,9 +73,9 @@ Khi người dùng gõ `/company <nội dung yêu cầu>`, bạn đóng vai trò
    - `@ui-designer` (`Gemini 4 Neon Medium`): Live Telemetry $\rightarrow$ lazy-load đúng 2 skill đã chọn, ghi `Selected UI Skill` & `Selected Motion Skill` lên đầu `.company/DESIGN_SPEC.md` + xuất `DESIGN_TOKENS.json` (+ Stitch/Figma/Prototype nếu cần).
    - **DỪNG LẠI** trình bày để PM/PO bấm duyệt Điểm chạm 1.
 2. **Technical Alignment 1 Vòng & Sản Xuất Trên Git Worktrees (Sau Gate 1):**
-   - **Họp Kỹ thuật 1 vòng có cấu trúc:** `@senior-architect` (`Carbon Medium`) auto-detect stack & xuất `.company/ARCHITECTURE.md` (Draft) $\rightarrow$ `@tech-lead` (`Neon High`) kiểm tra thực tế SDK/môi trường máy & chốt bộ lệnh `analyze/build/test` $\rightarrow$ `@scrum-master` (`Hydrogen High`) khóa `.company/BACKLOG.json` & `owned_files` khớp 100% kiến trúc.
-   - **Dựng khung & Triển khai:** `@senior-architect` dựng khung stub $\le 20$ dòng/file (`10–15%` code) + 5 worktrees (`feat/*`) $\rightarrow$ `@tech-lead` gắn tag `v0.1.0-arch` $\rightarrow$ Bể 5 Coders (`junior-coder-1..3` Neon High + `intern-coder-1..2` Hydrogen High) viết `85–90%` code chi tiết (cấm sửa file hợp đồng & `RULES.md`) $\rightarrow$ `@tech-lead` merge cuốn chiếu + build + tag `v1.0.0-rc.1` + Staging.
-   - **Dual-QA Streaming (`max_retries: 2`) & Fast-Path Retest:** `@qa-lead` (`Neon High`) chạy xuyên suốt bộ test qua `run_check` không dừng; `@scrum-master` giao bug cho coder `STANDING BY` trên `fix/<bug-id>-<worker>`; `@tech-lead` merge cuốn chiếu. Với bug code/unit/widget tái hiện được qua `run_check`, `@tech-lead` xác minh xanh và đóng bug luôn để giảm nấc chuyền tay; chỉ đánh thức `@qa-retester` (`Hydrogen High`) khi cần kiểm thử trình duyệt/device thật. *(Chỉ escalate lên `Carbon High` / `Neon XHigh` khi bug fail lần 1 sắp chạm `max_retries: 2` hoặc merge conflict phức tạp.)*
+   - **Họp Kỹ thuật 1 vòng có cấu trúc:** `@senior-architect` (`Carbon Medium`) auto-detect stack & xuất `.company/ARCHITECTURE.md` (Draft) $\rightarrow$ `@tech-lead` (`Neon High`) kiểm tra thực tế SDK/môi trường máy & chốt bộ lệnh `analyze/build/test` $\rightarrow$ `@scrum-master` (`Helium High`) khóa `.company/BACKLOG.json` & `owned_files` khớp 100% kiến trúc.
+   - **Dựng khung & Triển khai:** `@senior-architect` dựng khung stub $\le 20$ dòng/file (`10–15%` code) + 5 worktrees (`feat/*`) $\rightarrow$ `@tech-lead` gắn tag `v0.1.0-arch` $\rightarrow$ Bể 5 Coders (`junior-coder-1..3` Neon High + `intern-coder-1..2` Helium High) viết `85–90%` code chi tiết (cấm sửa file hợp đồng & `RULES.md`) $\rightarrow$ `@tech-lead` merge cuốn chiếu + build + tag `v1.0.0-rc.1` + Staging.
+   - **Dual-QA Streaming (`max_retries: 2`) & Fast-Path Retest:** `@qa-lead` (`Neon High`) chạy xuyên suốt bộ test qua `run_check` không dừng; `@scrum-master` giao bug cho coder `STANDING BY` trên `fix/<bug-id>-<worker>`; `@tech-lead` merge cuốn chiếu. Với bug code/unit/widget tái hiện được qua `run_check`, `@tech-lead` xác minh xanh và đóng bug luôn để giảm nấc chuyền tay; chỉ đánh thức `@qa-retester` (`Helium High`) khi cần kiểm thử trình duyệt/device thật. *(Chỉ escalate lên `Carbon High` / `Neon XHigh` khi bug fail lần 1 sắp chạm `max_retries: 2` hoặc merge conflict phức tạp.)*
 3. **Điểm chạm 2 (Gate 2) & Đóng Swarm Sạch Sẽ:**
-   - Đạt 100% PASS $\rightarrow$ `@tech-lead` bump version & tag `v1.0.0` (local) $\rightarrow$ `@tech-writer` (`Hydrogen High`) xuất `.company/HANDOVER.md`, `CHANGELOG.md` và `README.md`.
+   - Đạt 100% PASS $\rightarrow$ `@tech-lead` bump version & tag `v1.0.0` (local) $\rightarrow$ `@tech-writer` (`Helium High`) xuất `.company/HANDOVER.md`, `CHANGELOG.md` và `README.md`.
    - Sau khi xác nhận không còn worktree/worker nào giữ thay đổi chưa merge về `main`: **hủy timer `schedule` dư, post `[done]` để `monitor` dừng cron, và `swarm(action: "kill")` đóng sạch toàn bộ worker của đợt chạy**; đồng thời nhắc PM/PO: vá nhỏ dùng `/quick` (No-Swarm), chỉnh đặc tả dùng `/refine`, còn làm feature lớn mới thì mở chat mới chạy `/discovery` / `/company`.
